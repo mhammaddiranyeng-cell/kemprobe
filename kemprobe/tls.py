@@ -117,13 +117,67 @@ def _recv_record(sock: socket.socket) -> bytes:
     return hdr + body
 
 
-def probe_group(host: str, port: int, group: int, timeout: float = 5.0, sni: str | None = None) -> bool:
+class NoStartTLS(Exception):
+    """The server speaks the protocol but does not offer STARTTLS."""
+
+
+def _readline(sock: socket.socket, limit: int = 4096) -> bytes:
+    line = b""
+    while not line.endswith(b"\n") and len(line) < limit:
+        c = sock.recv(1)
+        if not c:
+            raise ConnectionError("connection closed during STARTTLS")
+        line += c
+    return line
+
+
+def _smtp_reply(sock: socket.socket) -> tuple[int, list[str]]:
+    """Read a (possibly multi-line) SMTP reply: '250-A', '250-B', '250 C'."""
+    lines = []
+    while True:
+        line = _readline(sock).decode(errors="replace").rstrip("\r\n")
+        lines.append(line[4:])
+        if len(line) < 4 or line[3] != "-":
+            return int(line[:3]), lines
+
+
+def smtp_starttls(sock: socket.socket) -> None:
+    code, _ = _smtp_reply(sock)
+    if code != 220:
+        raise ConnectionError(f"SMTP greeting {code}")
+    sock.sendall(b"EHLO kemprobe.invalid\r\n")
+    code, ext = _smtp_reply(sock)
+    if code != 250 or not any(e.upper().startswith("STARTTLS") for e in ext):
+        raise NoStartTLS("server does not advertise STARTTLS")
+    sock.sendall(b"STARTTLS\r\n")
+    code, _ = _smtp_reply(sock)
+    if code != 220:
+        raise NoStartTLS(f"STARTTLS refused ({code})")
+
+
+STARTTLS = {"smtp": smtp_starttls}
+
+
+def open_tls_socket(host: str, port: int, timeout: float, starttls: str | None = None) -> socket.socket:
+    """TCP connect and, if needed, run the plaintext upgrade so the next byte sent is a ClientHello."""
+    s = socket.create_connection((host, port), timeout=timeout)
+    try:
+        if starttls:
+            STARTTLS[starttls](s)
+    except BaseException:
+        s.close()
+        raise
+    return s
+
+
+def probe_group(host: str, port: int, group: int, timeout: float = 5.0, sni: str | None = None,
+                starttls: str | None = None) -> bool:
     """True if the server selects `group` for TLS 1.3 key exchange."""
     try:
-        with socket.create_connection((host, port), timeout=timeout) as s:
+        with open_tls_socket(host, port, timeout, starttls) as s:
             s.sendall(build_client_hello(sni or host, [group]))
             reply = parse_server_reply(_recv_record(s))
-    except OSError:
+    except (OSError, ConnectionError, NoStartTLS):
         return False
     return reply.kind in ("hrr", "server_hello") and reply.group == group
 
@@ -138,6 +192,8 @@ class TlsResult:
     pq_groups: list[str] = field(default_factory=list)
     cert_der: bytes | None = field(default=None, repr=False)
     chain_der: list[bytes] = field(default_factory=list, repr=False)
+    starttls: str | None = None
+    starttls_offered: bool | None = None
     error: str | None = None
 
 
@@ -156,25 +212,40 @@ def peer_chain(s: ssl.SSLSocket) -> list[bytes]:
     return [c if isinstance(c, bytes) else c.public_bytes(ssl._ssl.ENCODING_DER) for c in chain]
 
 
-def scan_tls(host: str, port: int = 443, timeout: float = 5.0, groups: list[int] | None = None) -> TlsResult:
-    res = TlsResult(host, port)
+def scan_tls(host: str, port: int = 443, timeout: float = 5.0, groups: list[int] | None = None,
+             starttls: str | None = None) -> TlsResult:
+    """Full handshake for version + chain, then one HRR probe per group.
+
+    If the full handshake fails (e.g. a Modbus/TCP Security server that insists on a client
+    certificate under TLS 1.2), the group probes still run, because they stop before authentication.
+    """
+    res = TlsResult(host, port, starttls=starttls)
     ctx = ssl.create_default_context()
     ctx.check_hostname = False
     ctx.verify_mode = ssl.CERT_NONE
+    handshake_ok = False
     try:
-        with socket.create_connection((host, port), timeout=timeout) as raw, ctx.wrap_socket(raw, server_hostname=host) as s:
+        with open_tls_socket(host, port, timeout, starttls) as raw, ctx.wrap_socket(raw, server_hostname=host) as s:
             res.tls_version = s.version()
             res.cert_der = s.getpeercert(binary_form=True)
             res.chain_der = peer_chain(s)
-    except (OSError, ssl.SSLError) as e:
-        res.reachable, res.error = False, str(e)
+            handshake_ok = True
+        if starttls:
+            res.starttls_offered = True
+    except NoStartTLS as e:
+        res.starttls_offered, res.error = False, str(e)
         return res
+    except (OSError, ssl.SSLError, ConnectionError) as e:
+        res.error = f"full handshake failed: {e}"
     todo = groups or list(GROUPS)
     with ThreadPoolExecutor(max_workers=len(todo)) as pool:  # one short-lived connection per group
-        supported = list(pool.map(lambda g: probe_group(host, port, g, timeout), todo))
+        supported = list(pool.map(lambda g: probe_group(host, port, g, timeout, starttls=starttls), todo))
     for g, ok in zip(todo, supported):
         if ok:
             res.groups.append(GROUPS[g])
             if g in PQ_GROUPS:
                 res.pq_groups.append(GROUPS[g])
+    res.reachable = handshake_ok or bool(res.groups)
+    if starttls and res.reachable:
+        res.starttls_offered = True
     return res
