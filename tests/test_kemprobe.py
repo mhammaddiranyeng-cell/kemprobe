@@ -181,3 +181,30 @@ def test_scan_runs_in_parallel_and_keeps_order(monkeypatch):
     out = inventory.scan([f"h{i}" for i in range(8)], workers=8)
     assert time.perf_counter() - t0 < 1.0
     assert [a.target for a in out] == [f"h{i}" for i in range(8)]
+
+
+def test_split_concatenated_der_chain():
+    from kemprobe.certs import split_der_chain
+    chain = make_chain()
+    parts = split_der_chain(chain[0] + chain[1])
+    assert parts == chain
+    assert [inspect_cert(p).key_type for p in parts] == ["ECDSA-secp256r1", "RSA"]
+
+
+def test_one_bad_target_does_not_crash_the_run(monkeypatch):
+    from kemprobe import inventory
+
+    def boom(target, timeout=5.0):
+        raise ValueError("garbage from server")
+
+    monkeypatch.setattr(inventory, "_scan_one", boom)
+    a = inventory.scan_one("plc:4840")
+    assert not a.reachable and "garbage" in a.findings[0].message
+
+
+def test_opcua_policy_families():
+    from kemprobe.opcua import policy_risk
+    assert policy_risk("Basic128Rsa15")[0] == "critical"
+    assert policy_risk("ECC_nistP256_AesGcm")[0] == "high"
+    assert policy_risk("RSA_DH_ChaChaPoly")[0] == "high"
+    assert policy_risk("Something_New")[0] == "medium"

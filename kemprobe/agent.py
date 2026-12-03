@@ -19,10 +19,16 @@ SYSTEM = (
 ACTIONS = {
     "key-exchange/tls": "Enable hybrid X25519MLKEM768 on the TLS terminator (OpenSSL 3.5+, BoringSSL/AWS-LC, or a CDN/load balancer that supports it).",
     "key-exchange/ssh": "Upgrade to OpenSSH 9.9+ and put mlkem768x25519-sha256 first in KexAlgorithms.",
+    "key-exchange/opcua": "The offered OPC UA policies are classical: segment the network, carry OPC UA over a PQ-hybrid tunnel (TLS 1.3 with X25519MLKEM768 or a PQ VPN), and track OPC Foundation PQC work for crypto-agile upgrades.",
+    "key-exchange/mqtts": "Enable X25519MLKEM768 on the MQTT broker's TLS listener (e.g. Mosquitto or EMQX built against OpenSSL 3.5+) and check that devices' TLS stacks can negotiate it.",
+    "key-exchange/modbus-tls": "Modbus/TCP Security runs over TLS: enable X25519MLKEM768 on the gateway or PLC TLS stack, or terminate on a PQ-capable proxy.",
+    "key-exchange/smtp": "Enable X25519MLKEM768 on the MTA's TLS library (Postfix/Exim built against OpenSSL 3.5+).",
+    "opcua-policy": "Disable SecurityPolicy None and the deprecated Basic128Rsa15 / Basic256 policies; keep Aes256_Sha256_RsaPss or Basic256Sha256 with SignAndEncrypt.",
+    "opcua-auth": "Require UserName or X.509 user tokens on secured endpoints.",
     "chain": "Ask your CA for its ML-DSA / composite-certificate roadmap; replace weak or SHA-1 intermediates now; track which clients can validate PQ chains.",
     "certificate": "Inventory the issuing CA; plan ML-DSA or composite certificates once your CA and clients support them; keep RSA ≥ 3072 / ECDSA P-384 meanwhile.",
     "host-key": "Rotate to Ed25519 now and track OpenSSH PQ signature support; remove DSA keys immediately.",
-    "protocol": "Move the endpoint to TLS 1.3; ML-KEM groups are TLS 1.3-only.",
+    "protocol": "Move the endpoint to TLS 1.3 (ML-KEM groups are TLS 1.3-only) and require STARTTLS where it is optional.",
 }
 
 

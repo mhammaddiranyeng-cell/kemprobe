@@ -5,13 +5,13 @@ build-backend = "hatchling.build"
 [project]
 name = "kemprobe"
 dynamic = ["version"]
-description = "Post-quantum readiness scanner: detects ML-KEM key exchange on TLS/SSH, inventories certificate chains and host keys, and writes a migration plan."
+description = "Post-quantum readiness inventory for IT and OT: ML-KEM on TLS/SSH/SMTP/MQTT/Modbus-TLS, OPC UA security policies, certificate chains, migration plan."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "Mhammad Ali Dirany" }]
-keywords = ["post-quantum", "pqc", "ml-kem", "tls", "ssh", "cryptography", "security", "crypto-inventory"]
+keywords = ["post-quantum", "opc-ua", "ics", "ot-security", "mqtt", "modbus", "pqc", "ml-kem", "tls", "ssh", "cryptography", "security", "crypto-inventory"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",
@@ -24,7 +24,7 @@ dependencies = ["cryptography>=42"]
 
 [project.optional-dependencies]
 ai = ["anthropic>=0.70"]
-dev = ["pytest>=8", "anthropic>=0.70"]
+dev = ["pytest>=8", "anthropic>=0.70", "asyncua>=1.1"]
 
 [project.scripts]
 kemprobe = "kemprobe.cli:main"

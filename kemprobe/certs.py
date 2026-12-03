@@ -24,6 +24,21 @@ class CertInfo:
     quantum_safe: bool
 
 
+def split_der_chain(blob: bytes) -> list[bytes]:
+    """Split concatenated DER certificates (OPC UA may send leaf + issuers in one ByteString)."""
+    out, p = [], 0
+    while p + 2 <= len(blob) and blob[p] == 0x30:
+        n = blob[p + 1]
+        if n < 0x80:
+            hdr, length = 2, n
+        else:
+            k = n & 0x7F
+            hdr, length = 2 + k, int.from_bytes(blob[p + 2:p + 2 + k], "big")
+        out.append(blob[p:p + hdr + length])
+        p += hdr + length
+    return out or [blob]
+
+
 def inspect_cert(der: bytes) -> CertInfo:
     c = x509.load_der_x509_certificate(der)
     sig_oid = c.signature_algorithm_oid.dotted_string
