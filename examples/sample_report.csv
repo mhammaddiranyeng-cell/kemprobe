@@ -1,5 +1,8 @@
 target,service,risk,pq_key_exchange,signature_or_hostkey,tls_version
 cloudflare.com:443,tls,medium,X25519MLKEM768;X25519Kyber768Draft00,ecdsa-with-SHA256,TLSv1.3
-google.com:443,tls,medium,X25519MLKEM768;MLKEM1024,ecdsa-with-SHA256,TLSv1.3
 github.com:443,tls,high,none,ecdsa-with-SHA256,TLSv1.3
 github.com:22,ssh,medium,mlkem768x25519-sha256;sntrup761x25519-sha512;sntrup761x25519-sha512@openssh.com,ssh-ed25519;ecdsa-sha2-nistp256;rsa-sha2-512,
+gmail-smtp-in.l.google.com:25,smtp,medium,X25519MLKEM768;MLKEM1024,ecdsa-with-SHA256,TLSv1.3
+test.mosquitto.org:8883,mqtts,medium,X25519MLKEM768,sha256WithRSAEncryption,TLSv1.3
+milo.digitalpetri.com:62541,opcua,high,none,sha256WithRSAEncryption,
+opcuademo.sterfive.com:26543,opcua,high,none,sha256WithRSAEncryption,

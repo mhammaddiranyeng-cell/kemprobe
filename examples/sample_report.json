@@ -70,75 +70,6 @@
     "risk": "medium"
   },
   {
-    "target": "google.com:443",
-    "service": "tls",
-    "reachable": true,
-    "details": {
-      "tls_version": "TLSv1.3",
-      "groups": [
-        "X25519MLKEM768",
-        "MLKEM1024",
-        "x25519",
-        "secp256r1"
-      ],
-      "pq_groups": [
-        "X25519MLKEM768",
-        "MLKEM1024"
-      ],
-      "certificate": {
-        "subject": "CN=*.google.com",
-        "issuer": "CN=WE2,O=Google Trust Services,C=US",
-        "not_after": "2027-01-26",
-        "signature_algorithm": "ecdsa-with-SHA256",
-        "key_type": "ECDSA-secp256r1",
-        "key_bits": 256,
-        "quantum_safe": false
-      },
-      "chain": [
-        {
-          "subject": "CN=*.google.com",
-          "issuer": "CN=WE2,O=Google Trust Services,C=US",
-          "not_after": "2027-01-26",
-          "signature_algorithm": "ecdsa-with-SHA256",
-          "key_type": "ECDSA-secp256r1",
-          "key_bits": 256,
-          "quantum_safe": false
-        },
-        {
-          "subject": "CN=WE2,O=Google Trust Services,C=US",
-          "issuer": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
-          "not_after": "2029-02-20",
-          "signature_algorithm": "ecdsa-with-SHA384",
-          "key_type": "ECDSA-secp256r1",
-          "key_bits": 256,
-          "quantum_safe": false
-        },
-        {
-          "subject": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
-          "issuer": "CN=GlobalSign Root CA,OU=Root CA,O=GlobalSign nv-sa,C=BE",
-          "not_after": "2028-01-28",
-          "signature_algorithm": "sha256WithRSAEncryption",
-          "key_type": "ECDSA-secp384r1",
-          "key_bits": 384,
-          "quantum_safe": false
-        }
-      ]
-    },
-    "findings": [
-      {
-        "risk": "ok",
-        "area": "key-exchange",
-        "message": "PQ hybrid key exchange supported: X25519MLKEM768, MLKEM1024"
-      },
-      {
-        "risk": "medium",
-        "area": "chain",
-        "message": "Every certificate in the served chain is quantum-vulnerable: ECDSA-secp256r1 \u2190 ECDSA-secp256r1 \u2190 ECDSA-secp384r1"
-      }
-    ],
-    "risk": "medium"
-  },
-  {
     "target": "github.com:443",
     "service": "tls",
     "reachable": true,
@@ -246,5 +177,729 @@
       }
     ],
     "risk": "medium"
+  },
+  {
+    "target": "gmail-smtp-in.l.google.com:25",
+    "service": "smtp",
+    "reachable": true,
+    "details": {
+      "tls_version": "TLSv1.3",
+      "groups": [
+        "X25519MLKEM768",
+        "MLKEM1024",
+        "x25519",
+        "secp256r1"
+      ],
+      "pq_groups": [
+        "X25519MLKEM768",
+        "MLKEM1024"
+      ],
+      "certificate": {
+        "subject": "CN=mx.google.com",
+        "issuer": "CN=WE2,O=Google Trust Services,C=US",
+        "not_after": "2027-01-26",
+        "signature_algorithm": "ecdsa-with-SHA256",
+        "key_type": "ECDSA-secp256r1",
+        "key_bits": 256,
+        "quantum_safe": false
+      },
+      "chain": [
+        {
+          "subject": "CN=mx.google.com",
+          "issuer": "CN=WE2,O=Google Trust Services,C=US",
+          "not_after": "2027-01-26",
+          "signature_algorithm": "ecdsa-with-SHA256",
+          "key_type": "ECDSA-secp256r1",
+          "key_bits": 256,
+          "quantum_safe": false
+        },
+        {
+          "subject": "CN=WE2,O=Google Trust Services,C=US",
+          "issuer": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+          "not_after": "2029-02-20",
+          "signature_algorithm": "ecdsa-with-SHA384",
+          "key_type": "ECDSA-secp256r1",
+          "key_bits": 256,
+          "quantum_safe": false
+        },
+        {
+          "subject": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+          "issuer": "CN=GlobalSign Root CA,OU=Root CA,O=GlobalSign nv-sa,C=BE",
+          "not_after": "2028-01-28",
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "key_type": "ECDSA-secp384r1",
+          "key_bits": 384,
+          "quantum_safe": false
+        }
+      ]
+    },
+    "findings": [
+      {
+        "risk": "ok",
+        "area": "key-exchange",
+        "message": "PQ hybrid key exchange supported: X25519MLKEM768, MLKEM1024"
+      },
+      {
+        "risk": "medium",
+        "area": "chain",
+        "message": "Every certificate in the served chain is quantum-vulnerable: ECDSA-secp256r1 \u2190 ECDSA-secp256r1 \u2190 ECDSA-secp384r1"
+      }
+    ],
+    "risk": "medium"
+  },
+  {
+    "target": "test.mosquitto.org:8883",
+    "service": "mqtts",
+    "reachable": true,
+    "details": {
+      "tls_version": "TLSv1.3",
+      "groups": [
+        "X25519MLKEM768",
+        "x25519",
+        "secp256r1",
+        "secp384r1"
+      ],
+      "pq_groups": [
+        "X25519MLKEM768"
+      ],
+      "certificate": {
+        "subject": "CN=test.mosquitto.org,OU=Public server,O=Mosquitto,L=Derby,ST=United Kingdom,C=GB",
+        "issuer": "1.2.840.113549.1.9.1=roger@atchoo.org,CN=mosquitto.org,OU=CA,O=Mosquitto,L=Derby,ST=United Kingdom,C=GB",
+        "not_after": "2030-06-06",
+        "signature_algorithm": "sha256WithRSAEncryption",
+        "key_type": "RSA",
+        "key_bits": 2048,
+        "quantum_safe": false
+      },
+      "chain": [
+        {
+          "subject": "CN=test.mosquitto.org,OU=Public server,O=Mosquitto,L=Derby,ST=United Kingdom,C=GB",
+          "issuer": "1.2.840.113549.1.9.1=roger@atchoo.org,CN=mosquitto.org,OU=CA,O=Mosquitto,L=Derby,ST=United Kingdom,C=GB",
+          "not_after": "2030-06-06",
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "quantum_safe": false
+        }
+      ]
+    },
+    "findings": [
+      {
+        "risk": "ok",
+        "area": "key-exchange",
+        "message": "PQ hybrid key exchange supported: X25519MLKEM768"
+      },
+      {
+        "risk": "medium",
+        "area": "certificate",
+        "message": "sha256WithRSAEncryption / RSA signature is quantum-vulnerable; plan ML-DSA migration"
+      }
+    ],
+    "risk": "medium"
+  },
+  {
+    "target": "milo.digitalpetri.com:62541",
+    "service": "opcua",
+    "reachable": true,
+    "details": {
+      "endpoints": [
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "None",
+          "policy": "None",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 32
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "Aes128_Sha256_RsaOaep",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 68
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "Aes128_Sha256_RsaOaep",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 132
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "Basic256Sha256",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 72
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "Basic256Sha256",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 136
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "Aes256_Sha256_RsaPss",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 72
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "Aes256_Sha256_RsaPss",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 136
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "RSA_DH_AesGcm",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 68
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "RSA_DH_AesGcm",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 132
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "RSA_DH_ChaChaPoly",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 68
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "RSA_DH_ChaChaPoly",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 132
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "ECC_nistP256_AesGcm",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 68
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "ECC_nistP256_AesGcm",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 132
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "ECC_nistP256_ChaChaPoly",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 68
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "ECC_nistP256_ChaChaPoly",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 132
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "ECC_nistP384_AesGcm",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 72
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "ECC_nistP384_AesGcm",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 136
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "ECC_nistP384_ChaChaPoly",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 72
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "ECC_nistP384_ChaChaPoly",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 136
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "ECC_brainpoolP256r1_AesGcm",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 68
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "ECC_brainpoolP256r1_AesGcm",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 132
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "ECC_brainpoolP256r1_ChaChaPoly",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 68
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "ECC_brainpoolP256r1_ChaChaPoly",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 132
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "ECC_brainpoolP384r1_AesGcm",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 72
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "ECC_brainpoolP384r1_AesGcm",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 136
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "ECC_brainpoolP384r1_ChaChaPoly",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 72
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "ECC_brainpoolP384r1_ChaChaPoly",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 136
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "ECC_curve25519_AesGcm",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 68
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "ECC_curve25519_AesGcm",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 132
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "ECC_curve25519_ChaChaPoly",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 68
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "ECC_curve25519_ChaChaPoly",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 132
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "ECC_curve448_AesGcm",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 72
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "ECC_curve448_AesGcm",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 136
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "Sign",
+          "policy": "ECC_curve448_ChaChaPoly",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 72
+        },
+        {
+          "url": "opc.tcp://milo.digitalpetri.com:62541/milo",
+          "mode": "SignAndEncrypt",
+          "policy": "ECC_curve448_ChaChaPoly",
+          "user_tokens": [
+            "Anonymous",
+            "UserName",
+            "Certificate"
+          ],
+          "security_level": 136
+        }
+      ],
+      "policies": [
+        "Aes128_Sha256_RsaOaep",
+        "Aes256_Sha256_RsaPss",
+        "Basic256Sha256",
+        "ECC_brainpoolP256r1_AesGcm",
+        "ECC_brainpoolP256r1_ChaChaPoly",
+        "ECC_brainpoolP384r1_AesGcm",
+        "ECC_brainpoolP384r1_ChaChaPoly",
+        "ECC_curve25519_AesGcm",
+        "ECC_curve25519_ChaChaPoly",
+        "ECC_curve448_AesGcm",
+        "ECC_curve448_ChaChaPoly",
+        "ECC_nistP256_AesGcm",
+        "ECC_nistP256_ChaChaPoly",
+        "ECC_nistP384_AesGcm",
+        "ECC_nistP384_ChaChaPoly",
+        "None",
+        "RSA_DH_AesGcm",
+        "RSA_DH_ChaChaPoly"
+      ],
+      "certificate": {
+        "subject": "C=US,ST=CA,L=Folsom,OU=dev,O=digitalpetri,CN=Eclipse Milo OPC UA Demo Server",
+        "issuer": "C=US,ST=CA,L=Folsom,OU=dev,O=digitalpetri,CN=Eclipse Milo OPC UA Demo Server",
+        "not_after": "2028-04-02",
+        "signature_algorithm": "sha256WithRSAEncryption",
+        "key_type": "RSA",
+        "key_bits": 2048,
+        "quantum_safe": false
+      },
+      "chain": [
+        {
+          "subject": "C=US,ST=CA,L=Folsom,OU=dev,O=digitalpetri,CN=Eclipse Milo OPC UA Demo Server",
+          "issuer": "C=US,ST=CA,L=Folsom,OU=dev,O=digitalpetri,CN=Eclipse Milo OPC UA Demo Server",
+          "not_after": "2028-04-02",
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "quantum_safe": false
+        }
+      ],
+      "pq_groups": []
+    },
+    "findings": [
+      {
+        "risk": "high",
+        "area": "opcua-policy",
+        "message": "Endpoint with SecurityPolicy None: messages are neither signed nor encrypted"
+      },
+      {
+        "risk": "high",
+        "area": "key-exchange",
+        "message": "OPC UA channel keys are protected only by classical crypto (Aes128_Sha256_RsaOaep, Aes256_Sha256_RsaPss, Basic256Sha256, ECC_brainpoolP256r1_AesGcm, ECC_brainpoolP256r1_ChaChaPoly, ECC_brainpoolP384r1_AesGcm, ECC_brainpoolP384r1_ChaChaPoly, ECC_curve25519_AesGcm, ECC_curve25519_ChaChaPoly, ECC_curve448_AesGcm, ECC_curve448_ChaChaPoly, ECC_nistP256_AesGcm, ECC_nistP256_ChaChaPoly, ECC_nistP384_AesGcm, ECC_nistP384_ChaChaPoly, RSA_DH_AesGcm, RSA_DH_ChaChaPoly): recorded plant traffic is exposed to harvest-now-decrypt-later"
+      },
+      {
+        "risk": "medium",
+        "area": "opcua-auth",
+        "message": "Anonymous user tokens accepted on a secured endpoint"
+      },
+      {
+        "risk": "medium",
+        "area": "certificate",
+        "message": "Application certificate RSA-2048 is quantum-vulnerable"
+      }
+    ],
+    "risk": "high"
+  },
+  {
+    "target": "opcuademo.sterfive.com:26543",
+    "service": "opcua",
+    "reachable": true,
+    "details": {
+      "endpoints": [
+        {
+          "url": "opc.tcp://opcuademo.sterfive.com:26543",
+          "mode": "None",
+          "policy": "None",
+          "user_tokens": [
+            "UserName",
+            "UserName",
+            "Certificate",
+            "Certificate",
+            "Anonymous"
+          ],
+          "security_level": 1
+        },
+        {
+          "url": "opc.tcp://opcuademo.sterfive.com:26543",
+          "mode": "Sign",
+          "policy": "Basic256Sha256",
+          "user_tokens": [
+            "UserName",
+            "Certificate",
+            "Anonymous"
+          ],
+          "security_level": 106
+        },
+        {
+          "url": "opc.tcp://opcuademo.sterfive.com:26543",
+          "mode": "Sign",
+          "policy": "Aes128_Sha256_RsaOaep",
+          "user_tokens": [
+            "UserName",
+            "Certificate",
+            "Anonymous"
+          ],
+          "security_level": 105
+        },
+        {
+          "url": "opc.tcp://opcuademo.sterfive.com:26543",
+          "mode": "Sign",
+          "policy": "Aes256_Sha256_RsaPss",
+          "user_tokens": [
+            "UserName",
+            "Certificate",
+            "Anonymous"
+          ],
+          "security_level": 107
+        },
+        {
+          "url": "opc.tcp://opcuademo.sterfive.com:26543",
+          "mode": "SignAndEncrypt",
+          "policy": "Basic256Sha256",
+          "user_tokens": [
+            "UserName",
+            "Certificate",
+            "Anonymous"
+          ],
+          "security_level": 206
+        },
+        {
+          "url": "opc.tcp://opcuademo.sterfive.com:26543",
+          "mode": "SignAndEncrypt",
+          "policy": "Aes128_Sha256_RsaOaep",
+          "user_tokens": [
+            "UserName",
+            "Certificate",
+            "Anonymous"
+          ],
+          "security_level": 205
+        },
+        {
+          "url": "opc.tcp://opcuademo.sterfive.com:26543",
+          "mode": "SignAndEncrypt",
+          "policy": "Aes256_Sha256_RsaPss",
+          "user_tokens": [
+            "UserName",
+            "Certificate",
+            "Anonymous"
+          ],
+          "security_level": 207
+        }
+      ],
+      "policies": [
+        "Aes128_Sha256_RsaOaep",
+        "Aes256_Sha256_RsaPss",
+        "Basic256Sha256",
+        "None"
+      ],
+      "certificate": {
+        "subject": "CN=NodeOPCUA Certifiable Server@opcuademo.sterfive.com,O=Sterfive,L=Orleans,C=FR",
+        "issuer": "CN=NodeOPCUA-CA",
+        "not_after": "2027-09-22",
+        "signature_algorithm": "sha256WithRSAEncryption",
+        "key_type": "RSA",
+        "key_bits": 2048,
+        "quantum_safe": false
+      },
+      "chain": [
+        {
+          "subject": "CN=NodeOPCUA Certifiable Server@opcuademo.sterfive.com,O=Sterfive,L=Orleans,C=FR",
+          "issuer": "CN=NodeOPCUA-CA",
+          "not_after": "2027-09-22",
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "quantum_safe": false
+        },
+        {
+          "subject": "CN=NodeOPCUA-CA",
+          "issuer": "CN=NodeOPCUA-CA",
+          "not_after": "2036-09-21",
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "key_type": "RSA",
+          "key_bits": 4096,
+          "quantum_safe": false
+        }
+      ],
+      "pq_groups": []
+    },
+    "findings": [
+      {
+        "risk": "high",
+        "area": "opcua-policy",
+        "message": "Endpoint with SecurityPolicy None: messages are neither signed nor encrypted"
+      },
+      {
+        "risk": "high",
+        "area": "key-exchange",
+        "message": "OPC UA channel keys are protected only by classical crypto (Aes128_Sha256_RsaOaep, Aes256_Sha256_RsaPss, Basic256Sha256): recorded plant traffic is exposed to harvest-now-decrypt-later"
+      },
+      {
+        "risk": "medium",
+        "area": "opcua-auth",
+        "message": "Anonymous user tokens accepted on a secured endpoint"
+      },
+      {
+        "risk": "medium",
+        "area": "certificate",
+        "message": "Application certificate RSA-2048 is quantum-vulnerable"
+      }
+    ],
+    "risk": "high"
   }
 ]

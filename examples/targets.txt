@@ -1,4 +1,10 @@
+# Web
 cloudflare.com
-google.com
 github.com
 ssh://github.com
+# Mail
+smtp://gmail-smtp-in.l.google.com
+# IoT / industrial (public test servers)
+mqtts://test.mosquitto.org
+opc.tcp://milo.digitalpetri.com:62541/milo
+opc.tcp://opcuademo.sterfive.com:26543

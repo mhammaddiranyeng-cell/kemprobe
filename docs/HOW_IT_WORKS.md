@@ -36,5 +36,17 @@ kemprobe reads that first record and closes the connection. It never sends a key
 ## SSH
 SSH is simpler. Right after the version banners, both sides send `SSH_MSG_KEXINIT` (message 20) **in the clear**, listing their algorithms in preference order. kemprobe reads the server's list and disconnects, without logging in. `mlkem768x25519-sha256` (OpenSSH 9.9+) and `sntrup761x25519-sha512` (OpenSSH 9.0+) are the post-quantum hybrid key exchanges.
 
+## OPC UA
+OPC UA (IEC 62541) does not use TLS on `opc.tcp`. It has its own secure channel, protected by a **SecurityPolicy** that fixes the algorithms: for example `Basic256Sha256` (RSA-OAEP key transport, RSA signatures) or the 1.05 `ECC_nistP256_*` policies. A client discovers what a server offers by calling **GetEndpoints** over a channel with policy `None`. Servers must allow this, because the client cannot pick a secure endpoint before it knows the list.
+
+kemprobe speaks the binary protocol directly:
+
+1. `HEL` → `ACK`: agree buffer sizes and send the endpoint URL. Some servers (e.g. Eclipse Milo) reject a URL without their path, so `opc.tcp://host:port/path` is honoured.
+2. `OPN` with policy `None` → OpenSecureChannelResponse (channel id + token id).
+3. `MSG` GetEndpoints → list of endpoints, each with SecurityMode, SecurityPolicyUri, the server's application certificate and the user-token types.
+4. `CLO` and disconnect.
+
+No session is created, nobody logs in and no process data is read. The OPC UA policies seen in practice (RSA, ECC and RSA-DH families) all rely on classical public-key crypto, so a secured OPC UA channel recorded today is a harvest-now-decrypt-later target. Until PQ policies are standardised and deployed, the practical mitigations are network segmentation and carrying OPC UA through a PQ-hybrid tunnel. The server certificate field may hold the whole chain concatenated, so kemprobe splits it on DER boundaries.
+
 ## Why key exchange is rated higher risk than signatures
 An attacker can *record* encrypted traffic today and decrypt it once a quantum computer exists ("harvest now, decrypt later"), so key exchange protects confidentiality retroactively. A signature only has to resist forgery **at the moment of the handshake**, so classical certificates become a problem later, when quantum computers are actually running. That is why kemprobe rates missing ML-KEM as **high** and classical certificate chains as **medium**.
