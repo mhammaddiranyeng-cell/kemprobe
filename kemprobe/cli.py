@@ -1,7 +1,7 @@
-"""pqcscan CLI.
+"""kemprobe CLI.
 
-  python -m pqcscan.cli cloudflare.com ssh://github.com --out report
-  python -m pqcscan.cli -f targets.txt --plan
+  python -m kemprobe.cli cloudflare.com ssh://github.com --out report
+  python -m kemprobe.cli -f targets.txt --plan
 """
 from __future__ import annotations
 

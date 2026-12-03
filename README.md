@@ -2,14 +2,14 @@
 
 ![CI](../../actions/workflows/ci.yml/badge.svg)
 
-**Is your infrastructure ready for post-quantum cryptography?** `pqcscan` checks TLS and SSH endpoints for **ML-KEM (FIPS 203) hybrid key exchange**, inventories **certificate signature algorithms** and **SSH host-key types**, flags *harvest-now-decrypt-later* exposure, and produces a crypto inventory (JSON / CSV / Markdown) plus a prioritised migration plan — written by Claude, or by built-in rules offline.
+**Is your infrastructure ready for post-quantum cryptography?** `kemprobe` checks TLS and SSH endpoints for **ML-KEM (FIPS 203) hybrid key exchange**, inventories **certificate signature algorithms** and **SSH host-key types**, flags *harvest-now-decrypt-later* exposure, and produces a crypto inventory (JSON / CSV / Markdown) plus a prioritised migration plan — written by Claude, or by built-in rules offline.
 
 Built for security teams in banks, telecoms and government (CBUAE, SAMA, NCA and EU NIS2 environments) that need a first **cryptographic bill of materials** before a PQC migration.
 
 ## Real output (Dec 2026)
 
 ```
-$ python -m pqcscan cloudflare.com google.com github.com ssh://github.com --plan
+$ python -m kemprobe cloudflare.com google.com github.com ssh://github.com --plan
 ```
 
 | Target | Service | Risk | PQ key exchange | Signature / host key |
@@ -35,8 +35,8 @@ Full sample: [`examples/sample_report.md`](examples/sample_report.md), [`.json`]
 
 ```bash
 pip install -r requirements.txt
-python -m pqcscan bank.example.com ssh://bastion.example.com:2222 --out inventory
-python -m pqcscan -f examples/targets.txt --out inventory --plan     # writes inventory.{json,csv,md,plan.md}
+python -m kemprobe bank.example.com ssh://bastion.example.com:2222 --out inventory
+python -m kemprobe -f examples/targets.txt --out inventory --plan     # writes inventory.{json,csv,md,plan.md}
 export ANTHROPIC_API_KEY=...                                         # optional: Claude-written plan
 ```
 

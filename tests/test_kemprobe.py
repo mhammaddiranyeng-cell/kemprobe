@@ -8,11 +8,11 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec, rsa
 from cryptography.x509.oid import NameOID
 
-from pqcscan import tls
-from pqcscan.agent import rule_plan
-from pqcscan.certs import inspect_cert
-from pqcscan.inventory import assess_ssh, assess_tls, parse_target, to_csv, to_markdown
-from pqcscan.ssh import SshResult, parse_kexinit, scan_ssh
+from kemprobe import tls
+from kemprobe.agent import rule_plan
+from kemprobe.certs import inspect_cert
+from kemprobe.inventory import assess_ssh, assess_tls, parse_target, to_csv, to_markdown
+from kemprobe.ssh import SshResult, parse_kexinit, scan_ssh
 
 
 def serve_once(handler):
