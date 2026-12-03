@@ -1,0 +1,163 @@
+[
+  {
+    "target": "cloudflare.com:443",
+    "service": "tls",
+    "reachable": true,
+    "details": {
+      "tls_version": "TLSv1.3",
+      "groups": [
+        "X25519MLKEM768",
+        "X25519Kyber768Draft00",
+        "x25519",
+        "secp256r1",
+        "secp384r1"
+      ],
+      "pq_groups": [
+        "X25519MLKEM768",
+        "X25519Kyber768Draft00"
+      ],
+      "certificate": {
+        "subject": "CN=cloudflare.com",
+        "issuer": "CN=WE1,O=Google Trust Services,C=US",
+        "not_after": "2027-02-01",
+        "signature_algorithm": "ecdsa-with-SHA256",
+        "key_type": "ECDSA-secp256r1",
+        "key_bits": 256,
+        "quantum_safe": false
+      }
+    },
+    "findings": [
+      {
+        "risk": "ok",
+        "area": "key-exchange",
+        "message": "PQ hybrid key exchange supported: X25519MLKEM768, X25519Kyber768Draft00"
+      },
+      {
+        "risk": "medium",
+        "area": "certificate",
+        "message": "ecdsa-with-SHA256 / ECDSA-secp256r1 signature is quantum-vulnerable; plan ML-DSA migration"
+      }
+    ],
+    "risk": "medium"
+  },
+  {
+    "target": "google.com:443",
+    "service": "tls",
+    "reachable": true,
+    "details": {
+      "tls_version": "TLSv1.3",
+      "groups": [
+        "X25519MLKEM768",
+        "MLKEM1024",
+        "x25519",
+        "secp256r1"
+      ],
+      "pq_groups": [
+        "X25519MLKEM768",
+        "MLKEM1024"
+      ],
+      "certificate": {
+        "subject": "CN=*.google.com",
+        "issuer": "CN=WE2,O=Google Trust Services,C=US",
+        "not_after": "2027-01-26",
+        "signature_algorithm": "ecdsa-with-SHA256",
+        "key_type": "ECDSA-secp256r1",
+        "key_bits": 256,
+        "quantum_safe": false
+      }
+    },
+    "findings": [
+      {
+        "risk": "ok",
+        "area": "key-exchange",
+        "message": "PQ hybrid key exchange supported: X25519MLKEM768, MLKEM1024"
+      },
+      {
+        "risk": "medium",
+        "area": "certificate",
+        "message": "ecdsa-with-SHA256 / ECDSA-secp256r1 signature is quantum-vulnerable; plan ML-DSA migration"
+      }
+    ],
+    "risk": "medium"
+  },
+  {
+    "target": "github.com:443",
+    "service": "tls",
+    "reachable": true,
+    "details": {
+      "tls_version": "TLSv1.3",
+      "groups": [
+        "x25519",
+        "secp256r1"
+      ],
+      "pq_groups": [],
+      "certificate": {
+        "subject": "CN=github.com",
+        "issuer": "CN=Sectigo Public Server Authentication CA DV E36,O=Sectigo Limited,C=GB",
+        "not_after": "2027-01-27",
+        "signature_algorithm": "ecdsa-with-SHA256",
+        "key_type": "ECDSA-secp256r1",
+        "key_bits": 256,
+        "quantum_safe": false
+      }
+    },
+    "findings": [
+      {
+        "risk": "high",
+        "area": "key-exchange",
+        "message": "No ML-KEM key exchange: traffic is exposed to harvest-now-decrypt-later"
+      },
+      {
+        "risk": "medium",
+        "area": "certificate",
+        "message": "ecdsa-with-SHA256 / ECDSA-secp256r1 signature is quantum-vulnerable; plan ML-DSA migration"
+      }
+    ],
+    "risk": "high"
+  },
+  {
+    "target": "github.com:22",
+    "service": "ssh",
+    "reachable": true,
+    "details": {
+      "banner": "SSH-2.0-91c8027f",
+      "kex": [
+        "mlkem768x25519-sha256",
+        "sntrup761x25519-sha512",
+        "sntrup761x25519-sha512@openssh.com",
+        "curve25519-sha256",
+        "curve25519-sha256@libssh.org",
+        "ecdh-sha2-nistp256",
+        "ecdh-sha2-nistp384",
+        "ecdh-sha2-nistp521",
+        "diffie-hellman-group-exchange-sha256",
+        "kex-strict-s-v00@openssh.com"
+      ],
+      "pq_kex": [
+        "mlkem768x25519-sha256",
+        "sntrup761x25519-sha512",
+        "sntrup761x25519-sha512@openssh.com"
+      ],
+      "host_keys": [
+        "ssh-ed25519",
+        "ecdsa-sha2-nistp256",
+        "rsa-sha2-512",
+        "rsa-sha2-256",
+        "ssh-rsa"
+      ]
+    },
+    "findings": [
+      {
+        "risk": "ok",
+        "area": "key-exchange",
+        "message": "PQ hybrid KEX offered: mlkem768x25519-sha256, sntrup761x25519-sha512, sntrup761x25519-sha512@openssh.com"
+      },
+      {
+        "risk": "medium",
+        "area": "host-key",
+        "message": "Host keys are classical (RSA/ECDSA/Ed25519); quantum-vulnerable signatures"
+      }
+    ],
+    "risk": "medium"
+  }
+]

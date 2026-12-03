@@ -1,0 +1,5 @@
+target,service,risk,pq_key_exchange,signature_or_hostkey,tls_version
+cloudflare.com:443,tls,medium,X25519MLKEM768;X25519Kyber768Draft00,ecdsa-with-SHA256,TLSv1.3
+google.com:443,tls,medium,X25519MLKEM768;MLKEM1024,ecdsa-with-SHA256,TLSv1.3
+github.com:443,tls,high,none,ecdsa-with-SHA256,TLSv1.3
+github.com:22,ssh,medium,mlkem768x25519-sha256;sntrup761x25519-sha512;sntrup761x25519-sha512@openssh.com,ssh-ed25519;ecdsa-sha2-nistp256;rsa-sha2-512,
