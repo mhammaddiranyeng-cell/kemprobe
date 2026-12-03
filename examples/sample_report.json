@@ -24,7 +24,36 @@
         "key_type": "ECDSA-secp256r1",
         "key_bits": 256,
         "quantum_safe": false
-      }
+      },
+      "chain": [
+        {
+          "subject": "CN=cloudflare.com",
+          "issuer": "CN=WE1,O=Google Trust Services,C=US",
+          "not_after": "2027-02-01",
+          "signature_algorithm": "ecdsa-with-SHA256",
+          "key_type": "ECDSA-secp256r1",
+          "key_bits": 256,
+          "quantum_safe": false
+        },
+        {
+          "subject": "CN=WE1,O=Google Trust Services,C=US",
+          "issuer": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+          "not_after": "2029-02-20",
+          "signature_algorithm": "ecdsa-with-SHA384",
+          "key_type": "ECDSA-secp256r1",
+          "key_bits": 256,
+          "quantum_safe": false
+        },
+        {
+          "subject": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+          "issuer": "CN=GlobalSign Root CA,OU=Root CA,O=GlobalSign nv-sa,C=BE",
+          "not_after": "2028-01-28",
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "key_type": "ECDSA-secp384r1",
+          "key_bits": 384,
+          "quantum_safe": false
+        }
+      ]
     },
     "findings": [
       {
@@ -34,8 +63,8 @@
       },
       {
         "risk": "medium",
-        "area": "certificate",
-        "message": "ecdsa-with-SHA256 / ECDSA-secp256r1 signature is quantum-vulnerable; plan ML-DSA migration"
+        "area": "chain",
+        "message": "Every certificate in the served chain is quantum-vulnerable: ECDSA-secp256r1 \u2190 ECDSA-secp256r1 \u2190 ECDSA-secp384r1"
       }
     ],
     "risk": "medium"
@@ -64,7 +93,36 @@
         "key_type": "ECDSA-secp256r1",
         "key_bits": 256,
         "quantum_safe": false
-      }
+      },
+      "chain": [
+        {
+          "subject": "CN=*.google.com",
+          "issuer": "CN=WE2,O=Google Trust Services,C=US",
+          "not_after": "2027-01-26",
+          "signature_algorithm": "ecdsa-with-SHA256",
+          "key_type": "ECDSA-secp256r1",
+          "key_bits": 256,
+          "quantum_safe": false
+        },
+        {
+          "subject": "CN=WE2,O=Google Trust Services,C=US",
+          "issuer": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+          "not_after": "2029-02-20",
+          "signature_algorithm": "ecdsa-with-SHA384",
+          "key_type": "ECDSA-secp256r1",
+          "key_bits": 256,
+          "quantum_safe": false
+        },
+        {
+          "subject": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+          "issuer": "CN=GlobalSign Root CA,OU=Root CA,O=GlobalSign nv-sa,C=BE",
+          "not_after": "2028-01-28",
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "key_type": "ECDSA-secp384r1",
+          "key_bits": 384,
+          "quantum_safe": false
+        }
+      ]
     },
     "findings": [
       {
@@ -74,8 +132,8 @@
       },
       {
         "risk": "medium",
-        "area": "certificate",
-        "message": "ecdsa-with-SHA256 / ECDSA-secp256r1 signature is quantum-vulnerable; plan ML-DSA migration"
+        "area": "chain",
+        "message": "Every certificate in the served chain is quantum-vulnerable: ECDSA-secp256r1 \u2190 ECDSA-secp256r1 \u2190 ECDSA-secp384r1"
       }
     ],
     "risk": "medium"
@@ -99,7 +157,36 @@
         "key_type": "ECDSA-secp256r1",
         "key_bits": 256,
         "quantum_safe": false
-      }
+      },
+      "chain": [
+        {
+          "subject": "CN=github.com",
+          "issuer": "CN=Sectigo Public Server Authentication CA DV E36,O=Sectigo Limited,C=GB",
+          "not_after": "2027-01-27",
+          "signature_algorithm": "ecdsa-with-SHA256",
+          "key_type": "ECDSA-secp256r1",
+          "key_bits": 256,
+          "quantum_safe": false
+        },
+        {
+          "subject": "CN=Sectigo Public Server Authentication CA DV E36,O=Sectigo Limited,C=GB",
+          "issuer": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
+          "not_after": "2036-03-21",
+          "signature_algorithm": "ecdsa-with-SHA384",
+          "key_type": "ECDSA-secp256r1",
+          "key_bits": 256,
+          "quantum_safe": false
+        },
+        {
+          "subject": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
+          "issuer": "CN=USERTrust ECC Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+          "not_after": "2038-01-18",
+          "signature_algorithm": "ecdsa-with-SHA384",
+          "key_type": "ECDSA-secp384r1",
+          "key_bits": 384,
+          "quantum_safe": false
+        }
+      ]
     },
     "findings": [
       {
@@ -109,8 +196,8 @@
       },
       {
         "risk": "medium",
-        "area": "certificate",
-        "message": "ecdsa-with-SHA256 / ECDSA-secp256r1 signature is quantum-vulnerable; plan ML-DSA migration"
+        "area": "chain",
+        "message": "Every certificate in the served chain is quantum-vulnerable: ECDSA-secp256r1 \u2190 ECDSA-secp256r1 \u2190 ECDSA-secp384r1"
       }
     ],
     "risk": "high"

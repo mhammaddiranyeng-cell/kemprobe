@@ -124,3 +124,60 @@ def test_cert_inventory_and_tls_assessment():
 def test_parse_target():
     assert parse_target("ssh://github.com") == ("ssh", "github.com", 22)
     assert parse_target("bank.example:8443") == ("tls", "bank.example", 8443)
+
+
+def test_plan_falls_back_on_api_error(monkeypatch):
+    import sys
+    import types
+
+    from kemprobe import agent
+
+    class Boom:
+        def __init__(self, *a, **k):
+            raise RuntimeError("401 invalid x-api-key")
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-bad")
+    monkeypatch.setitem(sys.modules, "anthropic", types.SimpleNamespace(Anthropic=Boom))
+    a = assess_ssh(SshResult("h", 22, kex=["curve25519-sha256"], host_keys=["ssh-ed25519"]))
+    plan, mode = agent.migration_plan([a])
+    assert mode.startswith("rules (Claude unavailable") and "HIGH" in plan
+
+
+def make_chain():
+    from cryptography.x509 import BasicConstraints
+    now = dt.datetime.now(dt.timezone.utc)
+    ca_key = rsa.generate_private_key(65537, 1024)
+    ca_name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Weak Intermediate CA")])
+    ca = (x509.CertificateBuilder().subject_name(ca_name).issuer_name(ca_name).public_key(ca_key.public_key())
+          .serial_number(2).not_valid_before(now).not_valid_after(now + dt.timedelta(days=30))
+          .add_extension(BasicConstraints(ca=True, path_length=None), critical=True).sign(ca_key, hashes.SHA256()))
+    leaf_key = ec.generate_private_key(ec.SECP256R1())
+    leaf = (x509.CertificateBuilder().subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "leaf")]))
+            .issuer_name(ca_name).public_key(leaf_key.public_key()).serial_number(3)
+            .not_valid_before(now).not_valid_after(now + dt.timedelta(days=30)).sign(ca_key, hashes.SHA256()))
+    return [c.public_bytes(serialization.Encoding.DER) for c in (leaf, ca)]
+
+
+def test_full_chain_is_inventoried():
+    chain = make_chain()
+    a = assess_tls(tls.TlsResult("h", 443, tls_version="TLSv1.3", groups=["X25519MLKEM768"],
+                                 pq_groups=["X25519MLKEM768"], cert_der=chain[0], chain_der=chain))
+    assert [c["key_type"] for c in a.details["chain"]] == ["ECDSA-secp256r1", "RSA"]
+    assert a.risk == "critical"  # RSA-1024 intermediate
+    assert any(f.area == "chain" and "RSA-1024" in f.message for f in a.findings)
+
+
+def test_scan_runs_in_parallel_and_keeps_order(monkeypatch):
+    import time
+
+    from kemprobe import inventory
+
+    def slow(target, timeout=5.0):
+        time.sleep(0.3)
+        return inventory.Asset(target, "tls", False)
+
+    monkeypatch.setattr(inventory, "scan_one", slow)
+    t0 = time.perf_counter()
+    out = inventory.scan([f"h{i}" for i in range(8)], workers=8)
+    assert time.perf_counter() - t0 < 1.0
+    assert [a.target for a in out] == [f"h{i}" for i in range(8)]

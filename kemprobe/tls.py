@@ -13,6 +13,7 @@ import os
 import socket
 import ssl
 import struct
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 GROUPS = {
@@ -136,7 +137,23 @@ class TlsResult:
     groups: list[str] = field(default_factory=list)
     pq_groups: list[str] = field(default_factory=list)
     cert_der: bytes | None = field(default=None, repr=False)
+    chain_der: list[bytes] = field(default_factory=list, repr=False)
     error: str | None = None
+
+
+def peer_chain(s: ssl.SSLSocket) -> list[bytes]:
+    """DER certificates exactly as the server sent them (leaf first).
+
+    Public API on Python 3.13+, private _sslobj method on 3.10-3.12.
+    """
+    getter = getattr(s, "get_unverified_chain", None) or getattr(s._sslobj, "get_unverified_chain", None)
+    if getter is None:
+        return []
+    try:
+        chain = getter() or []
+    except (ssl.SSLError, ValueError):
+        return []
+    return [c if isinstance(c, bytes) else c.public_bytes(ssl._ssl.ENCODING_DER) for c in chain]
 
 
 def scan_tls(host: str, port: int = 443, timeout: float = 5.0, groups: list[int] | None = None) -> TlsResult:
@@ -148,11 +165,15 @@ def scan_tls(host: str, port: int = 443, timeout: float = 5.0, groups: list[int]
         with socket.create_connection((host, port), timeout=timeout) as raw, ctx.wrap_socket(raw, server_hostname=host) as s:
             res.tls_version = s.version()
             res.cert_der = s.getpeercert(binary_form=True)
+            res.chain_der = peer_chain(s)
     except (OSError, ssl.SSLError) as e:
         res.reachable, res.error = False, str(e)
         return res
-    for g in groups or list(GROUPS):
-        if probe_group(host, port, g, timeout):
+    todo = groups or list(GROUPS)
+    with ThreadPoolExecutor(max_workers=len(todo)) as pool:  # one short-lived connection per group
+        supported = list(pool.map(lambda g: probe_group(host, port, g, timeout), todo))
+    for g, ok in zip(todo, supported):
+        if ok:
             res.groups.append(GROUPS[g])
             if g in PQ_GROUPS:
                 res.pq_groups.append(GROUPS[g])

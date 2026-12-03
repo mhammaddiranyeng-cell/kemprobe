@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
 
 from .certs import CertInfo, inspect_cert
@@ -40,8 +41,9 @@ def assess_tls(r: TlsResult) -> Asset:
         a.findings.append(Finding("low", "reachability", f"not reachable: {r.error}"))
         return a
     cert: CertInfo | None = inspect_cert(r.cert_der) if r.cert_der else None
+    chain = [inspect_cert(d) for d in r.chain_der] or ([cert] if cert else [])
     a.details = {"tls_version": r.tls_version, "groups": r.groups, "pq_groups": r.pq_groups,
-                 "certificate": asdict(cert) if cert else None}
+                 "certificate": asdict(cert) if cert else None, "chain": [asdict(c) for c in chain]}
     if r.pq_groups:
         a.findings.append(Finding("ok", "key-exchange", f"PQ hybrid key exchange supported: {', '.join(r.pq_groups)}"))
     else:
@@ -52,7 +54,15 @@ def assess_tls(r: TlsResult) -> Asset:
     if cert:
         if cert.key_type == "RSA" and (cert.key_bits or 0) < 2048:
             a.findings.append(Finding("critical", "certificate", f"RSA-{cert.key_bits} key is weak even classically"))
-        if not cert.quantum_safe:
+        for i, c in enumerate(chain[1:], 1):
+            if c.key_type in ("RSA", "DSA") and (c.key_bits or 0) < 2048:
+                a.findings.append(Finding("critical", "chain", f"Chain cert #{i} ({c.subject}) uses {c.key_type}-{c.key_bits}"))
+            if "sha1" in c.signature_algorithm.lower() or "md5" in c.signature_algorithm.lower():
+                a.findings.append(Finding("high", "chain", f"Chain cert #{i} ({c.subject}) is signed with {c.signature_algorithm}"))
+        if len(chain) > 1 and not any(c.quantum_safe for c in chain):
+            path = " ← ".join(f"{c.key_type}{'-' + str(c.key_bits) if c.key_type == 'RSA' else ''}" for c in chain)
+            a.findings.append(Finding("medium", "chain", f"Every certificate in the served chain is quantum-vulnerable: {path}"))
+        if not cert.quantum_safe and len(chain) <= 1:
             a.findings.append(Finding("medium", "certificate",
                                       f"{cert.signature_algorithm} / {cert.key_type} signature is quantum-vulnerable; plan ML-DSA migration"))
     return a
@@ -85,12 +95,17 @@ def parse_target(t: str) -> tuple[str, str, int]:
     return service, host, int(port) if port else (22 if service == "ssh" else 443)
 
 
-def scan(targets: list[str], timeout: float = 5.0) -> list[Asset]:
-    out = []
-    for t in targets:
-        service, host, port = parse_target(t)
-        out.append(assess_ssh(scan_ssh(host, port, timeout)) if service == "ssh" else assess_tls(scan_tls(host, port, timeout)))
-    return out
+def scan_one(target: str, timeout: float = 5.0) -> Asset:
+    service, host, port = parse_target(target)
+    if service == "ssh":
+        return assess_ssh(scan_ssh(host, port, timeout))
+    return assess_tls(scan_tls(host, port, timeout))
+
+
+def scan(targets: list[str], timeout: float = 5.0, workers: int = 16) -> list[Asset]:
+    """Scan targets concurrently; results keep the input order."""
+    with ThreadPoolExecutor(max_workers=max(1, min(workers, len(targets)))) as pool:
+        return list(pool.map(lambda t: scan_one(t, timeout), targets))
 
 
 def to_json(assets: list[Asset]) -> str:
