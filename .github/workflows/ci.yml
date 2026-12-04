@@ -14,3 +14,15 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest -q
       - run: kemprobe --help
+
+  oldest-deps:
+    # catches use of APIs newer than the declared minimum (bug found after the 0.4.0 release)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install -e ".[dev]" && pip install "cryptography==42.0.0"
+      - run: python -c "import cryptography; print(cryptography.__version__)"
+      - run: pytest -q
