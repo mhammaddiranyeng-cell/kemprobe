@@ -33,10 +33,10 @@ jobs:
         uses: ./
         continue-on-error: true
         with:
-          targets: github.com      # no ML-KEM on HTTPS yet -> high
-          fail-on: high
+          targets: cloudflare.com  # PQ key exchange, but classical certificates -> medium
+          fail-on: medium
           upload-artifact: "false"
       - name: The gate must have failed
         run: |
           test "${{ steps.kp.outcome }}" = "failure"
-          test "${{ steps.kp.outputs.risk }}" = "high"
+          test "${{ steps.kp.outputs.risk }}" = "medium"
