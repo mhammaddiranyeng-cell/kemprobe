@@ -1,0 +1,112 @@
+name: "kemprobe: post-quantum readiness scan"
+description: "Scan TLS, SSH, SMTP, MQTT, Modbus/TCP Security and OPC UA endpoints for ML-KEM readiness; publish a report and a CycloneDX CBOM."
+author: "Mhammad Ali Dirany"
+branding:
+  icon: "shield"
+  color: "orange"
+
+inputs:
+  targets:
+    description: "Targets, one per line (host[:port], ssh://, smtp://, mqtts://, modbus-tls://, opc.tcp://)"
+    required: false
+    default: ""
+  targets-file:
+    description: "Path to a file with one target per line"
+    required: false
+    default: ""
+  fail-on:
+    description: "Fail the job if any endpoint is at or above this risk: critical, high, medium, low or never"
+    required: false
+    default: "critical"
+  output-dir:
+    description: "Directory for the report files"
+    required: false
+    default: "kemprobe-report"
+  plan:
+    description: "Also write a migration plan (uses Claude when ANTHROPIC_API_KEY is in the environment)"
+    required: false
+    default: "false"
+  upload-artifact:
+    description: "Upload the report directory as a workflow artifact"
+    required: false
+    default: "true"
+  timeout:
+    description: "Per-connection timeout in seconds"
+    required: false
+    default: "8"
+  python-version:
+    description: "Python version used to run kemprobe"
+    required: false
+    default: "3.12"
+
+outputs:
+  risk:
+    description: "Worst risk found across all endpoints (critical, high, medium, low, ok)"
+    value: ${{ steps.scan.outputs.risk }}
+  cbom:
+    description: "Path to the CycloneDX CBOM"
+    value: ${{ steps.scan.outputs.cbom }}
+  report:
+    description: "Path to the Markdown report"
+    value: ${{ steps.scan.outputs.report }}
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install kemprobe
+      shell: bash
+      run: python -m pip install --quiet "${{ github.action_path }}[ai]"
+
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        KP_TARGETS: ${{ inputs.targets }}
+        KP_FILE: ${{ inputs.targets-file }}
+        KP_FAIL_ON: ${{ inputs.fail-on }}
+        KP_OUT: ${{ inputs.output-dir }}
+        KP_PLAN: ${{ inputs.plan }}
+        KP_TIMEOUT: ${{ inputs.timeout }}
+      run: |
+        set -uo pipefail
+        mkdir -p "$KP_OUT"
+        list="$KP_OUT/targets.txt"
+        printf '%s\n' "$KP_TARGETS" > "$list"
+        if [ -n "$KP_FILE" ]; then cat "$KP_FILE" >> "$list"; fi
+        args=(-f "$list" --out "$KP_OUT/report" --timeout "$KP_TIMEOUT" --fail-on "$KP_FAIL_ON" -q)
+        if [ "$KP_PLAN" = "true" ]; then args+=(--plan); fi
+        kemprobe "${args[@]}"
+        rc=$?
+        worst=$(python - "$KP_OUT/report.json" <<'PY'
+        import json, sys
+        order = ["critical", "high", "medium", "low", "ok"]
+        risks = [a["risk"] for a in json.load(open(sys.argv[1]))]
+        print(min(risks, key=order.index) if risks else "ok")
+        PY
+        )
+        {
+          echo "risk=$worst"
+          echo "cbom=$KP_OUT/report.cdx.json"
+          echo "report=$KP_OUT/report.md"
+        } >> "$GITHUB_OUTPUT"
+        cat "$KP_OUT/report.md" >> "$GITHUB_STEP_SUMMARY"
+        if [ -f "$KP_OUT/report.plan.md" ]; then cat "$KP_OUT/report.plan.md" >> "$GITHUB_STEP_SUMMARY"; fi
+        echo "rc=$rc" >> "$GITHUB_OUTPUT"
+
+    - name: Upload report
+      if: always() && inputs.upload-artifact == 'true'
+      uses: actions/upload-artifact@v4
+      with:
+        name: kemprobe-report
+        path: ${{ inputs.output-dir }}
+
+    - name: Apply fail-on threshold
+      if: steps.scan.outputs.rc != '0'
+      shell: bash
+      run: |
+        echo "::error title=kemprobe::Worst risk '${{ steps.scan.outputs.risk }}' is at or above fail-on '${{ inputs.fail-on }}'"
+        exit 1

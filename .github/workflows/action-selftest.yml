@@ -1,0 +1,42 @@
+name: Action self-test
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"   # weekly: catches changes in real-world PQC deployment
+jobs:
+  scan-passes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: kp
+        uses: ./
+        with:
+          targets: |
+            cloudflare.com
+            ssh://github.com
+            mqtts://test.mosquitto.org
+            opc.tcp://opcuademo.sterfive.com:26543
+          fail-on: never
+      - name: Check outputs and CBOM
+        run: |
+          echo "worst risk: ${{ steps.kp.outputs.risk }}"
+          test -s "${{ steps.kp.outputs.cbom }}"
+          test -s "${{ steps.kp.outputs.report }}"
+          python -c "import json,sys; d=json.load(open(sys.argv[1])); assert d['specVersion']=='1.6' and d['components']; print(len(d['components']), 'CBOM components')" "${{ steps.kp.outputs.cbom }}"
+
+  gate-fails:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: kp
+        uses: ./
+        continue-on-error: true
+        with:
+          targets: github.com      # no ML-KEM on HTTPS yet -> high
+          fail-on: high
+          upload-artifact: "false"
+      - name: The gate must have failed
+        run: |
+          test "${{ steps.kp.outcome }}" = "failure"
+          test "${{ steps.kp.outputs.risk }}" = "high"
