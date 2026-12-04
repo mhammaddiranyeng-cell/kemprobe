@@ -4,9 +4,9 @@
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 
-**A post-quantum readiness inventory for whole estates, including industrial and IoT systems.** `kemprobe` probes TLS, SSH, SMTP, MQTT, Modbus/TCP Security and **OPC UA** endpoints for **ML-KEM (FIPS 203) hybrid key exchange**, inventories the **full served certificate chain** and **SSH host-key types**, scores *harvest-now-decrypt-later* exposure, and outputs a crypto inventory (JSON / CSV / Markdown) plus a prioritised migration plan, written by Claude or by built-in rules.
+**A post-quantum readiness inventory for whole estates, including industrial and IoT systems.** `kemprobe` probes TLS, SSH, SMTP, MQTT, Modbus/TCP Security and **OPC UA** endpoints for **ML-KEM (FIPS 203) hybrid key exchange**, inventories the **full served certificate chain** and **SSH host-key types**, scores *harvest-now-decrypt-later* exposure, and outputs a crypto inventory: a **CycloneDX 1.6 CBOM**, JSON, CSV and Markdown, plus a prioritised migration plan written by Claude or by built-in rules. It ships as a CLI, a Python library and a **GitHub Action**.
 
-> Status: **alpha (0.3)**. Formerly `pqcscan`; renamed because [Anvil Secure's pqcscan](https://openwall.com/lists/oss-security/2025/07/10/1) already uses that name.
+> Status: **alpha (0.4)**. Formerly `pqcscan`; renamed because [Anvil Secure's pqcscan](https://openwall.com/lists/oss-security/2025/07/10/1) already uses that name.
 
 ## Real output (Dec 2026)
 
@@ -25,7 +25,7 @@ kemprobe -f examples/targets.txt --plan
 | test.mosquitto.org:8883 | **mqtts** | **medium** | X25519MLKEM768 | sha256WithRSAEncryption |
 
 **The gap is industrial.** Web, mail and even a public MQTT broker already negotiate ML-KEM. Both public OPC UA reference servers offer only RSA/ECC policies (none of the 17 policies Eclipse Milo supports is post-quantum), plus an unencrypted `None` endpoint and anonymous logins. Certificates are classical everywhere.
-Full sample: [`report.md`](examples/sample_report.md) · [`json`](examples/sample_report.json) · [`csv`](examples/sample_report.csv) · [`plan`](examples/sample_report.plan.md)
+Full sample: [`report.md`](examples/sample_report.md) · [**`CBOM (CycloneDX)`**](examples/sample_report.cdx.json) · [`json`](examples/sample_report.json) · [`csv`](examples/sample_report.csv) · [`plan`](examples/sample_report.plan.md)
 
 ## Install
 
@@ -40,7 +40,8 @@ pip install "git+https://github.com/mhammaddiranyeng-cell/kemprobe"
 
 ```bash
 kemprobe bank.example.com ssh://bastion.example.com:2222 --out inventory
-kemprobe -f targets.txt --workers 32 --out inventory --plan   # inventory.{json,csv,md,plan.md}
+kemprobe -f targets.txt --workers 32 --out inventory --plan   # inventory.{cdx.json,json,csv,md,plan.md}
+kemprobe -f targets.txt --cbom cbom.cdx.json --fail-on high -q # CI gate: exit 1 on any high/critical
 export ANTHROPIC_API_KEY=...                                  # optional; any API error falls back to rules
 ```
 
@@ -54,9 +55,50 @@ export ANTHROPIC_API_KEY=...                                  # optional; any AP
 | `modbus-tls://gw[:port]` (`mbaps://`) | Modbus/TCP Security (mutual TLS); groups are probed even when a client certificate is required | 802 |
 | `opc.tcp://plc[:port][/path]` | OPC UA endpoint discovery: security modes and policies, application certificate (chain), user-token types | 4840 |
 
- The exit code is `1` if any **critical** finding exists, so it can gate CI/CD. As a library: `from kemprobe.inventory import scan`.
+ `--fail-on critical|high|medium|low|never` sets which risk level makes the exit code `1` (default `critical`). As a library: `from kemprobe.inventory import scan`.
 
 > Only scan systems you own or are authorised to assess, and take extra care on live OT networks: agree a window with operations. Each probe is light: one ClientHello per group, one TLS handshake for the chain, one SSH KEXINIT read, and one OPC UA GetEndpoints call on the unauthenticated discovery channel (no session, no reads of the address space). Plaintext Modbus is never touched.
+
+## CycloneDX CBOM
+
+`--out` (or `--cbom PATH`) writes a [CycloneDX 1.6](https://cyclonedx.org/capabilities/cbom/) Cryptography Bill of Materials that can go straight into Dependency-Track or other CBOM tooling:
+
+| CBOM asset | From |
+|---|---|
+| `protocol` | each endpoint: TLS (with version), SSH, or OPC UA SecureChannel (`other`, with its security policies as cipher suites) |
+| `algorithm` | negotiated or offered key-exchange groups, SSH KEX and host-key algorithms, certificate signature algorithms. Each has a `primitive` (`kem`, `key-agree`, `signature`) and a **`nistQuantumSecurityLevel`** (ML-KEM-768 = 3, ML-KEM-1024 = 5, classical = 0) |
+| `certificate` | every certificate in the served chain, with validity dates, SHA-256 fingerprint and references to its signature algorithm and public key |
+| `related-crypto-material` | certificate public keys (type and size) |
+
+Algorithms and certificates are de-duplicated across endpoints and linked through `dependencies`. kemprobe's verdicts are attached as `kemprobe:risk`, `kemprobe:pq-key-exchange` and `kemprobe:finding:*` properties. The tests validate the output against the official CycloneDX 1.6 JSON schema.
+
+## GitHub Action
+
+```yaml
+# .github/workflows/pqc.yml
+on:
+  schedule: [{ cron: "0 6 * * 1" }]   # weekly
+  workflow_dispatch:
+jobs:
+  pqc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mhammaddiranyeng-cell/kemprobe@main
+        id: pqc
+        with:
+          targets: |
+            api.example.com
+            ssh://bastion.example.com
+            smtp://mx.example.com
+          fail-on: high                  # fail the job on harvest-now-decrypt-later exposure
+          plan: true                     # Claude plan if ANTHROPIC_API_KEY is set in env
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - run: echo "worst risk = ${{ steps.pqc.outputs.risk }}, CBOM at ${{ steps.pqc.outputs.cbom }}"
+```
+
+The report appears in the job summary, and the report folder (including the CBOM) is uploaded as the `kemprobe-report` artifact. Inputs: `targets`, `targets-file`, `fail-on`, `plan`, `output-dir`, `upload-artifact`, `timeout`, `python-version`. Outputs: `risk`, `cbom`, `report`. This repo [tests the action on itself](.github/workflows/action-selftest.yml) every week against live servers.
 
 ## How it compares
 
@@ -71,7 +113,7 @@ Good tools already answer "does this one server support ML-KEM?". Use them.
 
 **What kemprobe focuses on instead** is the *inventory and migration* step a bank or telecom security team needs after that:
 
-- **Estate-level output.** JSON, CSV and Markdown designed to feed a cryptographic inventory, with targets scanned in parallel.
+- **Estate-level output.** A standards-based CycloneDX CBOM plus JSON, CSV and Markdown, with targets scanned in parallel and a ready-made GitHub Action for scheduled scans and CI gates.
 - **A risk model, not just a list.** Missing PQ key exchange is scored as *harvest-now-decrypt-later* exposure (high); classical signatures and chains are medium; RSA < 2048, DSA and SHA-1 intermediates are critical.
 - **The whole chain.** Every certificate the server sends is inventoried, not only the leaf.
 - **A migration plan.** Claude, or deterministic rules offline, turns findings into prioritised, service-specific actions.
@@ -99,7 +141,7 @@ The tests run against **real local servers**: an OpenSSL TLS 1.3 server, a mutua
 - [x] TLS ML-KEM groups, full chain, SSH KEX/host keys, parallel scans, Claude/rules plan
 - [x] OPC UA, MQTT/TLS, Modbus/TCP Security (802), SMTP STARTTLS
 - [ ] IMAP/POP3 STARTTLS, LDAPS, RDP, IKEv2 (RFC 9370)
-- [ ] CycloneDX CBOM export and a reusable GitHub Action
+- [x] CycloneDX 1.6 CBOM export, `--fail-on` gate and a reusable GitHub Action
 - [ ] PyPI release
 
 Apache-2.0 © 2026 Mhammad Ali Dirany

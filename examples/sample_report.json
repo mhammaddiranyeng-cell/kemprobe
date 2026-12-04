@@ -19,39 +19,55 @@
       "certificate": {
         "subject": "CN=cloudflare.com",
         "issuer": "CN=WE1,O=Google Trust Services,C=US",
-        "not_after": "2027-02-01",
+        "not_after": "2027-02-01T23:47:08+00:00",
         "signature_algorithm": "ecdsa-with-SHA256",
         "key_type": "ECDSA-secp256r1",
         "key_bits": 256,
-        "quantum_safe": false
+        "quantum_safe": false,
+        "not_before": "2026-11-03T22:47:56+00:00",
+        "sha256": "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9",
+        "signature_oid": "1.2.840.10045.4.3.2",
+        "key_oid": "1.2.840.10045.2.1"
       },
       "chain": [
         {
           "subject": "CN=cloudflare.com",
           "issuer": "CN=WE1,O=Google Trust Services,C=US",
-          "not_after": "2027-02-01",
+          "not_after": "2027-02-01T23:47:08+00:00",
           "signature_algorithm": "ecdsa-with-SHA256",
           "key_type": "ECDSA-secp256r1",
           "key_bits": 256,
-          "quantum_safe": false
+          "quantum_safe": false,
+          "not_before": "2026-11-03T22:47:56+00:00",
+          "sha256": "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9",
+          "signature_oid": "1.2.840.10045.4.3.2",
+          "key_oid": "1.2.840.10045.2.1"
         },
         {
           "subject": "CN=WE1,O=Google Trust Services,C=US",
           "issuer": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
-          "not_after": "2029-02-20",
+          "not_after": "2029-02-20T14:00:00+00:00",
           "signature_algorithm": "ecdsa-with-SHA384",
           "key_type": "ECDSA-secp256r1",
           "key_bits": 256,
-          "quantum_safe": false
+          "quantum_safe": false,
+          "not_before": "2023-12-13T09:00:00+00:00",
+          "sha256": "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+          "signature_oid": "1.2.840.10045.4.3.3",
+          "key_oid": "1.2.840.10045.2.1"
         },
         {
           "subject": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
           "issuer": "CN=GlobalSign Root CA,OU=Root CA,O=GlobalSign nv-sa,C=BE",
-          "not_after": "2028-01-28",
+          "not_after": "2028-01-28T00:00:42+00:00",
           "signature_algorithm": "sha256WithRSAEncryption",
           "key_type": "ECDSA-secp384r1",
           "key_bits": 384,
-          "quantum_safe": false
+          "quantum_safe": false,
+          "not_before": "2023-11-15T03:43:21+00:00",
+          "sha256": "76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7",
+          "signature_oid": "1.2.840.113549.1.1.11",
+          "key_oid": "1.2.840.10045.2.1"
         }
       ]
     },
@@ -83,39 +99,55 @@
       "certificate": {
         "subject": "CN=github.com",
         "issuer": "CN=Sectigo Public Server Authentication CA DV E36,O=Sectigo Limited,C=GB",
-        "not_after": "2027-01-27",
+        "not_after": "2027-01-27T23:59:59+00:00",
         "signature_algorithm": "ecdsa-with-SHA256",
         "key_type": "ECDSA-secp256r1",
         "key_bits": 256,
-        "quantum_safe": false
+        "quantum_safe": false,
+        "not_before": "2026-10-30T00:00:00+00:00",
+        "sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "signature_oid": "1.2.840.10045.4.3.2",
+        "key_oid": "1.2.840.10045.2.1"
       },
       "chain": [
         {
           "subject": "CN=github.com",
           "issuer": "CN=Sectigo Public Server Authentication CA DV E36,O=Sectigo Limited,C=GB",
-          "not_after": "2027-01-27",
+          "not_after": "2027-01-27T23:59:59+00:00",
           "signature_algorithm": "ecdsa-with-SHA256",
           "key_type": "ECDSA-secp256r1",
           "key_bits": 256,
-          "quantum_safe": false
+          "quantum_safe": false,
+          "not_before": "2026-10-30T00:00:00+00:00",
+          "sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+          "signature_oid": "1.2.840.10045.4.3.2",
+          "key_oid": "1.2.840.10045.2.1"
         },
         {
           "subject": "CN=Sectigo Public Server Authentication CA DV E36,O=Sectigo Limited,C=GB",
           "issuer": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
-          "not_after": "2036-03-21",
+          "not_after": "2036-03-21T23:59:59+00:00",
           "signature_algorithm": "ecdsa-with-SHA384",
           "key_type": "ECDSA-secp256r1",
           "key_bits": 256,
-          "quantum_safe": false
+          "quantum_safe": false,
+          "not_before": "2021-03-22T00:00:00+00:00",
+          "sha256": "873f0ba80e3ac222656dfd04158cc15c2927d42d5d05f01dee4a47eb43a916df",
+          "signature_oid": "1.2.840.10045.4.3.3",
+          "key_oid": "1.2.840.10045.2.1"
         },
         {
           "subject": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
           "issuer": "CN=USERTrust ECC Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
-          "not_after": "2038-01-18",
+          "not_after": "2038-01-18T23:59:59+00:00",
           "signature_algorithm": "ecdsa-with-SHA384",
           "key_type": "ECDSA-secp384r1",
           "key_bits": 384,
-          "quantum_safe": false
+          "quantum_safe": false,
+          "not_before": "2021-03-22T00:00:00+00:00",
+          "sha256": "ea6b89ed6907a209ff9188676fb164e7aced894b8996dfbe5ce5bbcc22de4ddd",
+          "signature_oid": "1.2.840.10045.4.3.3",
+          "key_oid": "1.2.840.10045.2.1"
         }
       ]
     },
@@ -197,39 +229,55 @@
       "certificate": {
         "subject": "CN=mx.google.com",
         "issuer": "CN=WE2,O=Google Trust Services,C=US",
-        "not_after": "2027-01-26",
+        "not_after": "2027-01-26T08:28:37+00:00",
         "signature_algorithm": "ecdsa-with-SHA256",
         "key_type": "ECDSA-secp256r1",
         "key_bits": 256,
-        "quantum_safe": false
+        "quantum_safe": false,
+        "not_before": "2026-11-03T08:28:38+00:00",
+        "sha256": "9a99f53d9a4062803c569c4ca8a7c3a46e02945d054110c58f761acf33169319",
+        "signature_oid": "1.2.840.10045.4.3.2",
+        "key_oid": "1.2.840.10045.2.1"
       },
       "chain": [
         {
           "subject": "CN=mx.google.com",
           "issuer": "CN=WE2,O=Google Trust Services,C=US",
-          "not_after": "2027-01-26",
+          "not_after": "2027-01-26T08:28:37+00:00",
           "signature_algorithm": "ecdsa-with-SHA256",
           "key_type": "ECDSA-secp256r1",
           "key_bits": 256,
-          "quantum_safe": false
+          "quantum_safe": false,
+          "not_before": "2026-11-03T08:28:38+00:00",
+          "sha256": "9a99f53d9a4062803c569c4ca8a7c3a46e02945d054110c58f761acf33169319",
+          "signature_oid": "1.2.840.10045.4.3.2",
+          "key_oid": "1.2.840.10045.2.1"
         },
         {
           "subject": "CN=WE2,O=Google Trust Services,C=US",
           "issuer": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
-          "not_after": "2029-02-20",
+          "not_after": "2029-02-20T14:00:00+00:00",
           "signature_algorithm": "ecdsa-with-SHA384",
           "key_type": "ECDSA-secp256r1",
           "key_bits": 256,
-          "quantum_safe": false
+          "quantum_safe": false,
+          "not_before": "2023-12-13T09:00:00+00:00",
+          "sha256": "9c3f2fd11c57d7c649ad5a0932c0f0d29756f6a0a1c74c43e1e89a62d64cd320",
+          "signature_oid": "1.2.840.10045.4.3.3",
+          "key_oid": "1.2.840.10045.2.1"
         },
         {
           "subject": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
           "issuer": "CN=GlobalSign Root CA,OU=Root CA,O=GlobalSign nv-sa,C=BE",
-          "not_after": "2028-01-28",
+          "not_after": "2028-01-28T00:00:42+00:00",
           "signature_algorithm": "sha256WithRSAEncryption",
           "key_type": "ECDSA-secp384r1",
           "key_bits": 384,
-          "quantum_safe": false
+          "quantum_safe": false,
+          "not_before": "2023-11-15T03:43:21+00:00",
+          "sha256": "76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7",
+          "signature_oid": "1.2.840.113549.1.1.11",
+          "key_oid": "1.2.840.10045.2.1"
         }
       ]
     },
@@ -265,21 +313,29 @@
       "certificate": {
         "subject": "CN=test.mosquitto.org,OU=Public server,O=Mosquitto,L=Derby,ST=United Kingdom,C=GB",
         "issuer": "1.2.840.113549.1.9.1=roger@atchoo.org,CN=mosquitto.org,OU=CA,O=Mosquitto,L=Derby,ST=United Kingdom,C=GB",
-        "not_after": "2030-06-06",
+        "not_after": "2030-06-06T11:21:56+00:00",
         "signature_algorithm": "sha256WithRSAEncryption",
         "key_type": "RSA",
         "key_bits": 2048,
-        "quantum_safe": false
+        "quantum_safe": false,
+        "not_before": "2020-06-09T11:21:56+00:00",
+        "sha256": "ce781fea8ff76a41ffaced4dc27c88e297d6302a0bbd15f0c8b569fcb9f5c798",
+        "signature_oid": "1.2.840.113549.1.1.11",
+        "key_oid": "1.2.840.113549.1.1.1"
       },
       "chain": [
         {
           "subject": "CN=test.mosquitto.org,OU=Public server,O=Mosquitto,L=Derby,ST=United Kingdom,C=GB",
           "issuer": "1.2.840.113549.1.9.1=roger@atchoo.org,CN=mosquitto.org,OU=CA,O=Mosquitto,L=Derby,ST=United Kingdom,C=GB",
-          "not_after": "2030-06-06",
+          "not_after": "2030-06-06T11:21:56+00:00",
           "signature_algorithm": "sha256WithRSAEncryption",
           "key_type": "RSA",
           "key_bits": 2048,
-          "quantum_safe": false
+          "quantum_safe": false,
+          "not_before": "2020-06-09T11:21:56+00:00",
+          "sha256": "ce781fea8ff76a41ffaced4dc27c88e297d6302a0bbd15f0c8b569fcb9f5c798",
+          "signature_oid": "1.2.840.113549.1.1.11",
+          "key_oid": "1.2.840.113549.1.1.1"
         }
       ]
     },
@@ -712,21 +768,29 @@
       "certificate": {
         "subject": "C=US,ST=CA,L=Folsom,OU=dev,O=digitalpetri,CN=Eclipse Milo OPC UA Demo Server",
         "issuer": "C=US,ST=CA,L=Folsom,OU=dev,O=digitalpetri,CN=Eclipse Milo OPC UA Demo Server",
-        "not_after": "2028-04-02",
+        "not_after": "2028-04-02T00:00:00+00:00",
         "signature_algorithm": "sha256WithRSAEncryption",
         "key_type": "RSA",
         "key_bits": 2048,
-        "quantum_safe": false
+        "quantum_safe": false,
+        "not_before": "2025-04-02T00:00:00+00:00",
+        "sha256": "9431fe79d6e2472cc382748aff71eb99ec3f7550e5a55cccadf3bbdad5b94b00",
+        "signature_oid": "1.2.840.113549.1.1.11",
+        "key_oid": "1.2.840.113549.1.1.1"
       },
       "chain": [
         {
           "subject": "C=US,ST=CA,L=Folsom,OU=dev,O=digitalpetri,CN=Eclipse Milo OPC UA Demo Server",
           "issuer": "C=US,ST=CA,L=Folsom,OU=dev,O=digitalpetri,CN=Eclipse Milo OPC UA Demo Server",
-          "not_after": "2028-04-02",
+          "not_after": "2028-04-02T00:00:00+00:00",
           "signature_algorithm": "sha256WithRSAEncryption",
           "key_type": "RSA",
           "key_bits": 2048,
-          "quantum_safe": false
+          "quantum_safe": false,
+          "not_before": "2025-04-02T00:00:00+00:00",
+          "sha256": "9431fe79d6e2472cc382748aff71eb99ec3f7550e5a55cccadf3bbdad5b94b00",
+          "signature_oid": "1.2.840.113549.1.1.11",
+          "key_oid": "1.2.840.113549.1.1.1"
         }
       ],
       "pq_groups": []
@@ -850,30 +914,42 @@
       "certificate": {
         "subject": "CN=NodeOPCUA Certifiable Server@opcuademo.sterfive.com,O=Sterfive,L=Orleans,C=FR",
         "issuer": "CN=NodeOPCUA-CA",
-        "not_after": "2027-09-22",
+        "not_after": "2027-09-22T17:31:08+00:00",
         "signature_algorithm": "sha256WithRSAEncryption",
         "key_type": "RSA",
         "key_bits": 2048,
-        "quantum_safe": false
+        "quantum_safe": false,
+        "not_before": "2026-09-27T17:31:08+00:00",
+        "sha256": "ae22542445f8398d5135e2fb7e5b93b44bc38857853a233911210f5bf8090c8b",
+        "signature_oid": "1.2.840.113549.1.1.11",
+        "key_oid": "1.2.840.113549.1.1.1"
       },
       "chain": [
         {
           "subject": "CN=NodeOPCUA Certifiable Server@opcuademo.sterfive.com,O=Sterfive,L=Orleans,C=FR",
           "issuer": "CN=NodeOPCUA-CA",
-          "not_after": "2027-09-22",
+          "not_after": "2027-09-22T17:31:08+00:00",
           "signature_algorithm": "sha256WithRSAEncryption",
           "key_type": "RSA",
           "key_bits": 2048,
-          "quantum_safe": false
+          "quantum_safe": false,
+          "not_before": "2026-09-27T17:31:08+00:00",
+          "sha256": "ae22542445f8398d5135e2fb7e5b93b44bc38857853a233911210f5bf8090c8b",
+          "signature_oid": "1.2.840.113549.1.1.11",
+          "key_oid": "1.2.840.113549.1.1.1"
         },
         {
           "subject": "CN=NodeOPCUA-CA",
           "issuer": "CN=NodeOPCUA-CA",
-          "not_after": "2036-09-21",
+          "not_after": "2036-09-21T11:44:02+00:00",
           "signature_algorithm": "sha256WithRSAEncryption",
           "key_type": "RSA",
           "key_bits": 4096,
-          "quantum_safe": false
+          "quantum_safe": false,
+          "not_before": "2026-09-24T11:44:02+00:00",
+          "sha256": "00255ba5174db059cb59d30f6b964c282f1623b8ea0ec947fc645d2fb82810c6",
+          "signature_oid": "1.2.840.113549.1.1.11",
+          "key_oid": "1.2.840.113549.1.1.1"
         }
       ],
       "pq_groups": []
