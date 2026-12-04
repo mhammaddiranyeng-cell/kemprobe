@@ -27,6 +27,10 @@ kemprobe -f examples/targets.txt --plan
 **The gap is industrial.** Web, mail and even a public MQTT broker already negotiate ML-KEM. Both public OPC UA reference servers offer only RSA/ECC policies (none of the 17 policies Eclipse Milo supports is post-quantum), plus an unencrypted `None` endpoint and anonymous logins. Certificates are classical everywhere.
 Full sample: [`report.md`](examples/sample_report.md) · [**`CBOM (CycloneDX)`**](examples/sample_report.cdx.json) · [`json`](examples/sample_report.json) · [`csv`](examples/sample_report.csv) · [`plan`](examples/sample_report.plan.md)
 
+## Study: how quantum-safe is the Lebanese web? (Dec 2026)
+
+kemprobe measured **1,103 Lebanese (`.lb`) websites**: **54% already negotiate ML-KEM**, but 55% of those get it from Cloudflare's defaults. Without Cloudflare, Lebanon is at **35% vs 57%** for the global top 1,000. Only totals are published, with no organisations named. [Full results, method, validation and Arabic summary →](studies/lebanon-2026-12/README.md)
+
 ## Install
 
 ```bash

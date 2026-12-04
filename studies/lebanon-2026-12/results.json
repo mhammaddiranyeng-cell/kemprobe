@@ -1,0 +1,142 @@
+{
+  "measured_at": "2026-12-04T17:11:39+00:00",
+  "method": "TLS handshake + HRR probes for X25519MLKEM768 / X25519Kyber768Draft00 on port 443 (apex, then www)",
+  "samples": {
+    "lebanon_all": {
+      "domains": 1192,
+      "reachable": 1103,
+      "tls13_pct": 87.9,
+      "mlkem_pct": 53.9,
+      "mlkem_count": 595,
+      "kyber_draft_only_pct": 0.2,
+      "cert_keys": {
+        "RSA": 599,
+        "ECDSA": 497,
+        "none": 7
+      },
+      "weak_rsa_lt_2048": 0,
+      "behind_cloudflare_pct": 30.1,
+      "mlkem_sites_behind_cloudflare_pct": 55.0,
+      "mlkem_pct_excluding_cloudflare": 34.8
+    },
+    "lebanon_popular_tranco": {
+      "domains": 73,
+      "reachable": 69,
+      "tls13_pct": 76.8,
+      "mlkem_pct": 42.0,
+      "mlkem_count": 29,
+      "kyber_draft_only_pct": 0.0,
+      "cert_keys": {
+        "RSA": 43,
+        "ECDSA": 26
+      },
+      "weak_rsa_lt_2048": 0,
+      "behind_cloudflare_pct": 30.4,
+      "mlkem_sites_behind_cloudflare_pct": 69.0,
+      "mlkem_pct_excluding_cloudflare": 18.8
+    },
+    "global_top": {
+      "domains": 1000,
+      "reachable": 770,
+      "tls13_pct": 83.6,
+      "mlkem_pct": 62.6,
+      "mlkem_count": 482,
+      "kyber_draft_only_pct": 0.1,
+      "cert_keys": {
+        "RSA": 486,
+        "ECDSA": 280,
+        "none": 4
+      },
+      "weak_rsa_lt_2048": 0,
+      "behind_cloudflare_pct": 15.3,
+      "mlkem_sites_behind_cloudflare_pct": 23.4,
+      "mlkem_pct_excluding_cloudflare": 56.6
+    }
+  },
+  "lebanon_by_category": {
+    "gov.lb": {
+      "domains": 134,
+      "reachable": 121,
+      "tls13_pct": 91.7,
+      "mlkem_pct": 49.6,
+      "mlkem_count": 60,
+      "kyber_draft_only_pct": 0.0,
+      "cert_keys": {
+        "RSA": 63,
+        "ECDSA": 57,
+        "none": 1
+      },
+      "weak_rsa_lt_2048": 0,
+      "behind_cloudflare_pct": 32.2,
+      "mlkem_sites_behind_cloudflare_pct": 65.0,
+      "mlkem_pct_excluding_cloudflare": 25.6
+    },
+    "edu.lb": {
+      "domains": 166,
+      "reachable": 156,
+      "tls13_pct": 83.3,
+      "mlkem_pct": 47.4,
+      "mlkem_count": 74,
+      "kyber_draft_only_pct": 1.3,
+      "cert_keys": {
+        "RSA": 92,
+        "ECDSA": 61,
+        "none": 3
+      },
+      "weak_rsa_lt_2048": 0,
+      "behind_cloudflare_pct": 25.6,
+      "mlkem_sites_behind_cloudflare_pct": 51.4,
+      "mlkem_pct_excluding_cloudflare": 31.0
+    },
+    "org.lb": {
+      "domains": 117,
+      "reachable": 113,
+      "tls13_pct": 91.2,
+      "mlkem_pct": 50.4,
+      "mlkem_count": 57,
+      "kyber_draft_only_pct": 0.0,
+      "cert_keys": {
+        "RSA": 61,
+        "ECDSA": 51,
+        "none": 1
+      },
+      "weak_rsa_lt_2048": 0,
+      "behind_cloudflare_pct": 29.2,
+      "mlkem_sites_behind_cloudflare_pct": 57.9,
+      "mlkem_pct_excluding_cloudflare": 30.0
+    },
+    "net.lb": {
+      "domains": 20,
+      "reachable": 18,
+      "tls13_pct": 72.2,
+      "mlkem_pct": 33.3,
+      "mlkem_count": 6,
+      "kyber_draft_only_pct": 0.0,
+      "cert_keys": {
+        "RSA": 12,
+        "ECDSA": 6
+      },
+      "weak_rsa_lt_2048": 0,
+      "behind_cloudflare_pct": 27.8,
+      "mlkem_sites_behind_cloudflare_pct": 83.3,
+      "mlkem_pct_excluding_cloudflare": 7.7
+    },
+    "com.lb": {
+      "domains": 746,
+      "reachable": 690,
+      "tls13_pct": 88.0,
+      "mlkem_pct": 57.4,
+      "mlkem_count": 396,
+      "kyber_draft_only_pct": 0.0,
+      "cert_keys": {
+        "RSA": 369,
+        "ECDSA": 319,
+        "none": 2
+      },
+      "weak_rsa_lt_2048": 0,
+      "behind_cloudflare_pct": 31.0,
+      "mlkem_sites_behind_cloudflare_pct": 53.3,
+      "mlkem_pct_excluding_cloudflare": 38.9
+    }
+  }
+}
