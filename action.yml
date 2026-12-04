@@ -79,8 +79,8 @@ runs:
         if [ -n "$KP_FILE" ]; then cat "$KP_FILE" >> "$list"; fi
         args=(-f "$list" --out "$KP_OUT/report" --timeout "$KP_TIMEOUT" --fail-on "$KP_FAIL_ON" -q)
         if [ "$KP_PLAN" = "true" ]; then args+=(--plan); fi
-        kemprobe "${args[@]}"
-        rc=$?
+        rc=0
+        kemprobe "${args[@]}" || rc=$?   # GitHub runs bash with -e; keep going to publish outputs
         worst=$(python - "$KP_OUT/report.json" <<'PY'
         import json, sys
         order = ["critical", "high", "medium", "low", "ok"]
