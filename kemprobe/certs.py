@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from cryptography import x509
+from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import dsa, ec, ed448, ed25519, rsa
 
 PQ_SIG_OIDS = {  # ML-DSA (FIPS 204) and SLH-DSA (FIPS 205)
@@ -22,6 +23,10 @@ class CertInfo:
     key_type: str
     key_bits: int | None
     quantum_safe: bool
+    not_before: str | None = None
+    sha256: str | None = None
+    signature_oid: str | None = None
+    key_oid: str | None = None
 
 
 def split_der_chain(blob: bytes) -> list[bytes]:
@@ -61,6 +66,8 @@ def inspect_cert(der: bytes) -> CertInfo:
         kt, bits = PQ_SIG_OIDS.get(c.public_key_algorithm_oid.dotted_string, "unknown"), None
     return CertInfo(
         subject=c.subject.rfc4514_string(), issuer=c.issuer.rfc4514_string(),
-        not_after=c.not_valid_after_utc.date().isoformat(), signature_algorithm=sig_name,
+        not_after=c.not_valid_after_utc.isoformat(), signature_algorithm=sig_name,
         key_type=kt, key_bits=bits, quantum_safe=sig_oid in PQ_SIG_OIDS,
+        not_before=c.not_valid_before_utc.isoformat(), sha256=c.fingerprint(hashes.SHA256()).hex(),
+        signature_oid=sig_oid, key_oid=c.public_key_algorithm_oid.dotted_string,
     )
