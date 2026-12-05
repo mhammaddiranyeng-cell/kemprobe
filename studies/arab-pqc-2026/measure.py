@@ -22,7 +22,9 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import os
 import socket
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -53,7 +55,10 @@ def ip_of(host: str) -> str | None:
 
 
 def tls_record(r) -> dict:
-    leaf = inspect_cert(r.cert_der) if r.cert_der else None
+    try:  # a malformed certificate (e.g. a negative serial) must not abort the whole run
+        leaf = inspect_cert(r.cert_der) if r.cert_der else None
+    except Exception:  # noqa: BLE001
+        leaf = None
     return {
         "reachable": r.reachable, "tls_version": r.tls_version,
         "pq": any(g in r.groups for g in PQ_GROUPS.values()),
@@ -88,23 +93,31 @@ def primary_mx(domain: str, resolver) -> dict:
 
 class MailCache:
     def __init__(self, timeout: float):
-        self.timeout, self.cache, self.lock = timeout, {}, __import__("threading").Lock()
+        self.timeout, self.cache, self.lock = timeout, {}, threading.Lock()
 
     def probe(self, host: str) -> dict:
         with self.lock:
             ev = self.cache.get(host)
             if ev is None:
-                ev = self.cache[host] = __import__("threading").Event()
+                ev = self.cache[host] = threading.Event()
                 owner = True
             else:
                 owner = False
         if owner:
-            r = scan_tls(host, 25, self.timeout, groups=PROBE, starttls="smtp")
-            rec = {"ip": ip_of(host), "starttls": r.starttls_offered, **tls_record(r)}
-            self.cache[host + "#"] = rec
-            ev.set()
-        else:
-            ev.wait()
+            # The owner MUST always publish a result and release the waiters, even if the probe
+            # raises something unexpected (e.g. ValueError on a malformed SMTP reply); otherwise every
+            # other domain sharing this MX would block forever.
+            rec = {"reachable": False, "starttls": None, "pq": False, "error": "probe aborted"}
+            try:
+                r = scan_tls(host, 25, self.timeout, groups=PROBE, starttls="smtp")
+                rec = {"ip": ip_of(host), "starttls": r.starttls_offered, **tls_record(r)}
+            except Exception as e:  # noqa: BLE001
+                rec["error"] = f"probe crashed: {type(e).__name__}: {e}"[:160]
+            finally:
+                self.cache[host + "#"] = rec
+                ev.set()
+        elif not ev.wait(timeout=self.timeout * (len(PROBE) + 2)):
+            return {"reachable": False, "pq": False, "error": "timed out waiting for shared MX probe"}
         return self.cache[host + "#"]
 
 
@@ -153,6 +166,20 @@ def build_sample(frame: dict, ranked: list[str], cap: int, baseline_n: int, top_
         add(d, "baseline:longtail")
     for d in ranked[:top_n]:
         add(d, "baseline:top1k")
+    # Rank-matched baseline: for every Arab ccTLD domain in the Tranco list, the nearest-ranked
+    # non-Arab domain (search r+1, r-1, r+2, ...), each used once. Deterministic, no randomness.
+    is_arab = lambda d: d.rsplit(".", 1)[-1] in CCTLDS
+    used = set()
+    for i, d in enumerate(ranked):
+        if not is_arab(d):
+            continue
+        for off in range(1, 1000):
+            j = next((k for k in (i + off, i - off) if 0 <= k < len(ranked) and not is_arab(ranked[k])
+                      and ranked[k] not in used), None)
+            if j is not None:
+                used.add(ranked[j])
+                add(ranked[j], "baseline:rankmatched")
+                break
     return tags
 
 
@@ -218,7 +245,7 @@ def main():
         print("ASN lookup failed:", e, flush=True)
         asn = {}
     meta = {"wave": a.wave, "measured_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
-            "seed": SEED, "smtp_probe": a.smtp_probe, "reused_from": a.reuse, "reused_n": len(reused), "cap": a.cap, "baseline_n": a.baseline, "top_n": a.top,
+            "seed": SEED, "smtp_probe": a.smtp_probe, "reused_from": os.path.basename(a.reuse) if a.reuse else None, "reused_n": len(reused), "cap": a.cap, "baseline_n": a.baseline, "top_n": a.top,
             "frame_definition": frame.get("_meta", {}),
             "frame_methods": {t: {k: v for k, v in frame.get(t, {}).items() if k not in ("domains", "per_zone_domains")} | {"n": len(frame.get(t, {}).get("domains", []))} for t in CCTLDS}}
     with open(a.raw, "w") as f:
