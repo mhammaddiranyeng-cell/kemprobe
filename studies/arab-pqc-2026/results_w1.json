@@ -431,7 +431,8 @@
           "Google": null,
           "Microsoft": null,
           "Oracle": null,
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "CDN": 61.5,
@@ -465,8 +466,8 @@
         },
         "pq_groups": {
           "X25519MLKEM768": 52,
-          "SecP256r1MLKEM768": 3,
-          "SecP384r1MLKEM1024": 2
+          "SecP256r1MLKEM768": "<10",
+          "SecP384r1MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -504,10 +505,7 @@
           "Amazon": 0.8
         },
         "mail_security_domains": {
-          "Mimecast": 5,
-          "Proofpoint": 2,
-          "Forcepoint": 1,
-          "Barracuda": 1
+          "other gateways": "<10"
         }
       }
     },
@@ -720,7 +718,8 @@
             "n": 47
           },
           "Oracle": null,
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "CDN": 79.0,
@@ -759,8 +758,8 @@
         },
         "pq_groups": {
           "X25519MLKEM768": 105,
-          "SecP256r1MLKEM768": 5,
-          "SecP384r1MLKEM1024": 1
+          "SecP256r1MLKEM768": "<10",
+          "SecP384r1MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -781,8 +780,8 @@
           "National telecom": 15.3,
           "Commercial hosting": 2.1,
           "Unknown": 1.7,
-          "CDN": 0.5,
-          "Cloud": 0.2
+          "Cloud": 0.5,
+          "CDN": 0.2
         },
         "mx_provider": {
           "Microsoft": 38.9,
@@ -793,16 +792,15 @@
           "Trend Micro": 2.1,
           "Unknown": 1.7,
           "Mimecast": 0.7,
-          "Akamai": 0.5,
           "Google": 0.5,
+          "Akamai": 0.2,
+          "Linode (Akamai Cloud)": 0.2,
           "Amazon": 0.2,
           "Barracuda": 0.2
         },
         "mail_security_domains": {
           "Proofpoint": 51,
-          "Trend Micro": 9,
-          "Mimecast": 3,
-          "Barracuda": 1
+          "other gateways": 13
         }
       }
     },
@@ -831,42 +829,42 @@
         "by_kind": {
           "CDN": {
             "share": {
-              "pct": 21.2,
+              "pct": 20.7,
               "ci95": [
-                16.5,
-                26.8
+                16.1,
+                26.3
               ],
-              "k": 51,
+              "k": 50,
               "n": 241
             },
             "pq": {
-              "pct": 98.0,
+              "pct": 100.0,
               "ci95": [
-                89.7,
-                99.7
+                92.9,
+                100
               ],
               "k": 50,
-              "n": 51
+              "n": 50
             }
           },
           "Cloud": {
             "share": {
-              "pct": 32.0,
+              "pct": 32.4,
               "ci95": [
-                26.4,
-                38.1
+                26.8,
+                38.5
               ],
-              "k": 77,
+              "k": 78,
               "n": 241
             },
             "pq": {
-              "pct": 48.1,
+              "pct": 47.4,
               "ci95": [
-                37.3,
-                59.0
+                36.7,
+                58.4
               ],
               "k": 37,
-              "n": 77
+              "n": 78
             }
           },
           "Government network": {
@@ -1023,7 +1021,8 @@
             "k": 3,
             "n": 15
           },
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "CDN": 39.7,
@@ -1049,11 +1048,12 @@
           "Google": 6.6,
           "Oracle": 6.2,
           "Microsoft": 5.8,
-          "Akamai": 2.5,
+          "Akamai": 2.1,
           "National telecom": 1.7,
           "Other CDN": 1.2,
           "Fastly": 1.2,
-          "Imperva": 0.8
+          "Imperva": 0.8,
+          "Linode (Akamai Cloud)": 0.4
         },
         "cert_keys": {
           "RSA": 67.6,
@@ -1064,7 +1064,7 @@
           "X25519MLKEM768": 126,
           "SecP256r1MLKEM768": 11,
           "SecP384r1MLKEM1024": 12,
-          "MLKEM1024": 1
+          "MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -1082,10 +1082,9 @@
           "Hosted mail": 55.6,
           "Commercial hosting": 24.4,
           "Mail-security gateway": 8.3,
-          "Cloud": 4.9,
+          "Cloud": 5.4,
           "National telecom": 4.4,
           "Unknown": 1.5,
-          "CDN": 0.5,
           "Government network": 0.5
         },
         "mx_provider": {
@@ -1100,18 +1099,14 @@
           "Oracle": 2.9,
           "Unknown": 1.5,
           "Amazon": 1.0,
-          "Akamai": 0.5,
+          "Linode (Akamai Cloud)": 0.5,
           "Proofpoint": 0.5,
           "Cisco Secure Email": 0.5,
           "Government network": 0.5,
           "SpamExperts": 0.5
         },
         "mail_security_domains": {
-          "Mimecast": 8,
-          "Barracuda": 6,
-          "Proofpoint": 1,
-          "Cisco Secure Email": 1,
-          "SpamExperts": 1
+          "other gateways": 17
         }
       }
     },
@@ -1140,12 +1135,12 @@
         "by_kind": {
           "CDN": {
             "share": {
-              "pct": 50.7,
+              "pct": 50.5,
               "ci95": [
-                46.9,
-                54.4
+                46.8,
+                54.2
               ],
-              "k": 348,
+              "k": 347,
               "n": 687
             },
             "pq": {
@@ -1154,28 +1149,28 @@
                 94.8,
                 98.4
               ],
-              "k": 338,
-              "n": 348
+              "k": 337,
+              "n": 347
             }
           },
           "Cloud": {
             "share": {
-              "pct": 17.6,
+              "pct": 17.8,
               "ci95": [
-                14.9,
-                20.6
+                15.1,
+                20.8
               ],
-              "k": 121,
+              "k": 122,
               "n": 687
             },
             "pq": {
-              "pct": 41.3,
+              "pct": 41.8,
               "ci95": [
-                32.9,
-                50.2
+                33.4,
+                50.7
               ],
-              "k": 50,
-              "n": 121
+              "k": 51,
+              "n": 122
             }
           },
           "Government network": {
@@ -1309,13 +1304,13 @@
             "n": 310
           },
           "Akamai": {
-            "pct": 87.0,
+            "pct": 86.4,
             "ci95": [
-              67.9,
-              95.5
+              66.7,
+              95.3
             ],
-            "k": 20,
-            "n": 23
+            "k": 19,
+            "n": 22
           },
           "Fastly": {
             "pct": 90.9,
@@ -1356,11 +1351,12 @@
             "n": 39
           },
           "Oracle": null,
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
-          "CDN": 77.7,
-          "Cloud": 11.5,
+          "CDN": 77.5,
+          "Cloud": 11.7,
           "Commercial hosting": 10.3,
           "Unknown": 0.2,
           "Government network": 0.2
@@ -1369,12 +1365,13 @@
           "Cloudflare": 69.9,
           "Commercial hosting": 10.3,
           "Amazon": 7.4,
-          "Akamai": 4.6,
+          "Akamai": 4.4,
           "Google": 2.8,
           "Fastly": 2.3,
           "Microsoft": 1.4,
           "Imperva": 0.7,
           "Unknown": 0.2,
+          "Linode (Akamai Cloud)": 0.2,
           "Other CDN": 0.2,
           "Government network": 0.2
         },
@@ -1385,12 +1382,13 @@
           "National telecom": 7.7,
           "Government network": 6.4,
           "Microsoft": 5.7,
-          "Akamai": 3.3,
+          "Akamai": 3.2,
           "Google": 1.7,
           "Fastly": 1.6,
           "Oracle": 0.7,
           "Imperva": 0.4,
           "Unknown": 0.1,
+          "Linode (Akamai Cloud)": 0.1,
           "Other CDN": 0.1
         },
         "cert_keys": {
@@ -1399,7 +1397,7 @@
         },
         "pq_groups": {
           "X25519MLKEM768": 435,
-          "MLKEM1024": 5,
+          "MLKEM1024": "<10",
           "SecP256r1MLKEM768": 26,
           "SecP384r1MLKEM1024": 11
         }
@@ -1421,8 +1419,8 @@
           "Commercial hosting": 13.7,
           "National telecom": 9.0,
           "Government network": 7.3,
-          "Cloud": 4.2,
-          "CDN": 2.4,
+          "Cloud": 5.3,
+          "CDN": 1.3,
           "Unknown": 1.0
         },
         "mx_provider": {
@@ -1436,11 +1434,12 @@
           "Zoho": 1.9,
           "Other hosted mail": 1.9,
           "Amazon": 1.8,
-          "Akamai": 1.5,
           "Oracle": 1.3,
           "Trend Micro": 1.1,
+          "Linode (Akamai Cloud)": 1.1,
           "Unknown": 1.0,
           "Cloudflare": 1.0,
+          "Akamai": 0.3,
           "Cisco Secure Email": 0.3,
           "Broadcom (Symantec)": 0.3,
           "Barracuda": 0.3,
@@ -1450,11 +1449,7 @@
         "mail_security_domains": {
           "Proofpoint": 47,
           "Mimecast": 28,
-          "Trend Micro": 7,
-          "Cisco Secure Email": 2,
-          "Broadcom (Symantec)": 2,
-          "Barracuda": 2,
-          "Forcepoint": 1
+          "other gateways": 14
         }
       }
     },
@@ -1483,42 +1478,42 @@
         "by_kind": {
           "CDN": {
             "share": {
-              "pct": 47.3,
+              "pct": 46.9,
               "ci95": [
-                45.3,
-                49.2
+                45.0,
+                48.8
               ],
-              "k": 1231,
+              "k": 1222,
               "n": 2605
             },
             "pq": {
-              "pct": 97.6,
+              "pct": 97.9,
               "ci95": [
-                96.5,
-                98.3
+                96.9,
+                98.5
               ],
-              "k": 1201,
-              "n": 1231
+              "k": 1196,
+              "n": 1222
             }
           },
           "Cloud": {
             "share": {
-              "pct": 15.3,
+              "pct": 15.6,
               "ci95": [
-                13.9,
-                16.7
+                14.3,
+                17.1
               ],
-              "k": 398,
+              "k": 407,
               "n": 2605
             },
             "pq": {
               "pct": 58.5,
               "ci95": [
                 53.6,
-                63.3
+                63.2
               ],
-              "k": 233,
-              "n": 398
+              "k": 238,
+              "n": 407
             }
           },
           "Government network": {
@@ -1644,13 +1639,13 @@
             "n": 1154
           },
           "Akamai": {
-            "pct": 82.6,
+            "pct": 100.0,
             "ci95": [
-              62.9,
-              93.0
+              78.5,
+              100
             ],
-            "k": 19,
-            "n": 23
+            "k": 14,
+            "n": 14
           },
           "Fastly": {
             "pct": 96.8,
@@ -1715,12 +1710,13 @@
             ],
             "k": 6,
             "n": 25
-          }
+          },
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
-          "CDN": 70.2,
+          "CDN": 69.9,
           "Commercial hosting": 15.7,
-          "Cloud": 13.6,
+          "Cloud": 13.9,
           "National telecom": 0.4,
           "Unknown": 0.1
         },
@@ -1731,11 +1727,12 @@
           "Google": 2.5,
           "Fastly": 1.8,
           "Microsoft": 1.4,
-          "Akamai": 1.1,
+          "Akamai": 0.8,
           "Imperva": 0.8,
           "Other CDN": 0.5,
           "Alibaba": 0.4,
           "National telecom": 0.4,
+          "Linode (Akamai Cloud)": 0.3,
           "Unknown": 0.1,
           "Oracle": 0.1
         },
@@ -1748,9 +1745,10 @@
           "Fastly": 1.2,
           "National telecom": 1.0,
           "Alibaba": 1.0,
-          "Akamai": 0.9,
+          "Akamai": 0.5,
           "Imperva": 0.5,
           "Oracle": 0.5,
+          "Linode (Akamai Cloud)": 0.3,
           "Other CDN": 0.3,
           "Unknown": 0.1,
           "Government network": 0.1
@@ -1764,7 +1762,7 @@
           "X25519MLKEM768": 1710,
           "SecP256r1MLKEM768": 147,
           "SecP384r1MLKEM1024": 54,
-          "MLKEM1024": 6
+          "MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -1782,8 +1780,8 @@
           "Hosted mail": 44.3,
           "Commercial hosting": 39.2,
           "Mail-security gateway": 5.4,
-          "Cloud": 5.0,
-          "CDN": 3.4,
+          "Cloud": 5.3,
+          "CDN": 3.0,
           "National telecom": 1.7,
           "Unknown": 0.9,
           "Government network": 0.2
@@ -1803,27 +1801,21 @@
           "Alibaba": 0.7,
           "Oracle": 0.5,
           "Barracuda": 0.5,
-          "Akamai": 0.4,
+          "Linode (Akamai Cloud)": 0.4,
           "Trend Micro": 0.3,
           "Sophos": 0.2,
           "Hornetsecurity": 0.2,
           "Cisco Secure Email": 0.2,
           "Government network": 0.2,
           "SpamExperts": 0.1,
+          "Akamai": 0.1,
           "Trellix (FireEye)": 0.1,
           "Broadcom (Symantec)": 0.1
         },
         "mail_security_domains": {
           "Mimecast": 42,
           "Proofpoint": 36,
-          "Barracuda": 9,
-          "Trend Micro": 5,
-          "Sophos": 4,
-          "Hornetsecurity": 4,
-          "Cisco Secure Email": 3,
-          "SpamExperts": 2,
-          "Trellix (FireEye)": 1,
-          "Broadcom (Symantec)": 1
+          "other gateways": 29
         }
       }
     },
@@ -1852,42 +1844,42 @@
         "by_kind": {
           "CDN": {
             "share": {
-              "pct": 45.0,
+              "pct": 44.6,
               "ci95": [
-                42.8,
-                47.3
+                42.3,
+                46.9
               ],
-              "k": 837,
+              "k": 829,
               "n": 1859
             },
             "pq": {
-              "pct": 96.9,
+              "pct": 97.5,
               "ci95": [
-                95.5,
-                97.9
+                96.2,
+                98.3
               ],
-              "k": 811,
-              "n": 837
+              "k": 808,
+              "n": 829
             }
           },
           "Cloud": {
             "share": {
-              "pct": 16.0,
+              "pct": 16.5,
               "ci95": [
-                14.4,
-                17.8
+                14.8,
+                18.2
               ],
-              "k": 298,
+              "k": 306,
               "n": 1859
             },
             "pq": {
-              "pct": 54.7,
+              "pct": 54.2,
               "ci95": [
-                49.0,
-                60.3
+                48.6,
+                59.7
               ],
-              "k": 163,
-              "n": 298
+              "k": 166,
+              "n": 306
             }
           },
           "Government network": {
@@ -2013,13 +2005,13 @@
             "n": 779
           },
           "Akamai": {
-            "pct": 78.3,
+            "pct": 100.0,
             "ci95": [
-              58.1,
-              90.3
+              79.6,
+              100
             ],
-            "k": 18,
-            "n": 23
+            "k": 15,
+            "n": 15
           },
           "Fastly": {
             "pct": 91.3,
@@ -2084,12 +2076,13 @@
             ],
             "k": 4,
             "n": 15
-          }
+          },
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
-          "CDN": 68.3,
+          "CDN": 68.0,
           "Commercial hosting": 17.5,
-          "Cloud": 13.7,
+          "Cloud": 14.0,
           "National telecom": 0.3,
           "Unknown": 0.2
         },
@@ -2099,11 +2092,12 @@
           "Amazon": 9.5,
           "Google": 2.7,
           "Fastly": 1.8,
-          "Akamai": 1.5,
+          "Akamai": 1.3,
           "Microsoft": 1.2,
           "Imperva": 0.8,
           "Alibaba": 0.3,
           "National telecom": 0.3,
+          "Linode (Akamai Cloud)": 0.3,
           "Other CDN": 0.2,
           "Unknown": 0.2
         },
@@ -2115,10 +2109,11 @@
           "Microsoft": 1.8,
           "Fastly": 1.2,
           "National telecom": 1.2,
-          "Akamai": 1.2,
           "Oracle": 0.9,
           "Alibaba": 0.8,
+          "Akamai": 0.8,
           "Imperva": 0.5,
+          "Linode (Akamai Cloud)": 0.4,
           "Government network": 0.2,
           "Other CDN": 0.1,
           "Unknown": 0.1
@@ -2131,7 +2126,7 @@
         "pq_groups": {
           "X25519MLKEM768": 1188,
           "SecP256r1MLKEM768": 118,
-          "MLKEM1024": 1,
+          "MLKEM1024": "<10",
           "SecP384r1MLKEM1024": 38
         }
       },
@@ -2150,8 +2145,8 @@
           "Hosted mail": 44.1,
           "Commercial hosting": 38.5,
           "Mail-security gateway": 6.5,
-          "Cloud": 4.4,
-          "CDN": 3.5,
+          "Cloud": 4.7,
+          "CDN": 3.2,
           "National telecom": 1.7,
           "Unknown": 1.2,
           "Government network": 0.1
@@ -2173,7 +2168,7 @@
           "Barracuda": 0.6,
           "Alibaba": 0.5,
           "Oracle": 0.4,
-          "Akamai": 0.3,
+          "Linode (Akamai Cloud)": 0.3,
           "Other CDN": 0.3,
           "Forcepoint": 0.2,
           "Hornetsecurity": 0.2,
@@ -2184,13 +2179,7 @@
         "mail_security_domains": {
           "Mimecast": 31,
           "Proofpoint": 28,
-          "Trend Micro": 9,
-          "Cisco Secure Email": 8,
-          "Barracuda": 8,
-          "Forcepoint": 3,
-          "Hornetsecurity": 3,
-          "SpamExperts": 2,
-          "Broadcom (Symantec)": 2
+          "other gateways": 35
         }
       }
     },
@@ -2435,7 +2424,8 @@
             ],
             "k": 0,
             "n": 16
-          }
+          },
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "CDN": 46.4,
@@ -2533,13 +2523,7 @@
         "mail_security_domains": {
           "Proofpoint": 76,
           "Mimecast": 20,
-          "Cisco Secure Email": 8,
-          "Trend Micro": 2,
-          "Broadcom (Symantec)": 2,
-          "Barracuda": 2,
-          "Hornetsecurity": 1,
-          "Trellix (FireEye)": 1,
-          "Sophos": 1
+          "other gateways": 17
         }
       }
     },
@@ -2568,42 +2552,42 @@
         "by_kind": {
           "CDN": {
             "share": {
-              "pct": 17.6,
+              "pct": 17.0,
               "ci95": [
-                13.9,
-                21.9
+                13.4,
+                21.3
               ],
-              "k": 61,
+              "k": 59,
               "n": 347
             },
             "pq": {
-              "pct": 98.4,
+              "pct": 100.0,
               "ci95": [
-                91.3,
-                99.7
+                93.9,
+                100
               ],
-              "k": 60,
-              "n": 61
+              "k": 59,
+              "n": 59
             }
           },
           "Cloud": {
             "share": {
-              "pct": 9.2,
+              "pct": 9.8,
               "ci95": [
-                6.6,
-                12.7
+                7.1,
+                13.4
               ],
-              "k": 32,
+              "k": 34,
               "n": 347
             },
             "pq": {
-              "pct": 18.8,
+              "pct": 20.6,
               "ci95": [
-                8.9,
-                35.3
+                10.3,
+                36.8
               ],
-              "k": 6,
-              "n": 32
+              "k": 7,
+              "n": 34
             }
           },
           "Government network": {
@@ -2744,12 +2728,13 @@
             "k": 0,
             "n": 15
           },
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "Commercial hosting": 52.5,
-          "CDN": 42.6,
-          "Cloud": 4.3,
+          "CDN": 41.8,
+          "Cloud": 5.0,
           "National telecom": 0.7
         },
         "pq_sites_by_provider": {
@@ -2760,7 +2745,7 @@
           "Other CDN": 0.7,
           "National telecom": 0.7,
           "Microsoft": 0.7,
-          "Akamai": 0.7,
+          "Linode (Akamai Cloud)": 0.7,
           "Google": 0.7
         },
         "provider_mix": {
@@ -2772,7 +2757,7 @@
           "Amazon": 2.0,
           "Fastly": 0.6,
           "Google": 0.6,
-          "Akamai": 0.6,
+          "Linode (Akamai Cloud)": 0.6,
           "Unknown": 0.3,
           "Other CDN": 0.3
         },
@@ -2782,9 +2767,9 @@
         },
         "pq_groups": {
           "X25519MLKEM768": 141,
-          "SecP256r1MLKEM768": 4,
-          "SecP384r1MLKEM1024": 4,
-          "MLKEM1024": 1
+          "SecP256r1MLKEM768": "<10",
+          "SecP384r1MLKEM1024": "<10",
+          "MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -3031,7 +3016,8 @@
             "n": 16
           },
           "Oracle": null,
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "CDN": 68.3,
@@ -3062,8 +3048,8 @@
         },
         "pq_groups": {
           "X25519MLKEM768": 41,
-          "SecP256r1MLKEM768": 3,
-          "SecP384r1MLKEM1024": 2
+          "SecP256r1MLKEM768": "<10",
+          "SecP384r1MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -3123,42 +3109,42 @@
         "by_kind": {
           "CDN": {
             "share": {
-              "pct": 16.7,
+              "pct": 16.4,
               "ci95": [
-                14.8,
-                18.8
+                14.5,
+                18.5
               ],
-              "k": 224,
+              "k": 220,
               "n": 1343
             },
             "pq": {
-              "pct": 98.7,
+              "pct": 100.0,
               "ci95": [
-                96.1,
-                99.5
+                98.3,
+                100
               ],
-              "k": 221,
-              "n": 224
+              "k": 220,
+              "n": 220
             }
           },
           "Cloud": {
             "share": {
-              "pct": 15.1,
+              "pct": 15.4,
               "ci95": [
-                13.3,
-                17.1
+                13.6,
+                17.4
               ],
-              "k": 203,
+              "k": 207,
               "n": 1343
             },
             "pq": {
-              "pct": 40.9,
+              "pct": 40.6,
               "ci95": [
-                34.4,
-                47.8
+                34.1,
+                47.4
               ],
-              "k": 83,
-              "n": 203
+              "k": 84,
+              "n": 207
             }
           },
           "Government network": {
@@ -3283,15 +3269,7 @@
             "k": 205,
             "n": 205
           },
-          "Akamai": {
-            "pct": 72.7,
-            "ci95": [
-              43.4,
-              90.3
-            ],
-            "k": 8,
-            "n": 11
-          },
+          "Akamai": null,
           "Fastly": null,
           "Imperva": null,
           "Other CDN": null,
@@ -3331,12 +3309,13 @@
             "k": 0,
             "n": 78
           },
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "Commercial hosting": 47.6,
-          "CDN": 37.5,
-          "Cloud": 14.1,
+          "CDN": 37.3,
+          "Cloud": 14.2,
           "National telecom": 0.5,
           "Unknown": 0.3
         },
@@ -3346,12 +3325,13 @@
           "Amazon": 8.6,
           "Google": 3.2,
           "Microsoft": 2.2,
-          "Akamai": 1.4,
+          "Akamai": 1.2,
           "Other CDN": 0.7,
           "Fastly": 0.5,
           "National telecom": 0.5,
           "Unknown": 0.3,
-          "Imperva": 0.2
+          "Imperva": 0.2,
+          "Linode (Akamai Cloud)": 0.2
         },
         "provider_mix": {
           "Commercial hosting": 59.7,
@@ -3361,7 +3341,8 @@
           "Oracle": 5.8,
           "Microsoft": 1.9,
           "Google": 1.6,
-          "Akamai": 0.8,
+          "Akamai": 0.5,
+          "Linode (Akamai Cloud)": 0.3,
           "Other CDN": 0.3,
           "Unknown": 0.2,
           "Fastly": 0.2,
@@ -3377,7 +3358,7 @@
           "X25519MLKEM768": 590,
           "SecP256r1MLKEM768": 30,
           "SecP384r1MLKEM1024": 23,
-          "MLKEM1024": 4
+          "MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -3395,9 +3376,9 @@
           "Commercial hosting": 47.7,
           "Hosted mail": 30.7,
           "National telecom": 11.1,
-          "Cloud": 7.2,
-          "CDN": 1.1,
+          "Cloud": 7.6,
           "Mail-security gateway": 1.1,
+          "CDN": 0.8,
           "Government network": 0.6,
           "Unknown": 0.4
         },
@@ -3415,7 +3396,7 @@
           "SpamExperts": 0.4,
           "Proofpoint": 0.4,
           "Unknown": 0.4,
-          "Akamai": 0.3,
+          "Linode (Akamai Cloud)": 0.3,
           "Barracuda": 0.1,
           "Other CDN": 0.1,
           "Cisco Secure Email": 0.1,
@@ -3423,12 +3404,7 @@
           "Trend Micro": 0.1
         },
         "mail_security_domains": {
-          "SpamExperts": 5,
-          "Proofpoint": 5,
-          "Barracuda": 1,
-          "Cisco Secure Email": 1,
-          "Mimecast": 1,
-          "Trend Micro": 1
+          "other gateways": 14
         }
       }
     },
@@ -3457,42 +3433,42 @@
         "by_kind": {
           "CDN": {
             "share": {
-              "pct": 27.3,
+              "pct": 26.6,
               "ci95": [
-                22.5,
-                32.6
+                21.9,
+                31.9
               ],
-              "k": 81,
+              "k": 79,
               "n": 297
             },
             "pq": {
-              "pct": 97.5,
+              "pct": 98.7,
               "ci95": [
-                91.4,
-                99.3
+                93.2,
+                99.8
               ],
-              "k": 79,
-              "n": 81
+              "k": 78,
+              "n": 79
             }
           },
           "Cloud": {
             "share": {
-              "pct": 14.1,
+              "pct": 14.8,
               "ci95": [
-                10.6,
-                18.6
+                11.2,
+                19.3
               ],
-              "k": 42,
+              "k": 44,
               "n": 297
             },
             "pq": {
-              "pct": 40.5,
+              "pct": 40.9,
               "ci95": [
-                27.0,
-                55.5
+                27.7,
+                55.6
               ],
-              "k": 17,
-              "n": 42
+              "k": 18,
+              "n": 44
             }
           },
           "Government network": {
@@ -3649,11 +3625,12 @@
             "n": 16
           },
           "Oracle": null,
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
-          "CDN": 69.3,
-          "Cloud": 14.9,
+          "CDN": 68.4,
+          "Cloud": 15.8,
           "Commercial hosting": 13.2,
           "National telecom": 1.8,
           "Government network": 0.9
@@ -3663,13 +3640,14 @@
           "Commercial hosting": 13.2,
           "Amazon": 7.9,
           "Google": 4.4,
-          "Akamai": 2.6,
           "Microsoft": 2.6,
+          "Akamai": 1.8,
           "Other CDN": 1.8,
           "National telecom": 1.8,
           "Fastly": 0.9,
           "Government network": 0.9,
-          "Imperva": 0.9
+          "Imperva": 0.9,
+          "Linode (Akamai Cloud)": 0.9
         },
         "provider_mix": {
           "Commercial hosting": 32.7,
@@ -3679,9 +3657,10 @@
           "Microsoft": 5.4,
           "Government network": 3.7,
           "Google": 1.7,
-          "Akamai": 1.3,
           "Oracle": 1.3,
           "Unknown": 0.7,
+          "Akamai": 0.7,
+          "Linode (Akamai Cloud)": 0.7,
           "Other CDN": 0.7,
           "Fastly": 0.3,
           "Imperva": 0.3
@@ -3694,8 +3673,8 @@
         "pq_groups": {
           "X25519MLKEM768": 114,
           "SecP256r1MLKEM768": 16,
-          "MLKEM1024": 4,
-          "SecP384r1MLKEM1024": 5
+          "MLKEM1024": "<10",
+          "SecP384r1MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -3734,7 +3713,7 @@
           "Cloudflare": 0.3
         },
         "mail_security_domains": {
-          "Proofpoint": 2
+          "other gateways": "<10"
         }
       }
     },
@@ -3947,7 +3926,8 @@
             "k": 1,
             "n": 11
           },
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "CDN": 46.1,
@@ -3985,7 +3965,7 @@
           "X25519MLKEM768": 128,
           "SecP256r1MLKEM768": 12,
           "SecP384r1MLKEM1024": 12,
-          "MLKEM1024": 1
+          "MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -4020,9 +4000,7 @@
           "Government network": 0.4
         },
         "mail_security_domains": {
-          "Trend Micro": 3,
-          "SpamExperts": 3,
-          "Barracuda": 1
+          "other gateways": "<10"
         }
       }
     },
@@ -4195,7 +4173,8 @@
           "Google": null,
           "Microsoft": null,
           "Oracle": null,
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "CDN": 44.4,
@@ -4229,9 +4208,9 @@
         },
         "pq_groups": {
           "X25519MLKEM768": 18,
-          "SecP256r1MLKEM768": 2,
-          "SecP384r1MLKEM1024": 1,
-          "MLKEM1024": 1
+          "SecP256r1MLKEM768": "<10",
+          "SecP384r1MLKEM1024": "<10",
+          "MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -4263,8 +4242,7 @@
           "Trend Micro": 1.4
         },
         "mail_security_domains": {
-          "Proofpoint": 8,
-          "Trend Micro": 2
+          "other gateways": 10
         }
       }
     },
@@ -4293,42 +4271,42 @@
         "by_kind": {
           "CDN": {
             "share": {
-              "pct": 24.1,
+              "pct": 24.0,
               "ci95": [
-                21.1,
-                27.4
+                20.9,
+                27.3
               ],
-              "k": 167,
+              "k": 166,
               "n": 693
             },
             "pq": {
               "pct": 100.0,
               "ci95": [
-                97.8,
+                97.7,
                 100.0
               ],
-              "k": 167,
-              "n": 167
+              "k": 166,
+              "n": 166
             }
           },
           "Cloud": {
             "share": {
-              "pct": 18.9,
+              "pct": 19.0,
               "ci95": [
-                16.2,
-                22.0
+                16.3,
+                22.1
               ],
-              "k": 131,
+              "k": 132,
               "n": 693
             },
             "pq": {
-              "pct": 45.8,
+              "pct": 46.2,
               "ci95": [
-                37.5,
-                54.3
+                37.9,
+                54.7
               ],
-              "k": 60,
-              "n": 131
+              "k": 61,
+              "n": 132
             }
           },
           "Government network": {
@@ -4493,12 +4471,13 @@
             "k": 0,
             "n": 32
           },
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
-          "CDN": 49.4,
+          "CDN": 49.1,
           "Commercial hosting": 31.7,
-          "Cloud": 17.8,
+          "Cloud": 18.0,
           "National telecom": 0.9,
           "Government network": 0.3
         },
@@ -4507,11 +4486,12 @@
           "Commercial hosting": 31.7,
           "Amazon": 9.5,
           "Google": 6.8,
-          "Akamai": 2.7,
+          "Akamai": 2.4,
           "Microsoft": 1.5,
           "Other CDN": 0.9,
           "National telecom": 0.9,
           "Fastly": 0.6,
+          "Linode (Akamai Cloud)": 0.3,
           "Government network": 0.3,
           "Imperva": 0.3
         },
@@ -4524,10 +4504,11 @@
           "National telecom": 4.5,
           "Microsoft": 1.4,
           "Government network": 1.3,
-          "Akamai": 1.3,
+          "Akamai": 1.2,
           "Other CDN": 0.4,
           "Fastly": 0.3,
           "Unknown": 0.1,
+          "Linode (Akamai Cloud)": 0.1,
           "Imperva": 0.1
         },
         "cert_keys": {
@@ -4537,7 +4518,7 @@
         },
         "pq_groups": {
           "X25519MLKEM768": 338,
-          "MLKEM1024": 3,
+          "MLKEM1024": "<10",
           "SecP256r1MLKEM768": 30,
           "SecP384r1MLKEM1024": 28
         }
@@ -4587,12 +4568,7 @@
         "mail_security_domains": {
           "Trend Micro": 24,
           "SpamExperts": 11,
-          "Proofpoint": 6,
-          "Trellix (FireEye)": 2,
-          "Barracuda": 2,
-          "Mimecast": 2,
-          "Sophos": 1,
-          "Broadcom (Symantec)": 1
+          "other gateways": 14
         }
       }
     },
@@ -4797,7 +4773,8 @@
           "Google": null,
           "Microsoft": null,
           "Oracle": null,
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "CDN": 69.4,
@@ -4837,9 +4814,9 @@
         },
         "pq_groups": {
           "X25519MLKEM768": 49,
-          "SecP256r1MLKEM768": 3,
-          "MLKEM1024": 3,
-          "SecP384r1MLKEM1024": 1
+          "SecP256r1MLKEM768": "<10",
+          "MLKEM1024": "<10",
+          "SecP384r1MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -4859,9 +4836,9 @@
           "Commercial hosting": 15.1,
           "Mail-security gateway": 10.8,
           "National telecom": 3.6,
+          "Cloud": 2.2,
           "Unknown": 2.2,
-          "CDN": 1.4,
-          "Cloud": 1.4
+          "CDN": 0.7
         },
         "mx_provider": {
           "Microsoft": 35.3,
@@ -4877,16 +4854,11 @@
           "Mimecast": 0.7,
           "Cloudflare": 0.7,
           "Trellix (FireEye)": 0.7,
-          "Akamai": 0.7,
+          "Linode (Akamai Cloud)": 0.7,
           "SpamExperts": 0.7
         },
         "mail_security_domains": {
-          "Trend Micro": 7,
-          "Proofpoint": 3,
-          "Barracuda": 2,
-          "Mimecast": 1,
-          "Trellix (FireEye)": 1,
-          "SpamExperts": 1
+          "other gateways": 15
         }
       }
     },
@@ -5091,7 +5063,8 @@
             "k": 0,
             "n": 19
           },
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "CDN": 52.3,
@@ -5125,8 +5098,8 @@
         },
         "pq_groups": {
           "X25519MLKEM768": 107,
-          "SecP256r1MLKEM768": 7,
-          "SecP384r1MLKEM1024": 5
+          "SecP256r1MLKEM768": "<10",
+          "SecP384r1MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -5162,8 +5135,7 @@
         },
         "mail_security_domains": {
           "Cisco Secure Email": 10,
-          "Barracuda": 2,
-          "Proofpoint": 1
+          "other gateways": "<10"
         }
       }
     },
@@ -5192,42 +5164,42 @@
         "by_kind": {
           "CDN": {
             "share": {
-              "pct": 35.2,
+              "pct": 34.7,
               "ci95": [
-                28.6,
-                42.5
+                28.0,
+                41.9
               ],
-              "k": 62,
+              "k": 61,
               "n": 176
             },
             "pq": {
-              "pct": 98.4,
+              "pct": 100.0,
               "ci95": [
-                91.4,
-                99.7
+                94.1,
+                100
               ],
               "k": 61,
-              "n": 62
+              "n": 61
             }
           },
           "Cloud": {
             "share": {
-              "pct": 12.5,
+              "pct": 13.1,
               "ci95": [
-                8.4,
-                18.2
+                8.9,
+                18.8
               ],
-              "k": 22,
+              "k": 23,
               "n": 176
             },
             "pq": {
-              "pct": 31.8,
+              "pct": 30.4,
               "ci95": [
-                16.4,
-                52.7
+                15.6,
+                50.9
               ],
               "k": 7,
-              "n": 22
+              "n": 23
             }
           },
           "Government network": {
@@ -5368,7 +5340,8 @@
             "k": 0,
             "n": 13
           },
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "CDN": 67.0,
@@ -5392,7 +5365,7 @@
           "Amazon": 4.0,
           "Google": 1.1,
           "Fastly": 1.1,
-          "Akamai": 0.6
+          "Linode (Akamai Cloud)": 0.6
         },
         "cert_keys": {
           "RSA": 52.3,
@@ -5400,7 +5373,7 @@
         },
         "pq_groups": {
           "X25519MLKEM768": 91,
-          "MLKEM1024": 1
+          "MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -5437,7 +5410,7 @@
           "Unknown": 0.6
         },
         "mail_security_domains": {
-          "SpamExperts": 2
+          "other gateways": "<10"
         }
       }
     },
@@ -5466,42 +5439,42 @@
         "by_kind": {
           "CDN": {
             "share": {
-              "pct": 31.4,
+              "pct": 30.6,
               "ci95": [
-                29.0,
-                33.9
+                28.2,
+                33.1
               ],
-              "k": 420,
+              "k": 409,
               "n": 1338
             },
             "pq": {
-              "pct": 97.6,
+              "pct": 99.3,
               "ci95": [
-                95.7,
-                98.7
+                97.9,
+                99.8
               ],
-              "k": 410,
-              "n": 420
+              "k": 406,
+              "n": 409
             }
           },
           "Cloud": {
             "share": {
-              "pct": 20.0,
+              "pct": 20.8,
               "ci95": [
-                17.9,
-                22.2
+                18.7,
+                23.0
               ],
-              "k": 267,
+              "k": 278,
               "n": 1338
             },
             "pq": {
-              "pct": 42.3,
+              "pct": 42.1,
               "ci95": [
-                36.5,
-                48.3
+                36.4,
+                48.0
               ],
-              "k": 113,
-              "n": 267
+              "k": 117,
+              "n": 278
             }
           },
           "Government network": {
@@ -5626,15 +5599,7 @@
             "k": 388,
             "n": 391
           },
-          "Akamai": {
-            "pct": 65.0,
-            "ci95": [
-              43.3,
-              81.9
-            ],
-            "k": 13,
-            "n": 20
-          },
+          "Akamai": null,
           "Fastly": null,
           "Imperva": null,
           "Other CDN": null,
@@ -5674,12 +5639,21 @@
             "k": 0,
             "n": 71
           },
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": {
+            "pct": 36.4,
+            "ci95": [
+              15.2,
+              64.6
+            ],
+            "k": 4,
+            "n": 11
+          }
         },
         "pq_sites_by_kind": {
-          "CDN": 60.5,
+          "CDN": 59.9,
           "Commercial hosting": 22.1,
-          "Cloud": 16.7,
+          "Cloud": 17.3,
           "Unknown": 0.4,
           "National telecom": 0.3
         },
@@ -5688,9 +5662,10 @@
           "Commercial hosting": 22.1,
           "Amazon": 8.6,
           "Google": 6.8,
-          "Akamai": 1.9,
+          "Akamai": 1.3,
           "Microsoft": 1.3,
           "Fastly": 0.6,
+          "Linode (Akamai Cloud)": 0.6,
           "Other CDN": 0.4,
           "Unknown": 0.4,
           "Imperva": 0.3,
@@ -5704,7 +5679,8 @@
           "Google": 3.7,
           "National telecom": 3.1,
           "Microsoft": 1.5,
-          "Akamai": 1.5,
+          "Linode (Akamai Cloud)": 0.8,
+          "Akamai": 0.7,
           "Fastly": 0.3,
           "Unknown": 0.3,
           "Other CDN": 0.2,
@@ -5720,7 +5696,7 @@
           "X25519MLKEM768": 678,
           "SecP256r1MLKEM768": 35,
           "SecP384r1MLKEM1024": 26,
-          "MLKEM1024": 3
+          "MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -5737,11 +5713,11 @@
         "mx_kind": {
           "Commercial hosting": 40.4,
           "Hosted mail": 39.4,
-          "Cloud": 10.7,
+          "Cloud": 11.5,
           "National telecom": 4.1,
           "Mail-security gateway": 3.3,
-          "CDN": 1.3,
-          "Unknown": 0.8
+          "Unknown": 0.8,
+          "CDN": 0.5
         },
         "mx_provider": {
           "Commercial hosting": 40.4,
@@ -5754,7 +5730,7 @@
           "Zoho": 1.9,
           "Cisco Secure Email": 1.0,
           "Unknown": 0.8,
-          "Akamai": 0.8,
+          "Linode (Akamai Cloud)": 0.8,
           "Barracuda": 0.6,
           "Cloudflare": 0.5,
           "Broadcom (Symantec)": 0.5,
@@ -5767,14 +5743,7 @@
         },
         "mail_security_domains": {
           "Cisco Secure Email": 13,
-          "Barracuda": 8,
-          "Broadcom (Symantec)": 6,
-          "Trellix (FireEye)": 6,
-          "Proofpoint": 3,
-          "SpamExperts": 3,
-          "Forcepoint": 1,
-          "Trend Micro": 1,
-          "Mimecast": 1
+          "other gateways": 29
         }
       }
     },
@@ -5955,7 +5924,8 @@
           "Google": null,
           "Microsoft": null,
           "Oracle": null,
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "CDN": 79.3,
@@ -5984,8 +5954,8 @@
         },
         "pq_groups": {
           "X25519MLKEM768": 29,
-          "SecP256r1MLKEM768": 3,
-          "MLKEM1024": 2
+          "SecP256r1MLKEM768": "<10",
+          "MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -6020,9 +5990,7 @@
           "Barracuda": 1.4
         },
         "mail_security_domains": {
-          "Forcepoint": 1,
-          "Cisco Secure Email": 1,
-          "Barracuda": 1
+          "other gateways": "<10"
         }
       }
     },
@@ -6203,7 +6171,8 @@
             "n": 11
           },
           "Oracle": null,
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {},
         "pq_sites_by_provider": {},
@@ -6223,9 +6192,9 @@
           "ECDSA": 19.5
         },
         "pq_groups": {
-          "X25519MLKEM768": 7,
-          "SecP256r1MLKEM768": 1,
-          "SecP384r1MLKEM1024": 1
+          "X25519MLKEM768": "<10",
+          "SecP256r1MLKEM768": "<10",
+          "SecP384r1MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -6257,8 +6226,7 @@
           "Oracle": 2.9
         },
         "mail_security_domains": {
-          "Cisco Secure Email": 1,
-          "Barracuda": 1
+          "other gateways": "<10"
         }
       }
     },
@@ -6439,7 +6407,8 @@
             "n": 43
           },
           "Oracle": null,
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "Cloud": 50.0,
@@ -6472,8 +6441,8 @@
         },
         "pq_groups": {
           "X25519MLKEM768": 24,
-          "SecP256r1MLKEM768": 4,
-          "SecP384r1MLKEM1024": 1
+          "SecP256r1MLKEM768": "<10",
+          "SecP384r1MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -6509,10 +6478,7 @@
         },
         "mail_security_domains": {
           "Trend Micro": 10,
-          "Trellix (FireEye)": 4,
-          "Barracuda": 2,
-          "Proofpoint": 1,
-          "Cisco Secure Email": 1
+          "other gateways": "<10"
         }
       }
     },
@@ -6541,42 +6507,42 @@
         "by_kind": {
           "CDN": {
             "share": {
-              "pct": 22.9,
+              "pct": 22.6,
               "ci95": [
-                20.7,
-                25.3
+                20.4,
+                24.9
               ],
-              "k": 302,
+              "k": 297,
               "n": 1317
             },
             "pq": {
-              "pct": 99.0,
+              "pct": 99.7,
               "ci95": [
-                97.1,
-                99.7
+                98.1,
+                99.9
               ],
-              "k": 299,
-              "n": 302
+              "k": 296,
+              "n": 297
             }
           },
           "Cloud": {
             "share": {
-              "pct": 29.8,
+              "pct": 30.2,
               "ci95": [
-                27.4,
-                32.4
+                27.8,
+                32.8
               ],
-              "k": 393,
+              "k": 398,
               "n": 1317
             },
             "pq": {
-              "pct": 35.6,
+              "pct": 35.9,
               "ci95": [
-                31.0,
-                40.5
+                31.4,
+                40.8
               ],
-              "k": 140,
-              "n": 393
+              "k": 143,
+              "n": 398
             }
           },
           "Government network": {
@@ -6702,13 +6668,13 @@
             "n": 255
           },
           "Akamai": {
-            "pct": 89.5,
+            "pct": 100.0,
             "ci95": [
-              68.6,
-              97.1
+              78.5,
+              100
             ],
-            "k": 17,
-            "n": 19
+            "k": 14,
+            "n": 14
           },
           "Fastly": null,
           "Imperva": null,
@@ -6757,12 +6723,13 @@
             "k": 1,
             "n": 118
           },
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
-          "CDN": 43.1,
+          "CDN": 42.7,
           "Commercial hosting": 36.6,
-          "Cloud": 20.2,
+          "Cloud": 20.6,
           "National telecom": 0.1
         },
         "pq_sites_by_provider": {
@@ -6771,10 +6738,11 @@
           "Amazon": 11.5,
           "Google": 5.6,
           "Microsoft": 2.9,
-          "Akamai": 2.4,
           "Other CDN": 2.4,
+          "Akamai": 2.0,
           "Fastly": 1.2,
           "Imperva": 0.4,
+          "Linode (Akamai Cloud)": 0.4,
           "Oracle": 0.1,
           "National telecom": 0.1
         },
@@ -6786,9 +6754,10 @@
           "Microsoft": 7.3,
           "Google": 3.6,
           "National telecom": 2.5,
-          "Akamai": 1.4,
           "Other CDN": 1.3,
+          "Akamai": 1.1,
           "Fastly": 0.6,
+          "Linode (Akamai Cloud)": 0.4,
           "Imperva": 0.2,
           "Unknown": 0.2
         },
@@ -6801,7 +6770,7 @@
           "X25519MLKEM768": 694,
           "SecP256r1MLKEM768": 55,
           "SecP384r1MLKEM1024": 41,
-          "MLKEM1024": 4
+          "MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -6818,11 +6787,11 @@
         "mx_kind": {
           "Hosted mail": 53.5,
           "Commercial hosting": 23.6,
-          "Cloud": 10.5,
+          "Cloud": 10.8,
           "Mail-security gateway": 6.2,
           "National telecom": 3.5,
           "Unknown": 1.5,
-          "CDN": 1.1
+          "CDN": 0.9
         },
         "mx_provider": {
           "Microsoft": 37.7,
@@ -6842,16 +6811,12 @@
           "Sophos": 0.5,
           "Cisco Secure Email": 0.5,
           "SpamExperts": 0.4,
-          "Akamai": 0.3
+          "Linode (Akamai Cloud)": 0.3
         },
         "mail_security_domains": {
           "Proofpoint": 29,
           "Trend Micro": 13,
-          "Mimecast": 6,
-          "Barracuda": 6,
-          "Sophos": 6,
-          "Cisco Secure Email": 6,
-          "SpamExperts": 5
+          "other gateways": 29
         }
       }
     },
@@ -7056,7 +7021,8 @@
             "n": 22
           },
           "Oracle": null,
-          "Alibaba": null
+          "Alibaba": null,
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "CDN": 63.1,
@@ -7095,9 +7061,9 @@
         },
         "pq_groups": {
           "X25519MLKEM768": 65,
-          "MLKEM1024": 4,
-          "SecP256r1MLKEM768": 7,
-          "SecP384r1MLKEM1024": 2
+          "MLKEM1024": "<10",
+          "SecP256r1MLKEM768": "<10",
+          "SecP384r1MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -7117,8 +7083,7 @@
           "Mail-security gateway": 17.6,
           "Commercial hosting": 13.4,
           "Unknown": 2.5,
-          "CDN": 1.7,
-          "Cloud": 0.8,
+          "Cloud": 2.5,
           "Government network": 0.8
         },
         "mx_provider": {
@@ -7133,17 +7098,13 @@
           "Other hosted mail": 2.5,
           "Unknown": 2.5,
           "Mimecast": 1.7,
-          "Akamai": 1.7,
+          "Linode (Akamai Cloud)": 1.7,
           "Amazon": 0.8,
           "Barracuda": 0.8,
           "Government network": 0.8
         },
         "mail_security_domains": {
-          "Trend Micro": 9,
-          "Proofpoint": 5,
-          "Cisco Secure Email": 4,
-          "Mimecast": 2,
-          "Barracuda": 1
+          "other gateways": 21
         }
       }
     },
@@ -7172,12 +7133,12 @@
         "by_kind": {
           "CDN": {
             "share": {
-              "pct": 24.5,
+              "pct": 24.4,
               "ci95": [
-                21.9,
-                27.3
+                21.8,
+                27.2
               ],
-              "k": 246,
+              "k": 245,
               "n": 1004
             },
             "pq": {
@@ -7186,28 +7147,28 @@
                 97.7,
                 99.9
               ],
-              "k": 245,
-              "n": 246
+              "k": 244,
+              "n": 245
             }
           },
           "Cloud": {
             "share": {
-              "pct": 18.6,
+              "pct": 18.7,
               "ci95": [
-                16.3,
-                21.2
+                16.4,
+                21.3
               ],
-              "k": 187,
+              "k": 188,
               "n": 1004
             },
             "pq": {
-              "pct": 44.4,
+              "pct": 44.7,
               "ci95": [
-                37.4,
-                51.5
+                37.8,
+                51.8
               ],
-              "k": 83,
-              "n": 187
+              "k": 84,
+              "n": 188
             }
           },
           "Government network": {
@@ -7380,12 +7341,13 @@
             ],
             "k": 2,
             "n": 12
-          }
+          },
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
-          "CDN": 43.3,
+          "CDN": 43.1,
           "Commercial hosting": 41.7,
-          "Cloud": 14.7,
+          "Cloud": 14.8,
           "National telecom": 0.4
         },
         "pq_sites_by_provider": {
@@ -7396,10 +7358,11 @@
           "Oracle": 1.4,
           "Fastly": 1.1,
           "Microsoft": 0.7,
-          "Akamai": 0.4,
           "National telecom": 0.4,
           "Alibaba": 0.4,
+          "Linode (Akamai Cloud)": 0.2,
           "Imperva": 0.2,
+          "Akamai": 0.2,
           "Other CDN": 0.2
         },
         "provider_mix": {
@@ -7412,9 +7375,10 @@
           "Microsoft": 1.4,
           "Alibaba": 1.2,
           "Fastly": 0.6,
-          "Akamai": 0.2,
           "Government network": 0.2,
+          "Linode (Akamai Cloud)": 0.1,
           "Imperva": 0.1,
+          "Akamai": 0.1,
           "Other CDN": 0.1
         },
         "cert_keys": {
@@ -7426,7 +7390,7 @@
           "X25519MLKEM768": 566,
           "SecP256r1MLKEM768": 23,
           "SecP384r1MLKEM1024": 20,
-          "MLKEM1024": 3
+          "MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -7467,10 +7431,7 @@
           "Alibaba": 0.1
         },
         "mail_security_domains": {
-          "Cisco Secure Email": 4,
-          "Barracuda": 4,
-          "Proofpoint": 2,
-          "Mimecast": 2
+          "other gateways": 12
         }
       }
     },
@@ -7699,7 +7660,8 @@
             ],
             "k": 1,
             "n": 14
-          }
+          },
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "CDN": 61.5,
@@ -7735,9 +7697,9 @@
         },
         "pq_groups": {
           "X25519MLKEM768": 39,
-          "SecP256r1MLKEM768": 3,
-          "MLKEM1024": 1,
-          "SecP384r1MLKEM1024": 2
+          "SecP256r1MLKEM768": "<10",
+          "MLKEM1024": "<10",
+          "SecP384r1MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -7777,10 +7739,7 @@
           "Barracuda": 0.3
         },
         "mail_security_domains": {
-          "Proofpoint": 4,
-          "Trend Micro": 2,
-          "Sophos": 1,
-          "Barracuda": 1
+          "other gateways": "<10"
         }
       }
     },
@@ -7809,42 +7768,42 @@
         "by_kind": {
           "CDN": {
             "share": {
-              "pct": 29.9,
+              "pct": 29.8,
               "ci95": [
-                27.6,
-                32.4
+                27.4,
+                32.3
               ],
-              "k": 407,
+              "k": 405,
               "n": 1359
             },
             "pq": {
               "pct": 98.8,
               "ci95": [
-                97.2,
+                97.1,
                 99.5
               ],
-              "k": 402,
-              "n": 407
+              "k": 400,
+              "n": 405
             }
           },
           "Cloud": {
             "share": {
-              "pct": 16.6,
+              "pct": 16.7,
               "ci95": [
-                14.7,
-                18.6
+                14.8,
+                18.8
               ],
-              "k": 225,
+              "k": 227,
               "n": 1359
             },
             "pq": {
-              "pct": 45.3,
+              "pct": 45.8,
               "ci95": [
-                39.0,
-                51.9
+                39.5,
+                52.3
               ],
-              "k": 102,
-              "n": 225
+              "k": 104,
+              "n": 227
             }
           },
           "Government network": {
@@ -8009,12 +7968,13 @@
             ],
             "k": 3,
             "n": 11
-          }
+          },
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
-          "CDN": 50.4,
+          "CDN": 50.2,
           "Commercial hosting": 36.4,
-          "Cloud": 12.8,
+          "Cloud": 13.0,
           "Unknown": 0.3,
           "National telecom": 0.1
         },
@@ -8027,7 +7987,7 @@
           "Fastly": 0.6,
           "Other CDN": 0.5,
           "Alibaba": 0.4,
-          "Akamai": 0.3,
+          "Linode (Akamai Cloud)": 0.3,
           "Unknown": 0.3,
           "Oracle": 0.3,
           "National telecom": 0.1,
@@ -8045,7 +8005,7 @@
           "Fastly": 0.4,
           "Other CDN": 0.3,
           "Unknown": 0.2,
-          "Akamai": 0.1,
+          "Linode (Akamai Cloud)": 0.1,
           "Imperva": 0.1
         },
         "cert_keys": {
@@ -8057,7 +8017,7 @@
           "X25519MLKEM768": 797,
           "SecP256r1MLKEM768": 21,
           "SecP384r1MLKEM1024": 18,
-          "MLKEM1024": 2
+          "MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -8100,12 +8060,7 @@
           "Mimecast": 0.1
         },
         "mail_security_domains": {
-          "Barracuda": 7,
-          "Sophos": 5,
-          "Proofpoint": 5,
-          "SpamExperts": 4,
-          "Trend Micro": 3,
-          "Mimecast": 1
+          "other gateways": 25
         }
       }
     },
@@ -8350,7 +8305,8 @@
             ],
             "k": 1,
             "n": 10
-          }
+          },
+          "Linode (Akamai Cloud)": null
         },
         "pq_sites_by_kind": {
           "CDN": 75.7,
@@ -8395,8 +8351,8 @@
         "pq_groups": {
           "X25519MLKEM768": 247,
           "SecP256r1MLKEM768": 16,
-          "SecP384r1MLKEM1024": 5,
-          "MLKEM1024": 3
+          "SecP384r1MLKEM1024": "<10",
+          "MLKEM1024": "<10"
         }
       },
       "mail": {
@@ -8416,9 +8372,9 @@
           "National telecom": 15.3,
           "Government network": 5.8,
           "Mail-security gateway": 5.6,
-          "Cloud": 4.6,
-          "CDN": 1.0,
-          "Unknown": 1.0
+          "Cloud": 5.2,
+          "Unknown": 1.0,
+          "CDN": 0.4
         },
         "mx_provider": {
           "Microsoft": 26.2,
@@ -8435,17 +8391,14 @@
           "Unknown": 1.0,
           "Alibaba": 1.0,
           "Amazon": 0.6,
-          "Akamai": 0.6,
+          "Linode (Akamai Cloud)": 0.6,
           "Cloudflare": 0.4,
           "Trend Micro": 0.4,
           "Sophos": 0.2
         },
         "mail_security_domains": {
           "Proofpoint": 14,
-          "Mimecast": 6,
-          "Barracuda": 5,
-          "Trend Micro": 2,
-          "Sophos": 1
+          "other gateways": 14
         }
       }
     }
@@ -8578,42 +8531,42 @@
       "by_kind": {
         "CDN": {
           "share": {
-            "pct": 26.6,
+            "pct": 26.3,
             "ci95": [
-              25.8,
-              27.5
+              25.5,
+              27.2
             ],
-            "k": 2825,
+            "k": 2795,
             "n": 10614
           },
           "pq": {
-            "pct": 98.4,
+            "pct": 98.9,
             "ci95": [
-              97.8,
-              98.8
+              98.5,
+              99.2
             ],
-            "k": 2779,
-            "n": 2825
+            "k": 2765,
+            "n": 2795
           }
         },
         "Cloud": {
           "share": {
-            "pct": 19.4,
+            "pct": 19.7,
             "ci95": [
-              18.7,
-              20.2
+              19.0,
+              20.5
             ],
-            "k": 2062,
+            "k": 2092,
             "n": 10614
           },
           "pq": {
-            "pct": 39.6,
+            "pct": 39.7,
             "ci95": [
-              37.5,
+              37.6,
               41.8
             ],
-            "k": 817,
-            "n": 2062
+            "k": 831,
+            "n": 2092
           }
         },
         "Government network": {
@@ -8755,13 +8708,13 @@
           "n": 2598
         },
         "Akamai": {
-          "pct": 81.5,
+          "pct": 94.9,
           "ci95": [
-            73.1,
-            87.7
+            87.5,
+            98.0
           ],
-          "k": 88,
-          "n": 108
+          "k": 74,
+          "n": 78
         },
         "Fastly": {
           "pct": 98.1,
@@ -8834,12 +8787,21 @@
           ],
           "k": 6,
           "n": 44
+        },
+        "Linode (Akamai Cloud)": {
+          "pct": 46.7,
+          "ci95": [
+            30.2,
+            63.9
+          ],
+          "k": 14,
+          "n": 30
         }
       },
       "pq_sites_by_kind": {
-        "CDN": 52.6,
+        "CDN": 52.3,
         "Commercial hosting": 31.1,
-        "Cloud": 15.5,
+        "Cloud": 15.7,
         "National telecom": 0.4,
         "Unknown": 0.2,
         "Government network": 0.2
@@ -8850,12 +8812,13 @@
         "Amazon": 8.2,
         "Google": 4.7,
         "Microsoft": 2.0,
-        "Akamai": 1.7,
+        "Akamai": 1.4,
         "Fastly": 1.0,
         "Other CDN": 0.8,
         "Imperva": 0.4,
         "National telecom": 0.4,
         "Oracle": 0.3,
+        "Linode (Akamai Cloud)": 0.3,
         "Unknown": 0.2,
         "Government network": 0.2,
         "Alibaba": 0.1
@@ -8869,10 +8832,11 @@
         "Microsoft": 3.7,
         "Google": 2.9,
         "Government network": 2.9,
-        "Akamai": 1.0,
+        "Akamai": 0.7,
         "Fastly": 0.5,
         "Other CDN": 0.4,
         "Alibaba": 0.4,
+        "Linode (Akamai Cloud)": 0.3,
         "Imperva": 0.2,
         "Unknown": 0.2
       },
@@ -8889,64 +8853,64 @@
       }
     },
     "arab_nongov": {
-      "reachable": 9443,
+      "reachable": 9438,
       "pq": {
         "pct": 52.6,
         "ci95": [
           51.6,
           53.6
         ],
-        "k": 4967,
-        "n": 9443
+        "k": 4966,
+        "n": 9438
       },
       "tls13": {
         "pct": 89.7,
         "ci95": [
-          89.0,
+          89.1,
           90.3
         ],
-        "k": 8466,
-        "n": 9443
+        "k": 8464,
+        "n": 9438
       },
       "by_kind": {
         "CDN": {
           "share": {
-            "pct": 27.6,
+            "pct": 27.3,
             "ci95": [
-              26.7,
-              28.5
+              26.4,
+              28.2
             ],
-            "k": 2609,
-            "n": 9443
+            "k": 2580,
+            "n": 9438
           },
           "pq": {
-            "pct": 98.4,
+            "pct": 99.0,
             "ci95": [
-              97.9,
-              98.8
+              98.5,
+              99.3
             ],
-            "k": 2568,
-            "n": 2609
+            "k": 2554,
+            "n": 2580
           }
         },
         "Cloud": {
           "share": {
-            "pct": 19.8,
+            "pct": 20.1,
             "ci95": [
-              19.0,
-              20.6
+              19.3,
+              20.9
             ],
-            "k": 1866,
-            "n": 9443
+            "k": 1895,
+            "n": 9438
           },
           "pq": {
-            "pct": 41.3,
+            "pct": 41.4,
             "ci95": [
-              39.1,
-              43.5
+              39.2,
+              43.6
             ],
-            "k": 770,
-            "n": 1866
+            "k": 784,
+            "n": 1895
           }
         },
         "Government network": {
@@ -8956,17 +8920,17 @@
               0.3,
               0.6
             ],
-            "k": 42,
-            "n": 9443
+            "k": 40,
+            "n": 9438
           },
           "pq": {
-            "pct": 7.1,
+            "pct": 5.0,
             "ci95": [
-              2.5,
-              19.0
+              1.4,
+              16.5
             ],
-            "k": 3,
-            "n": 42
+            "k": 2,
+            "n": 40
           }
         },
         "National telecom": {
@@ -8976,8 +8940,8 @@
               3.6,
               4.4
             ],
-            "k": 375,
-            "n": 9443
+            "k": 374,
+            "n": 9438
           },
           "pq": {
             "pct": 4.0,
@@ -8986,7 +8950,7 @@
               6.5
             ],
             "k": 15,
-            "n": 375
+            "n": 374
           }
         },
         "Commercial hosting": {
@@ -8996,17 +8960,17 @@
               47.0,
               49.0
             ],
-            "k": 4533,
-            "n": 9443
+            "k": 4531,
+            "n": 9438
           },
           "pq": {
             "pct": 35.3,
             "ci95": [
-              33.9,
+              34.0,
               36.7
             ],
             "k": 1601,
-            "n": 4533
+            "n": 4531
           }
         },
         "Unknown": {
@@ -9017,7 +8981,7 @@
               0.3
             ],
             "k": 18,
-            "n": 9443
+            "n": 9438
           },
           "pq": {
             "pct": 55.6,
@@ -9037,7 +9001,7 @@
           48.4
         ],
         "k": 4475,
-        "n": 9443
+        "n": 9438
       },
       "outside_cdn_cloud": {
         "share": {
@@ -9046,8 +9010,8 @@
             51.4,
             53.4
           ],
-          "k": 4950,
-          "n": 9443
+          "k": 4945,
+          "n": 9438
         },
         "pq": {
           "pct": 32.7,
@@ -9055,8 +9019,8 @@
             31.4,
             34.0
           ],
-          "k": 1619,
-          "n": 4950
+          "k": 1618,
+          "n": 4945
         },
         "pq_if_tls13": {
           "pct": 38.6,
@@ -9064,17 +9028,17 @@
             37.1,
             40.0
           ],
-          "k": 1614,
-          "n": 4186
+          "k": 1613,
+          "n": 4184
         },
         "no_tls13": {
           "pct": 15.4,
           "ci95": [
-            14.5,
-            16.5
+            14.4,
+            16.4
           ],
-          "k": 764,
-          "n": 4950
+          "k": 761,
+          "n": 4945
         }
       },
       "pq_rate_by_provider": {
@@ -9088,13 +9052,13 @@
           "n": 2399
         },
         "Akamai": {
-          "pct": 82.0,
+          "pct": 95.8,
           "ci95": [
-            73.3,
-            88.3
+            88.3,
+            98.6
           ],
-          "k": 82,
-          "n": 100
+          "k": 68,
+          "n": 71
         },
         "Fastly": {
           "pct": 98.0,
@@ -9167,15 +9131,24 @@
           ],
           "k": 5,
           "n": 30
+        },
+        "Linode (Akamai Cloud)": {
+          "pct": 48.3,
+          "ci95": [
+            31.4,
+            65.6
+          ],
+          "k": 14,
+          "n": 29
         }
       },
       "pq_sites_by_kind": {
-        "CDN": 51.7,
+        "CDN": 51.4,
         "Commercial hosting": 32.2,
-        "Cloud": 15.5,
+        "Cloud": 15.8,
         "National telecom": 0.3,
         "Unknown": 0.2,
-        "Government network": 0.1
+        "Government network": 0.0
       },
       "pq_sites_by_provider": {
         "Cloudflare": 47.9,
@@ -9183,15 +9156,16 @@
         "Amazon": 8.6,
         "Google": 4.8,
         "Microsoft": 1.7,
-        "Akamai": 1.7,
+        "Akamai": 1.4,
         "Fastly": 1.0,
         "Other CDN": 0.8,
         "Imperva": 0.4,
         "Oracle": 0.3,
         "National telecom": 0.3,
+        "Linode (Akamai Cloud)": 0.3,
         "Unknown": 0.2,
         "Alibaba": 0.1,
-        "Government network": 0.1
+        "Government network": 0.0
       },
       "provider_mix": {
         "Commercial hosting": 48.0,
@@ -9201,11 +9175,12 @@
         "National telecom": 4.0,
         "Microsoft": 3.0,
         "Google": 3.0,
-        "Akamai": 1.1,
+        "Akamai": 0.8,
         "Fastly": 0.5,
         "Other CDN": 0.4,
         "Government network": 0.4,
         "Alibaba": 0.3,
+        "Linode (Akamai Cloud)": 0.3,
         "Unknown": 0.2,
         "Imperva": 0.2
       },
@@ -9215,91 +9190,435 @@
         "none": 0.5
       },
       "pq_groups": {
-        "X25519MLKEM768": 4967,
+        "X25519MLKEM768": 4966,
         "SecP256r1MLKEM768": 289,
         "SecP384r1MLKEM1024": 210,
         "MLKEM1024": 36
       }
     },
-    "gov": {
-      "reachable": 1171,
+    "arab_frame_nongov": {
+      "reachable": 8294,
       "pq": {
-        "pct": 27.2,
+        "pct": 50.9,
         "ci95": [
-          24.7,
-          29.8
+          49.9,
+          52.0
         ],
-        "k": 318,
-        "n": 1171
+        "k": 4224,
+        "n": 8294
       },
       "tls13": {
-        "pct": 62.8,
+        "pct": 90.5,
         "ci95": [
-          60.0,
-          65.5
+          89.8,
+          91.1
         ],
-        "k": 735,
-        "n": 1171
+        "k": 7502,
+        "n": 8294
       },
       "by_kind": {
         "CDN": {
           "share": {
-            "pct": 18.4,
+            "pct": 24.1,
             "ci95": [
-              16.3,
-              20.8
+              23.2,
+              25.1
             ],
-            "k": 216,
-            "n": 1171
+            "k": 2003,
+            "n": 8294
           },
           "pq": {
-            "pct": 97.7,
+            "pct": 99.4,
             "ci95": [
-              94.7,
-              99.0
+              98.9,
+              99.6
             ],
-            "k": 211,
-            "n": 216
+            "k": 1990,
+            "n": 2003
           }
         },
         "Cloud": {
           "share": {
-            "pct": 16.7,
+            "pct": 20.2,
             "ci95": [
-              14.7,
-              19.0
+              19.3,
+              21.1
             ],
-            "k": 196,
-            "n": 1171
+            "k": 1675,
+            "n": 8294
           },
           "pq": {
-            "pct": 24.0,
+            "pct": 40.5,
             "ci95": [
-              18.5,
-              30.4
+              38.2,
+              42.8
             ],
-            "k": 47,
-            "n": 196
+            "k": 678,
+            "n": 1675
           }
         },
         "Government network": {
           "share": {
-            "pct": 22.6,
+            "pct": 0.2,
             "ci95": [
-              20.3,
-              25.1
+              0.1,
+              0.3
             ],
-            "k": 265,
-            "n": 1171
+            "k": 17,
+            "n": 8294
           },
           "pq": {
-            "pct": 3.0,
+            "pct": 5.9,
             "ci95": [
-              1.5,
-              5.8
+              1.0,
+              27.0
+            ],
+            "k": 1,
+            "n": 17
+          }
+        },
+        "National telecom": {
+          "share": {
+            "pct": 3.5,
+            "ci95": [
+              3.1,
+              3.9
+            ],
+            "k": 291,
+            "n": 8294
+          },
+          "pq": {
+            "pct": 5.2,
+            "ci95": [
+              3.1,
+              8.3
+            ],
+            "k": 15,
+            "n": 291
+          }
+        },
+        "Commercial hosting": {
+          "share": {
+            "pct": 51.8,
+            "ci95": [
+              50.7,
+              52.8
+            ],
+            "k": 4293,
+            "n": 8294
+          },
+          "pq": {
+            "pct": 35.7,
+            "ci95": [
+              34.3,
+              37.1
+            ],
+            "k": 1532,
+            "n": 4293
+          }
+        },
+        "Unknown": {
+          "share": {
+            "pct": 0.2,
+            "ci95": [
+              0.1,
+              0.3
+            ],
+            "k": 15,
+            "n": 8294
+          },
+          "pq": {
+            "pct": 53.3,
+            "ci95": [
+              30.1,
+              75.2
             ],
             "k": 8,
-            "n": 265
+            "n": 15
+          }
+        }
+      },
+      "cdn_or_cloud": {
+        "pct": 44.3,
+        "ci95": [
+          43.3,
+          45.4
+        ],
+        "k": 3678,
+        "n": 8294
+      },
+      "outside_cdn_cloud": {
+        "share": {
+          "pct": 55.5,
+          "ci95": [
+            54.4,
+            56.5
+          ],
+          "k": 4601,
+          "n": 8294
+        },
+        "pq": {
+          "pct": 33.6,
+          "ci95": [
+            32.3,
+            35.0
+          ],
+          "k": 1548,
+          "n": 4601
+        },
+        "pq_if_tls13": {
+          "pct": 39.0,
+          "ci95": [
+            37.5,
+            40.5
+          ],
+          "k": 1544,
+          "n": 3960
+        },
+        "no_tls13": {
+          "pct": 13.9,
+          "ci95": [
+            13.0,
+            15.0
+          ],
+          "k": 641,
+          "n": 4601
+        }
+      },
+      "pq_rate_by_provider": {
+        "Cloudflare": {
+          "pct": 99.3,
+          "ci95": [
+            98.8,
+            99.6
+          ],
+          "k": 1859,
+          "n": 1872
+        },
+        "Akamai": {
+          "pct": 100.0,
+          "ci95": [
+            92.0,
+            100.0
+          ],
+          "k": 44,
+          "n": 44
+        },
+        "Fastly": {
+          "pct": 100.0,
+          "ci95": [
+            89.8,
+            100
+          ],
+          "k": 34,
+          "n": 34
+        },
+        "Imperva": {
+          "pct": 100.0,
+          "ci95": [
+            75.7,
+            100
+          ],
+          "k": 12,
+          "n": 12
+        },
+        "Other CDN": {
+          "pct": 100.0,
+          "ci95": [
+            91.4,
+            100
+          ],
+          "k": 41,
+          "n": 41
+        },
+        "Amazon": {
+          "pct": 60.0,
+          "ci95": [
+            56.0,
+            63.8
+          ],
+          "k": 361,
+          "n": 602
+        },
+        "Google": {
+          "pct": 82.6,
+          "ci95": [
+            77.5,
+            86.8
+          ],
+          "k": 209,
+          "n": 253
+        },
+        "Microsoft": {
+          "pct": 32.5,
+          "ci95": [
+            26.8,
+            38.8
+          ],
+          "k": 75,
+          "n": 231
+        },
+        "Oracle": {
+          "pct": 2.8,
+          "ci95": [
+            1.7,
+            4.5
+          ],
+          "k": 15,
+          "n": 538
+        },
+        "Alibaba": {
+          "pct": 20.8,
+          "ci95": [
+            9.2,
+            40.5
+          ],
+          "k": 5,
+          "n": 24
+        },
+        "Linode (Akamai Cloud)": {
+          "pct": 48.1,
+          "ci95": [
+            30.7,
+            66.0
+          ],
+          "k": 13,
+          "n": 27
+        }
+      },
+      "pq_sites_by_kind": {
+        "CDN": 47.1,
+        "Commercial hosting": 36.3,
+        "Cloud": 16.1,
+        "National telecom": 0.4,
+        "Unknown": 0.2,
+        "Government network": 0.0
+      },
+      "pq_sites_by_provider": {
+        "Cloudflare": 44.0,
+        "Commercial hosting": 36.3,
+        "Amazon": 8.5,
+        "Google": 4.9,
+        "Microsoft": 1.8,
+        "Akamai": 1.0,
+        "Other CDN": 1.0,
+        "Fastly": 0.8,
+        "National telecom": 0.4,
+        "Oracle": 0.4,
+        "Linode (Akamai Cloud)": 0.3,
+        "Imperva": 0.3,
+        "Unknown": 0.2,
+        "Alibaba": 0.1,
+        "Government network": 0.0
+      },
+      "provider_mix": {
+        "Commercial hosting": 51.8,
+        "Cloudflare": 22.6,
+        "Amazon": 7.3,
+        "Oracle": 6.5,
+        "National telecom": 3.5,
+        "Google": 3.1,
+        "Microsoft": 2.8,
+        "Akamai": 0.5,
+        "Other CDN": 0.5,
+        "Fastly": 0.4,
+        "Linode (Akamai Cloud)": 0.3,
+        "Alibaba": 0.3,
+        "Government network": 0.2,
+        "Unknown": 0.2,
+        "Imperva": 0.1
+      },
+      "cert_keys": {
+        "RSA": 61.0,
+        "ECDSA": 38.5,
+        "none": 0.5
+      },
+      "pq_groups": {
+        "X25519MLKEM768": 4224,
+        "SecP256r1MLKEM768": 232,
+        "SecP384r1MLKEM1024": 192,
+        "MLKEM1024": 22
+      }
+    },
+    "gov": {
+      "reachable": 1176,
+      "pq": {
+        "pct": 27.1,
+        "ci95": [
+          24.7,
+          29.7
+        ],
+        "k": 319,
+        "n": 1176
+      },
+      "tls13": {
+        "pct": 62.7,
+        "ci95": [
+          59.9,
+          65.4
+        ],
+        "k": 737,
+        "n": 1176
+      },
+      "by_kind": {
+        "CDN": {
+          "share": {
+            "pct": 18.3,
+            "ci95": [
+              16.2,
+              20.6
+            ],
+            "k": 215,
+            "n": 1176
+          },
+          "pq": {
+            "pct": 98.1,
+            "ci95": [
+              95.3,
+              99.3
+            ],
+            "k": 211,
+            "n": 215
+          }
+        },
+        "Cloud": {
+          "share": {
+            "pct": 16.8,
+            "ci95": [
+              14.7,
+              19.0
+            ],
+            "k": 197,
+            "n": 1176
+          },
+          "pq": {
+            "pct": 23.9,
+            "ci95": [
+              18.4,
+              30.3
+            ],
+            "k": 47,
+            "n": 197
+          }
+        },
+        "Government network": {
+          "share": {
+            "pct": 22.7,
+            "ci95": [
+              20.4,
+              25.2
+            ],
+            "k": 267,
+            "n": 1176
+          },
+          "pq": {
+            "pct": 3.4,
+            "ci95": [
+              1.8,
+              6.3
+            ],
+            "k": 9,
+            "n": 267
           }
         },
         "National telecom": {
@@ -9309,37 +9628,37 @@
               21.1,
               25.9
             ],
-            "k": 274,
-            "n": 1171
+            "k": 275,
+            "n": 1176
           },
           "pq": {
-            "pct": 2.6,
+            "pct": 2.5,
             "ci95": [
               1.2,
               5.2
             ],
             "k": 7,
-            "n": 274
+            "n": 275
           }
         },
         "Commercial hosting": {
           "share": {
-            "pct": 18.7,
+            "pct": 18.8,
             "ci95": [
-              16.6,
-              21.0
+              16.7,
+              21.1
             ],
-            "k": 219,
-            "n": 1171
+            "k": 221,
+            "n": 1176
           },
           "pq": {
-            "pct": 20.1,
+            "pct": 19.9,
             "ci95": [
-              15.3,
-              25.9
+              15.2,
+              25.7
             ],
             "k": 44,
-            "n": 219
+            "n": 221
           }
         },
         "Unknown": {
@@ -9350,56 +9669,56 @@
               0.5
             ],
             "k": 1,
-            "n": 1171
+            "n": 1176
           },
           "pq": null
         }
       },
       "cdn_or_cloud": {
-        "pct": 35.2,
+        "pct": 35.0,
         "ci95": [
-          32.5,
-          38.0
+          32.4,
+          37.8
         ],
         "k": 412,
-        "n": 1171
+        "n": 1176
       },
       "outside_cdn_cloud": {
         "share": {
-          "pct": 64.7,
+          "pct": 64.9,
           "ci95": [
-            62.0,
-            67.4
+            62.1,
+            67.6
           ],
-          "k": 758,
-          "n": 1171
+          "k": 763,
+          "n": 1176
         },
         "pq": {
-          "pct": 7.8,
+          "pct": 7.9,
           "ci95": [
-            6.1,
-            9.9
+            6.2,
+            10.0
           ],
-          "k": 59,
-          "n": 758
+          "k": 60,
+          "n": 763
         },
         "pq_if_tls13": {
-          "pct": 15.2,
+          "pct": 15.4,
           "ci95": [
-            11.9,
-            19.1
+            12.1,
+            19.3
           ],
-          "k": 58,
-          "n": 382
+          "k": 59,
+          "n": 384
         },
         "no_tls13": {
-          "pct": 49.6,
+          "pct": 49.7,
           "ci95": [
             46.1,
             53.2
           ],
-          "k": 376,
-          "n": 758
+          "k": 379,
+          "n": 763
         }
       },
       "pq_rate_by_provider": {
@@ -9460,23 +9779,24 @@
           ],
           "k": 1,
           "n": 14
-        }
+        },
+        "Linode (Akamai Cloud)": null
       },
       "pq_sites_by_kind": {
-        "CDN": 66.4,
-        "Cloud": 14.8,
+        "CDN": 66.1,
+        "Cloud": 14.7,
         "Commercial hosting": 13.8,
-        "Government network": 2.5,
+        "Government network": 2.8,
         "National telecom": 2.2,
         "Unknown": 0.3
       },
       "pq_sites_by_provider": {
-        "Cloudflare": 61.6,
+        "Cloudflare": 61.4,
         "Commercial hosting": 13.8,
         "Microsoft": 6.6,
         "Google": 4.7,
+        "Government network": 2.8,
         "Amazon": 2.8,
-        "Government network": 2.5,
         "National telecom": 2.2,
         "Akamai": 1.9,
         "Imperva": 1.6,
@@ -9488,30 +9808,31 @@
       },
       "provider_mix": {
         "National telecom": 23.4,
-        "Government network": 22.6,
-        "Commercial hosting": 18.7,
-        "Cloudflare": 17.0,
+        "Government network": 22.7,
+        "Commercial hosting": 18.8,
+        "Cloudflare": 16.9,
         "Microsoft": 9.4,
         "Oracle": 2.4,
         "Google": 2.1,
         "Amazon": 1.6,
         "Alibaba": 1.2,
-        "Akamai": 0.7,
+        "Akamai": 0.6,
         "Imperva": 0.4,
         "Other CDN": 0.2,
         "Fastly": 0.2,
+        "Linode (Akamai Cloud)": 0.1,
         "Unknown": 0.1
       },
       "cert_keys": {
-        "RSA": 78.7,
-        "ECDSA": 21.1,
+        "RSA": 78.8,
+        "ECDSA": 21.0,
         "none": 0.2
       },
       "pq_groups": {
-        "X25519MLKEM768": 318,
+        "X25519MLKEM768": 319,
         "SecP256r1MLKEM768": 17,
-        "MLKEM1024": 3,
-        "SecP384r1MLKEM1024": 7
+        "MLKEM1024": "<10",
+        "SecP384r1MLKEM1024": "<10"
       }
     },
     "baseline:longtail": {
@@ -9537,42 +9858,42 @@
       "by_kind": {
         "CDN": {
           "share": {
-            "pct": 47.3,
+            "pct": 46.9,
             "ci95": [
-              45.3,
-              49.2
+              45.0,
+              48.8
             ],
-            "k": 1231,
+            "k": 1222,
             "n": 2605
           },
           "pq": {
-            "pct": 97.6,
+            "pct": 97.9,
             "ci95": [
-              96.5,
-              98.3
+              96.9,
+              98.5
             ],
-            "k": 1201,
-            "n": 1231
+            "k": 1196,
+            "n": 1222
           }
         },
         "Cloud": {
           "share": {
-            "pct": 15.3,
+            "pct": 15.6,
             "ci95": [
-              13.9,
-              16.7
+              14.3,
+              17.1
             ],
-            "k": 398,
+            "k": 407,
             "n": 2605
           },
           "pq": {
             "pct": 58.5,
             "ci95": [
               53.6,
-              63.3
+              63.2
             ],
-            "k": 233,
-            "n": 398
+            "k": 238,
+            "n": 407
           }
         },
         "Government network": {
@@ -9698,13 +10019,13 @@
           "n": 1154
         },
         "Akamai": {
-          "pct": 82.6,
+          "pct": 100.0,
           "ci95": [
-            62.9,
-            93.0
+            78.5,
+            100
           ],
-          "k": 19,
-          "n": 23
+          "k": 14,
+          "n": 14
         },
         "Fastly": {
           "pct": 96.8,
@@ -9769,12 +10090,13 @@
           ],
           "k": 6,
           "n": 25
-        }
+        },
+        "Linode (Akamai Cloud)": null
       },
       "pq_sites_by_kind": {
-        "CDN": 70.2,
+        "CDN": 69.9,
         "Commercial hosting": 15.7,
-        "Cloud": 13.6,
+        "Cloud": 13.9,
         "National telecom": 0.4,
         "Unknown": 0.1
       },
@@ -9785,11 +10107,12 @@
         "Google": 2.5,
         "Fastly": 1.8,
         "Microsoft": 1.4,
-        "Akamai": 1.1,
+        "Akamai": 0.8,
         "Imperva": 0.8,
         "Other CDN": 0.5,
         "Alibaba": 0.4,
         "National telecom": 0.4,
+        "Linode (Akamai Cloud)": 0.3,
         "Unknown": 0.1,
         "Oracle": 0.1
       },
@@ -9802,9 +10125,10 @@
         "Fastly": 1.2,
         "National telecom": 1.0,
         "Alibaba": 1.0,
-        "Akamai": 0.9,
+        "Akamai": 0.5,
         "Imperva": 0.5,
         "Oracle": 0.5,
+        "Linode (Akamai Cloud)": 0.3,
         "Other CDN": 0.3,
         "Unknown": 0.1,
         "Government network": 0.1
@@ -9818,7 +10142,7 @@
         "X25519MLKEM768": 1710,
         "SecP256r1MLKEM768": 147,
         "SecP384r1MLKEM1024": 54,
-        "MLKEM1024": 6
+        "MLKEM1024": "<10"
       }
     },
     "baseline:top1k": {
@@ -10060,7 +10384,8 @@
           ],
           "k": 0,
           "n": 16
-        }
+        },
+        "Linode (Akamai Cloud)": null
       },
       "pq_sites_by_kind": {
         "CDN": 46.4,
@@ -10133,42 +10458,42 @@
       "by_kind": {
         "CDN": {
           "share": {
-            "pct": 45.0,
+            "pct": 44.6,
             "ci95": [
-              42.8,
-              47.3
+              42.3,
+              46.9
             ],
-            "k": 837,
+            "k": 829,
             "n": 1859
           },
           "pq": {
-            "pct": 96.9,
+            "pct": 97.5,
             "ci95": [
-              95.5,
-              97.9
+              96.2,
+              98.3
             ],
-            "k": 811,
-            "n": 837
+            "k": 808,
+            "n": 829
           }
         },
         "Cloud": {
           "share": {
-            "pct": 16.0,
+            "pct": 16.5,
             "ci95": [
-              14.4,
-              17.8
+              14.8,
+              18.2
             ],
-            "k": 298,
+            "k": 306,
             "n": 1859
           },
           "pq": {
-            "pct": 54.7,
+            "pct": 54.2,
             "ci95": [
-              49.0,
-              60.3
+              48.6,
+              59.7
             ],
-            "k": 163,
-            "n": 298
+            "k": 166,
+            "n": 306
           }
         },
         "Government network": {
@@ -10294,13 +10619,13 @@
           "n": 779
         },
         "Akamai": {
-          "pct": 78.3,
+          "pct": 100.0,
           "ci95": [
-            58.1,
-            90.3
+            79.6,
+            100
           ],
-          "k": 18,
-          "n": 23
+          "k": 15,
+          "n": 15
         },
         "Fastly": {
           "pct": 91.3,
@@ -10365,12 +10690,13 @@
           ],
           "k": 4,
           "n": 15
-        }
+        },
+        "Linode (Akamai Cloud)": null
       },
       "pq_sites_by_kind": {
-        "CDN": 68.3,
+        "CDN": 68.0,
         "Commercial hosting": 17.5,
-        "Cloud": 13.7,
+        "Cloud": 14.0,
         "National telecom": 0.3,
         "Unknown": 0.2
       },
@@ -10380,11 +10706,12 @@
         "Amazon": 9.5,
         "Google": 2.7,
         "Fastly": 1.8,
-        "Akamai": 1.5,
+        "Akamai": 1.3,
         "Microsoft": 1.2,
         "Imperva": 0.8,
         "Alibaba": 0.3,
         "National telecom": 0.3,
+        "Linode (Akamai Cloud)": 0.3,
         "Other CDN": 0.2,
         "Unknown": 0.2
       },
@@ -10396,10 +10723,11 @@
         "Microsoft": 1.8,
         "Fastly": 1.2,
         "National telecom": 1.2,
-        "Akamai": 1.2,
         "Oracle": 0.9,
         "Alibaba": 0.8,
+        "Akamai": 0.8,
         "Imperva": 0.5,
+        "Linode (Akamai Cloud)": 0.4,
         "Government network": 0.2,
         "Other CDN": 0.1,
         "Unknown": 0.1
@@ -10412,7 +10740,7 @@
       "pq_groups": {
         "X25519MLKEM768": 1188,
         "SecP256r1MLKEM768": 118,
-        "MLKEM1024": 1,
+        "MLKEM1024": "<10",
         "SecP384r1MLKEM1024": 38
       }
     },
@@ -10439,42 +10767,42 @@
       "by_kind": {
         "CDN": {
           "share": {
-            "pct": 40.7,
+            "pct": 40.5,
             "ci95": [
-              38.4,
-              43.0
+              38.3,
+              42.8
             ],
-            "k": 718,
+            "k": 715,
             "n": 1764
           },
           "pq": {
-            "pct": 97.8,
+            "pct": 97.9,
             "ci95": [
-              96.4,
-              98.6
+              96.6,
+              98.7
             ],
-            "k": 702,
-            "n": 718
+            "k": 700,
+            "n": 715
           }
         },
         "Cloud": {
           "share": {
-            "pct": 17.7,
+            "pct": 17.9,
             "ci95": [
-              16.0,
-              19.5
+              16.1,
+              19.7
             ],
-            "k": 312,
+            "k": 315,
             "n": 1764
           },
           "pq": {
-            "pct": 42.0,
+            "pct": 42.2,
             "ci95": [
-              36.6,
-              47.5
+              36.9,
+              47.7
             ],
-            "k": 131,
-            "n": 312
+            "k": 133,
+            "n": 315
           }
         },
         "Government network": {
@@ -10608,13 +10936,13 @@
           "n": 646
         },
         "Akamai": {
-          "pct": 89.5,
+          "pct": 91.4,
           "ci95": [
-            75.9,
-            95.8
+            77.6,
+            97.0
           ],
-          "k": 34,
-          "n": 38
+          "k": 32,
+          "n": 35
         },
         "Fastly": {
           "pct": 95.0,
@@ -10679,11 +11007,12 @@
           ],
           "k": 1,
           "n": 10
-        }
+        },
+        "Linode (Akamai Cloud)": null
       },
       "pq_sites_by_kind": {
-        "CDN": 74.8,
-        "Cloud": 14.0,
+        "CDN": 74.5,
+        "Cloud": 14.2,
         "Commercial hosting": 9.5,
         "National telecom": 1.0,
         "Government network": 0.6,
@@ -10694,7 +11023,7 @@
         "Commercial hosting": 9.5,
         "Amazon": 7.6,
         "Google": 4.3,
-        "Akamai": 3.6,
+        "Akamai": 3.4,
         "Fastly": 2.0,
         "Microsoft": 1.8,
         "Imperva": 1.1,
@@ -10703,6 +11032,7 @@
         "Other CDN": 0.4,
         "Oracle": 0.2,
         "Unknown": 0.2,
+        "Linode (Akamai Cloud)": 0.2,
         "Alibaba": 0.1
       },
       "provider_mix": {
@@ -10713,13 +11043,14 @@
         "Microsoft": 5.5,
         "Government network": 4.9,
         "Google": 2.6,
-        "Akamai": 2.2,
+        "Akamai": 2.0,
         "Oracle": 1.6,
         "Fastly": 1.1,
         "Alibaba": 0.6,
         "Imperva": 0.6,
         "Unknown": 0.2,
-        "Other CDN": 0.2
+        "Other CDN": 0.2,
+        "Linode (Akamai Cloud)": 0.2
       },
       "cert_keys": {
         "RSA": 58.5,
@@ -10940,7 +11271,8 @@
           "n": 25
         },
         "Oracle": null,
-        "Alibaba": null
+        "Alibaba": null,
+        "Linode (Akamai Cloud)": null
       },
       "pq_sites_by_kind": {
         "CDN": 72.7,
@@ -10981,8 +11313,8 @@
       },
       "pq_groups": {
         "X25519MLKEM768": 66,
-        "SecP256r1MLKEM768": 3,
-        "SecP384r1MLKEM1024": 2
+        "SecP256r1MLKEM768": "<10",
+        "SecP384r1MLKEM1024": "<10"
       }
     },
     "popular:arab_nongov": {
@@ -11008,42 +11340,42 @@
       "by_kind": {
         "CDN": {
           "share": {
-            "pct": 44.6,
+            "pct": 44.4,
             "ci95": [
-              42.1,
-              47.1
+              41.9,
+              46.9
             ],
-            "k": 669,
+            "k": 666,
             "n": 1500
           },
           "pq": {
-            "pct": 97.8,
+            "pct": 97.9,
             "ci95": [
-              96.3,
-              98.6
+              96.5,
+              98.7
             ],
-            "k": 654,
-            "n": 669
+            "k": 652,
+            "n": 666
           }
         },
         "Cloud": {
           "share": {
-            "pct": 18.1,
+            "pct": 18.3,
             "ci95": [
-              16.2,
-              20.1
+              16.4,
+              20.3
             ],
-            "k": 271,
+            "k": 274,
             "n": 1500
           },
           "pq": {
-            "pct": 45.4,
+            "pct": 45.6,
             "ci95": [
-              39.6,
-              51.3
+              39.8,
+              51.5
             ],
-            "k": 123,
-            "n": 271
+            "k": 125,
+            "n": 274
           }
         },
         "Government network": {
@@ -11177,13 +11509,13 @@
           "n": 601
         },
         "Akamai": {
-          "pct": 88.6,
+          "pct": 90.6,
           "ci95": [
-            74.0,
-            95.5
+            75.8,
+            96.8
           ],
-          "k": 31,
-          "n": 35
+          "k": 29,
+          "n": 32
         },
         "Fastly": {
           "pct": 95.0,
@@ -11232,11 +11564,12 @@
           "k": 2,
           "n": 21
         },
-        "Alibaba": null
+        "Alibaba": null,
+        "Linode (Akamai Cloud)": null
       },
       "pq_sites_by_kind": {
-        "CDN": 74.9,
-        "Cloud": 14.1,
+        "CDN": 74.7,
+        "Cloud": 14.3,
         "Commercial hosting": 10.0,
         "National telecom": 0.6,
         "Unknown": 0.2,
@@ -11247,7 +11580,7 @@
         "Commercial hosting": 10.0,
         "Amazon": 8.0,
         "Google": 4.2,
-        "Akamai": 3.6,
+        "Akamai": 3.3,
         "Fastly": 2.2,
         "Microsoft": 1.6,
         "Imperva": 1.0,
@@ -11255,6 +11588,7 @@
         "Other CDN": 0.5,
         "Oracle": 0.2,
         "Unknown": 0.2,
+        "Linode (Akamai Cloud)": 0.2,
         "Government network": 0.2
       },
       "provider_mix": {
@@ -11264,14 +11598,15 @@
         "Amazon": 8.7,
         "Microsoft": 4.8,
         "Google": 2.7,
-        "Akamai": 2.3,
+        "Akamai": 2.1,
         "Government network": 1.8,
         "Oracle": 1.4,
         "Fastly": 1.3,
         "Imperva": 0.6,
         "Alibaba": 0.5,
         "Unknown": 0.3,
-        "Other CDN": 0.3
+        "Other CDN": 0.3,
+        "Linode (Akamai Cloud)": 0.2
       },
       "cert_keys": {
         "RSA": 54.0,
@@ -11314,12 +11649,12 @@
           "n": 176
         },
         "cdn": {
-          "pct": 35.2,
+          "pct": 34.7,
           "ci95": [
-            28.6,
-            42.5
+            28.0,
+            41.9
           ],
-          "k": 62,
+          "k": 61,
           "n": 176
         },
         "cloudflare": {
@@ -11332,12 +11667,12 @@
           "n": 176
         },
         "cloud": {
-          "pct": 12.5,
+          "pct": 13.1,
           "ci95": [
-            8.4,
-            18.2
+            8.9,
+            18.8
           ],
-          "k": 22,
+          "k": 23,
           "n": 176
         },
         "microsoft": {
@@ -11380,88 +11715,88 @@
           "k": 159,
           "n": 176
         },
-        "unreachable_timeouts": 3
+        "unreachable_timeouts": "<10"
       },
       "jo": {
         "name": "Jordan",
-        "reachable": 127,
-        "domains": 233,
+        "reachable": 128,
+        "domains": 236,
         "pq": {
-          "pct": 14.2,
+          "pct": 14.8,
           "ci95": [
-            9.2,
-            21.3
+            9.7,
+            22.0
           ],
-          "k": 18,
-          "n": 127
+          "k": 19,
+          "n": 128
         },
         "cdn": {
-          "pct": 6.3,
+          "pct": 6.2,
           "ci95": [
             3.2,
-            11.9
+            11.8
           ],
           "k": 8,
-          "n": 127
+          "n": 128
         },
         "cloudflare": {
-          "pct": 6.3,
+          "pct": 6.2,
           "ci95": [
             3.2,
-            11.9
+            11.8
           ],
           "k": 8,
-          "n": 127
+          "n": 128
         },
         "cloud": {
-          "pct": 7.1,
+          "pct": 7.0,
           "ci95": [
-            3.8,
-            12.9
+            3.7,
+            12.8
           ],
           "k": 9,
-          "n": 127
+          "n": 128
         },
         "microsoft": {
           "pct": 1.6,
           "ci95": [
             0.4,
-            5.6
+            5.5
           ],
           "k": 2,
-          "n": 127
+          "n": 128
         },
         "cdn_or_cloud": {
-          "pct": 13.4,
+          "pct": 13.3,
           "ci95": [
             8.5,
-            20.4
+            20.2
           ],
           "k": 17,
-          "n": 127
+          "n": 128
         },
         "outside_pq": {
-          "pct": 3.7,
+          "pct": 4.5,
           "ci95": [
-            1.4,
-            9.1
+            2.0,
+            10.2
           ],
-          "k": 4,
-          "n": 109
+          "k": 5,
+          "n": 110
         },
         "outside_mix": {
-          "Government network": 80.7,
-          "Commercial hosting": 17.4,
+          "Government network": 80.9,
+          "Commercial hosting": 17.3,
           "National telecom": 1.8
         },
         "tls13": {
-          "pct": 85.0,
+          "pct": 85.2,
           "ci95": [
-            77.8,
-            90.2
+            78.0,
+            90.3
           ],
-          "k": 108,
-          "n": 127
+          "k": 109,
+          "n": 128
         },
         "unreachable_timeouts": 78
       },
@@ -11715,146 +12050,142 @@
       },
       "eg": {
         "name": "Egypt",
-        "reachable": 275,
-        "domains": 351,
+        "reachable": 279,
+        "domains": 361,
         "pq": {
-          "pct": 14.9,
+          "pct": 14.7,
           "ci95": [
-            11.2,
-            19.6
+            11.0,
+            19.3
           ],
           "k": 41,
-          "n": 275
+          "n": 279
         },
         "cdn": {
-          "pct": 10.5,
+          "pct": 10.4,
           "ci95": [
-            7.4,
-            14.7
+            7.3,
+            14.5
           ],
           "k": 29,
-          "n": 275
+          "n": 279
         },
         "cloudflare": {
-          "pct": 10.5,
+          "pct": 10.4,
           "ci95": [
-            7.4,
-            14.7
+            7.3,
+            14.5
           ],
           "k": 29,
-          "n": 275
+          "n": 279
         },
         "cloud": {
-          "pct": 7.6,
+          "pct": 7.5,
           "ci95": [
             5.0,
-            11.4
+            11.2
           ],
           "k": 21,
-          "n": 275
+          "n": 279
         },
         "microsoft": {
-          "pct": 5.8,
+          "pct": 5.7,
           "ci95": [
             3.6,
-            9.2
+            9.1
           ],
           "k": 16,
-          "n": 275
+          "n": 279
         },
         "cdn_or_cloud": {
-          "pct": 18.2,
+          "pct": 17.9,
           "ci95": [
-            14.1,
-            23.2
+            13.9,
+            22.8
           ],
           "k": 50,
-          "n": 275
+          "n": 279
         },
         "outside_pq": {
-          "pct": 4.9,
+          "pct": 4.8,
           "ci95": [
-            2.8,
-            8.5
+            2.7,
+            8.4
           ],
           "k": 11,
-          "n": 225
+          "n": 229
         },
         "outside_mix": {
-          "National telecom": 52.9,
-          "Commercial hosting": 33.3,
-          "Government network": 13.8
+          "National telecom": 52.4,
+          "Commercial hosting": 33.6,
+          "Government network": 14.0
         },
         "tls13": {
-          "pct": 46.2,
+          "pct": 45.9,
           "ci95": [
-            40.4,
-            52.1
+            40.1,
+            51.7
           ],
-          "k": 127,
-          "n": 275
+          "k": 128,
+          "n": 279
         },
-        "unreachable_timeouts": 45
+        "unreachable_timeouts": 50
       }
     },
     "gov_outside_networks": {
-      "National telecom": 36.1,
+      "National telecom": 36.0,
       "Government network": 35.0,
-      "Commercial hosting": 28.9
+      "Commercial hosting": 29.0
     },
     "gov_mail": {
-      "domains": 1867,
+      "domains": 1880,
       "with_mx": {
         "pct": 77.6,
         "ci95": [
           75.6,
           79.4
         ],
-        "k": 1448,
-        "n": 1867
+        "k": 1458,
+        "n": 1880
       },
       "mx_kind": {
         "Government network": 27.0,
-        "Hosted mail": 23.4,
+        "Hosted mail": 23.3,
         "National telecom": 21.0,
-        "Commercial hosting": 15.4,
+        "Commercial hosting": 15.5,
         "Mail-security gateway": 7.0,
-        "Unknown": 3.5,
-        "Cloud": 2.1,
-        "CDN": 0.6
+        "Unknown": 3.6,
+        "Cloud": 2.2,
+        "CDN": 0.5
       },
       "mx_provider": {
         "Government network": 27.0,
-        "Microsoft": 21.6,
+        "Microsoft": 21.5,
         "National telecom": 21.0,
-        "Commercial hosting": 15.4,
+        "Commercial hosting": 15.5,
         "Proofpoint": 4.4,
-        "Unknown": 3.5,
+        "Unknown": 3.6,
         "Trend Micro": 1.6,
-        "Oracle": 1.5,
+        "Oracle": 1.4,
         "Google": 0.8,
         "Other hosted mail": 0.6,
         "Zoho": 0.4,
         "Alibaba": 0.4,
-        "Akamai": 0.3,
         "Barracuda": 0.3,
         "Trellix (FireEye)": 0.3,
+        "Akamai": 0.3,
         "Cloudflare": 0.2,
         "Mimecast": 0.2,
         "Amazon": 0.2,
         "SpamExperts": 0.1,
         "Cisco Secure Email": 0.1,
+        "Linode (Akamai Cloud)": 0.1,
         "Sophos": 0.1
       },
       "mail_security_domains": {
         "Proofpoint": 64,
         "Trend Micro": 23,
-        "Barracuda": 4,
-        "Trellix (FireEye)": 4,
-        "Mimecast": 3,
-        "SpamExperts": 2,
-        "Cisco Secure Email": 1,
-        "Sophos": 1
+        "other gateways": 15
       }
     },
     "gov_mail_by_country": {
@@ -11892,40 +12223,39 @@
           "Unknown": 0.6
         },
         "mail_security_domains": {
-          "SpamExperts": 2
+          "other gateways": "<10"
         }
       },
       "jo": {
-        "domains": 233,
+        "domains": 236,
         "with_mx": {
-          "pct": 61.4,
+          "pct": 61.9,
           "ci95": [
-            55.0,
-            67.4
+            55.5,
+            67.8
           ],
-          "k": 143,
-          "n": 233
+          "k": 146,
+          "n": 236
         },
         "mx_kind": {
-          "Government network": 74.8,
-          "Commercial hosting": 10.5,
-          "Mail-security gateway": 7.0,
-          "National telecom": 2.8,
-          "Hosted mail": 2.8,
-          "Unknown": 2.1
+          "Government network": 74.7,
+          "Commercial hosting": 10.3,
+          "Mail-security gateway": 6.8,
+          "National telecom": 2.7,
+          "Unknown": 2.7,
+          "Hosted mail": 2.7
         },
         "mx_provider": {
-          "Government network": 74.8,
-          "Commercial hosting": 10.5,
-          "Proofpoint": 5.6,
-          "National telecom": 2.8,
-          "Microsoft": 2.8,
-          "Unknown": 2.1,
+          "Government network": 74.7,
+          "Commercial hosting": 10.3,
+          "Proofpoint": 5.5,
+          "National telecom": 2.7,
+          "Unknown": 2.7,
+          "Microsoft": 2.7,
           "Trend Micro": 1.4
         },
         "mail_security_domains": {
-          "Proofpoint": 8,
-          "Trend Micro": 2
+          "other gateways": 10
         }
       },
       "ae": {
@@ -11946,8 +12276,8 @@
           "National telecom": 15.3,
           "Commercial hosting": 2.1,
           "Unknown": 1.7,
-          "CDN": 0.5,
-          "Cloud": 0.2
+          "Cloud": 0.5,
+          "CDN": 0.2
         },
         "mx_provider": {
           "Microsoft": 38.9,
@@ -11958,16 +12288,15 @@
           "Trend Micro": 2.1,
           "Unknown": 1.7,
           "Mimecast": 0.7,
-          "Akamai": 0.5,
           "Google": 0.5,
+          "Akamai": 0.2,
+          "Linode (Akamai Cloud)": 0.2,
           "Amazon": 0.2,
           "Barracuda": 0.2
         },
         "mail_security_domains": {
           "Proofpoint": 51,
-          "Trend Micro": 9,
-          "Mimecast": 3,
-          "Barracuda": 1
+          "other gateways": 13
         }
       },
       "sa": {
@@ -12007,10 +12336,7 @@
           "Barracuda": 0.3
         },
         "mail_security_domains": {
-          "Proofpoint": 4,
-          "Trend Micro": 2,
-          "Sophos": 1,
-          "Barracuda": 1
+          "other gateways": "<10"
         }
       },
       "qa": {
@@ -12046,40 +12372,37 @@
         },
         "mail_security_domains": {
           "Trend Micro": 10,
-          "Trellix (FireEye)": 4,
-          "Barracuda": 2,
-          "Proofpoint": 1,
-          "Cisco Secure Email": 1
+          "other gateways": "<10"
         }
       },
       "eg": {
-        "domains": 351,
+        "domains": 361,
         "with_mx": {
-          "pct": 79.5,
+          "pct": 79.2,
           "ci95": [
-            75.0,
-            83.4
+            74.7,
+            83.1
           ],
-          "k": 279,
-          "n": 351
+          "k": 286,
+          "n": 361
         },
         "mx_kind": {
-          "Government network": 29.4,
+          "Government network": 29.0,
           "National telecom": 28.3,
-          "Commercial hosting": 18.6,
+          "Commercial hosting": 19.2,
           "Unknown": 12.2,
-          "Hosted mail": 11.1,
-          "CDN": 0.4
+          "Hosted mail": 10.8,
+          "CDN": 0.3
         },
         "mx_provider": {
-          "Government network": 29.4,
+          "Government network": 29.0,
           "National telecom": 28.3,
-          "Commercial hosting": 18.6,
+          "Commercial hosting": 19.2,
           "Unknown": 12.2,
-          "Microsoft": 10.0,
+          "Microsoft": 9.8,
           "Google": 0.7,
-          "Other hosted mail": 0.4,
-          "Cloudflare": 0.4
+          "Other hosted mail": 0.3,
+          "Cloudflare": 0.3
         },
         "mail_security_domains": {}
       }

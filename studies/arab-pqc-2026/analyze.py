@@ -30,7 +30,7 @@ COUNTRIES = ARAB
 
 CDN = {
     "Cloudflare": {13335, 209242},
-    "Akamai": {20940, 16625, 16702, 32787, 33905, 35994, 63949, 12222},
+    "Akamai": {20940, 16625, 16702, 32787, 33905, 35994, 12222},   # CDN edge only
     "Fastly": {54113},
     "Imperva": {19551, 62571},
     "Other CDN": {30148, 15133, 33438, 12989, 199524, 200325, 60068, 136165},
@@ -41,6 +41,7 @@ CLOUD = {
     "Microsoft": {8075, 8068, 8069, 12076},
     "Oracle": {31898, 7160},
     "Alibaba": {45102, 37963, 24429},
+    "Linode (Akamai Cloud)": {63949},   # rented servers; customers run their own TLS
 }
 GOV_PATTERNS = [r"NATIONAL INFORMATION", r"DIGITAL AUTHORITY", r"DIGITAL GOVERN", r"DIGITAL DUBAI", r"SMART DUBAI",
                 r"MINISTRY", r"GOVERNMENT", r"\bSDAIA\b", r"\bIDSC\b", r"\bNITC\b", r"E-?GOV", r"CABINET",
@@ -132,6 +133,20 @@ def share(k, n):
     return None if w is None or n < MIN_CELL else {"pct": w[0], "ci95": [w[1], w[2]], "k": int(k), "n": int(n)}
 
 
+def count(k: int):
+    """Counts of organisations below MIN_CELL are not published (0 is kept: it identifies no one)."""
+    return int(k) if k == 0 or k >= MIN_CELL else f"<{MIN_CELL}"
+
+
+def vendor_counts(counter: Counter) -> dict:
+    """Name vendors with at least MIN_CELL domains; pool the rest as 'other gateways'."""
+    out = {k: v for k, v in counter.most_common() if v >= MIN_CELL}
+    rest = sum(v for v in counter.values() if v < MIN_CELL)
+    if rest:
+        out["other gateways"] = count(rest)
+    return out
+
+
 def pct_dist(counter: Counter, n: int) -> dict:
     return {k: round(100 * v / n, 1) for k, v in counter.most_common()} if n >= MIN_CELL else {}
 
@@ -194,7 +209,8 @@ def web_block(webs: list[dict]) -> dict:
         "pq_sites_by_provider": pct_dist(Counter(cats[i] for i in pq_idx), len(pq_idx)),
         "provider_mix": pct_dist(Counter(cats), n),
         "cert_keys": pct_dist(Counter(w.get("cert_key") or "none" for w in webs), n),
-        "pq_groups": dict(Counter(g for w in webs if w.get("pq") for g in w.get("groups", []) if "MLKEM" in g)),
+        "pq_groups": {g: count(k) for g, k in Counter(g for w in webs if w.get("pq")
+                                                       for g in w.get("groups", []) if "MLKEM" in g).items()},
     }
 
 
@@ -205,7 +221,7 @@ def mail_block(recs: list[dict], probed: bool) -> dict:
     out = {"domains": len(recs), "with_mx": share(n, len(recs)),
            "mx_kind": pct_dist(Counter(k for k, _ in cats), n),
            "mx_provider": pct_dist(Counter(name for _, name in cats), n),
-           "mail_security_domains": dict(Counter(name for k, name in cats if k == "Mail-security gateway").most_common())}
+           "mail_security_domains": vendor_counts(Counter(name for k, name in cats if k == "Mail-security gateway"))}
     if probed:
         acc = [m for m in with_mx if m.get("reachable")]
         tls = [m for m in acc if m.get("starttls")]
@@ -264,16 +280,21 @@ def main():
 
     # pooled figures quoted in the paper
     is_arab = lambda r: any(t.split(":")[0] in ARAB for t in r["tags"])
-    is_gov = lambda r: any(t.endswith(":gov") for t in r["tags"])
+    # Government is defined by the domain name (gov.<ccTLD>), so a gov domain found only through
+    # Tranco counts as government too. "Frame" = the CT strata (gov/edu/other), mostly unranked sites.
+    is_gov = lambda r: r["domain"].count(".") >= 2 and r["domain"].split(".")[-2] == "gov"
+    in_frame = lambda r: any(t.split(":")[1] in ("gov", "edu", "other") for t in r["tags"] if ":" in t and t.split(":")[0] in ARAB)
     arab = [r for r in recs if is_arab(r)]
     gov = [r for r in arab if is_gov(r)]
     nongov = [r for r in arab if not is_gov(r)]
+    frame_nongov = [r for r in nongov if in_frame(r)]
     P = res["pooled"]
     P["frame"] = {"domains": sum(sum(v.values()) for v in (c["frame_n"] for c in res["countries"].values())),
                   "zones": sum(c["frame_zones"] for c in res["countries"].values()),
                   "measured_domains": len(recs), "arab_domains": len(arab)}
     P["arab"] = web_block(reachable(arab))
     P["arab_nongov"] = web_block(reachable(nongov))
+    P["arab_frame_nongov"] = web_block(reachable(frame_nongov))
     P["gov"] = web_block(reachable(gov))
     for b in ("baseline:longtail", "baseline:top1k", "baseline:rankmatched", "popular:arab"):
         sel = [r for r in recs if any(t.endswith(":popular") for t in r["tags"])] if b == "popular:arab" else by_tag.get(b, [])
@@ -284,16 +305,17 @@ def main():
     P["popular:arab_nongov"] = web_block(reachable([r for r in popular if r["domain"].split(".")[-2] != "gov"]))
     cf = [w for w in reachable(arab) if provider(w) == "Cloudflare"]
     cf_neg = [w for w in cf if not w.get("pq")]
-    P["cloudflare"] = {"sites": len(cf), "pq": share(len(cf) - len(cf_neg), len(cf)), "non_pq": len(cf_neg),
-                       "non_pq_without_tls13": sum(w.get("tls_version") != "TLSv1.3" for w in cf_neg)}
+    P["cloudflare"] = {"sites": len(cf), "pq": share(len(cf) - len(cf_neg), len(cf)), "non_pq": count(len(cf_neg)),
+                       "non_pq_without_tls13": count(sum(w.get("tls_version") != "TLSv1.3" for w in cf_neg))}
     P["gov_by_country"] = {}
     for tld, name in ARAB.items():
-        g = reachable(by_tag.get(f"{tld}:gov", []))
+        govt = [r for r in gov if r["domain"].endswith(f".gov.{tld}")]
+        g = reachable(govt)
         n = len(g)
         cats = Counter(provider(w) for w in g)
         outside = [w for w in g if kind(provider(w)) in OUTSIDE]
         P["gov_by_country"][tld] = {
-            "name": name, "reachable": n, "domains": len(by_tag.get(f"{tld}:gov", [])),
+            "name": name, "reachable": n, "domains": len(govt),
             "pq": share(sum(w.get("pq") for w in g), n),
             "cdn": share(sum(kind(provider(w)) == "CDN" for w in g), n),
             "cloudflare": share(cats["Cloudflare"], n),
@@ -303,13 +325,13 @@ def main():
             "outside_pq": share(sum(w.get("pq") for w in outside), len(outside)),
             "outside_mix": pct_dist(Counter(kind(provider(w)) for w in outside), len(outside)),
             "tls13": share(sum(w.get("tls_version") == "TLSv1.3" for w in g), n),
-            "unreachable_timeouts": sum("timed out" in (r["web"].get("error") or "") for r in by_tag.get(f"{tld}:gov", [])
-                                        if not r["web"].get("reachable")),
+            "unreachable_timeouts": count(sum("timed out" in (r["web"].get("error") or "") for r in govt
+                                              if not r["web"].get("reachable"))),
         }
     P["gov_outside_networks"] = pct_dist(Counter(kind(provider(w)) for w in reachable(gov)
                                                  if kind(provider(w)) in OUTSIDE), sum(kind(provider(w)) in OUTSIDE for w in reachable(gov)))
     P["gov_mail"] = mail_block(gov, probed)
-    P["gov_mail_by_country"] = {tld: mail_block(by_tag.get(f"{tld}:gov", []), probed) for tld in ARAB}
+    P["gov_mail_by_country"] = {tld: mail_block([r for r in gov if r["domain"].endswith(f".gov.{tld}")], probed) for tld in ARAB}
     P["edu_mail_microsoft_pct"] = {tld: mail_block(by_tag.get(f"{tld}:edu", []), probed)["mx_provider"].get("Microsoft")
                                    for tld in ARAB}
     res["pooled"] = P
@@ -331,7 +353,10 @@ def write_md(res: dict, path: str):
                   f"{(str(e['pct']) + '% [' + str(e['ci95'][0]) + '–' + str(e['ci95'][1]) + ']') if e else '–'} |")
     md += ["", "## Pooled comparison", "",
            "| Population | Reachable | ML-KEM | On CDN or cloud | Outside CDN/cloud: ML-KEM | ...lacking TLS 1.3 |", "|---|---|---|---|---|---|"]
-    for key, label in (("arab", "Arab, all"), ("arab_nongov", "Arab, non-government"), ("gov", "Arab, government"),
+    for key, label in (("arab", "Arab, all measured (CT frame strata + popular)"),
+                       ("arab_frame_nongov", "Arab CT frame, non-government (mostly unranked)"),
+                       ("gov", "Arab government (gov.* domains)"),
+                       ("popular:arab_nongov", "Arab popular, non-government"), ("popular:arab_gov", "Arab popular, government"),
                        ("popular:arab", "Arab, popular (Tranco)"), ("baseline:rankmatched", "Global, rank-matched to Arab popular"),
                        ("baseline:longtail", "Global long-tail (ranks 100k–1M)"), ("baseline:top1k", "Global top 1,000")):
         if key in P and not P[key].get("suppressed"):
