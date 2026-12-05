@@ -147,7 +147,9 @@ def smtp_starttls(sock: socket.socket) -> None:
         raise ConnectionError(f"SMTP greeting {code}")
     sock.sendall(b"EHLO kemprobe.invalid\r\n")
     code, ext = _smtp_reply(sock)
-    if code != 250 or not any(e.upper().startswith("STARTTLS") for e in ext):
+    if code != 250:
+        raise ConnectionError(f"EHLO rejected ({code})")  # a refusal, not proof that STARTTLS is missing
+    if not any(e.upper().startswith("STARTTLS") for e in ext):
         raise NoStartTLS("server does not advertise STARTTLS")
     sock.sendall(b"STARTTLS\r\n")
     code, _ = _smtp_reply(sock)
