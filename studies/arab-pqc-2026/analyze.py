@@ -132,6 +132,10 @@ def main():
         for t in r["tags"]:
             by_tag[t].append(r)
 
+    # defence in depth: never publish domain lists, whatever the raw meta contains
+    for fm in meta.get("frame_methods", {}).values():
+        fm.pop("domains", None)
+        fm.pop("per_zone_domains", None)
     res = {"meta": meta, "groups": {}, "countries": {}}
     for tag in sorted(by_tag):
         res["groups"][tag] = {"web": web_summary(by_tag[tag]), "mail": mail_summary(by_tag[tag], meta.get("smtp_probe"))}

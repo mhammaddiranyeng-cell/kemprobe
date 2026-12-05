@@ -130,7 +130,8 @@ def cymru_asn(ips: list[str]) -> dict:
 
 
 def build_sample(frame: dict, ranked: list[str], cap: int, baseline_n: int, top_n: int = 1000) -> dict[str, set[str]]:
-    rng = random.Random(SEED)
+    # Independent, named random streams: a sample never shifts because another frame changed.
+    stream = lambda name: random.Random(f"{SEED}:{name}")
     tags: dict[str, set[str]] = {}
     add = lambda d, t: tags.setdefault(d, set()).add(t)
     for tld in CCTLDS:
@@ -142,13 +143,13 @@ def build_sample(frame: dict, ranked: list[str], cap: int, baseline_n: int, top_
             for d in by[s]:
                 add(d, f"{tld}:{s}")
         other = sorted(by["other"])
-        for d in (other if len(other) <= cap else rng.sample(other, cap)):
+        for d in (other if len(other) <= cap else stream(f"{tld}:other").sample(other, cap)):
             add(d, f"{tld}:other")
         for d in ranked:
             if d.endswith("." + tld):
                 add(d, f"{tld}:popular")
     longtail = [d for d in ranked[100_000:] if d.rsplit(".", 1)[-1] not in CCTLDS]
-    for d in rng.sample(longtail, baseline_n):
+    for d in stream("baseline:longtail").sample(longtail, baseline_n):
         add(d, "baseline:longtail")
     for d in ranked[:top_n]:
         add(d, "baseline:top1k")
@@ -160,9 +161,10 @@ def main():
     ap.add_argument("--frame", required=True)
     ap.add_argument("--tranco", required=True)
     ap.add_argument("--raw", required=True)
-    ap.add_argument("--wave", type=int, required=True)
+    ap.add_argument("--wave", required=True)
+    ap.add_argument("--reuse", help="earlier raw file: domains measured there are not re-probed (retagged under the new sample)")
     ap.add_argument("--cap", type=int, default=1500, help="max sampled 'other' domains per country")
-    ap.add_argument("--baseline", type=int, default=1500)
+    ap.add_argument("--baseline", type=int, default=3000)
     ap.add_argument("--top", type=int, default=1000, help="Tranco top-N reference baseline (0 to skip)")
     ap.add_argument("--workers", type=int, default=64)
     ap.add_argument("--timeout", type=float, default=8.0)
@@ -175,8 +177,14 @@ def main():
     frame = json.load(open(a.frame))
     ranked = [l.strip().split(",", 1)[1] for l in open(a.tranco) if "," in l]
     tags = build_sample(frame, ranked, a.cap, a.baseline, a.top)
-    todo = sorted(tags)
-    print(f"{len(todo)} domains to measure", flush=True)
+    reused = {}
+    if a.reuse:
+        for line in open(a.reuse):
+            r = json.loads(line)
+            if "domain" in r and r["domain"] in tags:
+                reused[r["domain"]] = r
+    todo = sorted(d for d in tags if d not in reused)
+    print(f"{len(tags)} domains in sample: {len(reused)} reused, {len(todo)} to measure", flush=True)
 
     resolver = dns.resolver.Resolver()
     resolver.timeout, resolver.lifetime = 4, 8
@@ -199,6 +207,10 @@ def main():
         recs = list(pool.map(one, todo))
 
     ips = sorted({ip for r in recs for ip in (r["web"].get("ip"), r["mail"].get("ip")) if ip})
+    for d, r in reused.items():
+        r["tags"] = sorted(tags[d])
+        r["reused"] = True
+    recs += list(reused.values())
     print(f"ASN lookup for {len(ips)} IPs", flush=True)
     try:
         asn = cymru_asn(ips)
@@ -206,8 +218,9 @@ def main():
         print("ASN lookup failed:", e, flush=True)
         asn = {}
     meta = {"wave": a.wave, "measured_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
-            "seed": SEED, "smtp_probe": a.smtp_probe, "cap": a.cap, "baseline_n": a.baseline, "top_n": a.top,
-            "frame_methods": {t: {k: v for k, v in frame.get(t, {}).items() if k != "domains"} | {"n": len(frame.get(t, {}).get("domains", []))} for t in CCTLDS}}
+            "seed": SEED, "smtp_probe": a.smtp_probe, "reused_from": a.reuse, "reused_n": len(reused), "cap": a.cap, "baseline_n": a.baseline, "top_n": a.top,
+            "frame_definition": frame.get("_meta", {}),
+            "frame_methods": {t: {k: v for k, v in frame.get(t, {}).items() if k not in ("domains", "per_zone_domains")} | {"n": len(frame.get(t, {}).get("domains", []))} for t in CCTLDS}}
     with open(a.raw, "w") as f:
         f.write(json.dumps({"meta": meta}) + "\n")
         for r in recs:

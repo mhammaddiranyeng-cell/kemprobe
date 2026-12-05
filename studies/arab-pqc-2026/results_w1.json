@@ -1,66 +1,75 @@
 {
   "meta": {
-    "wave": 1,
-    "measured_at": "2026-12-05T19:01:05+00:00",
+    "wave": "1",
+    "measured_at": "2026-12-05T20:45:18+00:00",
     "seed": 20261205,
     "smtp_probe": false,
+    "reused_from": "/Users/mhammaddirany/Library/Application Support/Claude/scratch-workspaces/5538d322-73a9-4faf-8f81-0e6dc4a8d5c3/9a68f843-a750-4045-86ab-f6a170cb53a8/scratch-2026-11-28-ce822c/private-study-data/arab-pqc-2026/pool.jsonl",
+    "reused_n": 11385,
     "cap": 1500,
-    "baseline_n": 1500,
+    "baseline_n": 3000,
     "top_n": 1000,
+    "frame_definition": {
+      "replica_lag_seen": [
+        "44 days, 12:18:34"
+      ],
+      "valid_on": "2026-10-15",
+      "definition": "registrable domains with a CT-logged certificate issued before and valid on valid_on"
+    },
     "frame_methods": {
       "lb": {
         "method": "per-zone",
         "zones": {
           "gov.lb": {
             "method": "cn+san",
-            "n": 143
+            "n": 190
           },
           "edu.lb": {
             "method": "cn+san",
-            "n": 182
+            "n": 248
           },
           "org.lb": {
             "method": "cn+san",
-            "n": 130
+            "n": 186
           },
           "net.lb": {
             "method": "cn+san",
-            "n": 20
+            "n": 26
           },
           "com.lb": {
-            "method": "cn",
-            "n": 818
+            "method": "cn+san",
+            "n": 1243
           }
         },
-        "seconds": 224,
-        "n": 1293
+        "seconds": 62,
+        "n": 1893
       },
       "jo": {
         "method": "per-zone",
         "zones": {
           "gov.jo": {
             "method": "cn+san",
-            "n": 175
+            "n": 233
           },
           "edu.jo": {
             "method": "cn+san",
-            "n": 221
+            "n": 293
           },
           "org.jo": {
             "method": "cn+san",
-            "n": 94
+            "n": 122
           },
           "net.jo": {
             "method": "cn+san",
             "n": 1
           },
           "com.jo": {
-            "method": "cn",
-            "n": 434
+            "method": "cn+san",
+            "n": 671
           },
           "mil.jo": {
             "method": "cn+san",
-            "n": 4
+            "n": 5
           },
           "name.jo": {
             "method": "cn+san",
@@ -71,109 +80,109 @@
             "n": 0
           }
         },
-        "seconds": 204,
-        "n": 929
+        "seconds": 65,
+        "n": 1325
       },
       "ae": {
         "method": "per-zone",
         "zones": {
           "gov.ae": {
             "method": "cn+san",
-            "n": 489
+            "n": 560
           },
           "ac.ae": {
             "method": "cn+san",
-            "n": 112
+            "n": 138
           },
           "co.ae": {
             "method": "cn+san",
-            "n": 144
+            "n": 198
           },
           "net.ae": {
             "method": "cn+san",
-            "n": 6
+            "n": 10
           },
           "org.ae": {
             "method": "cn+san",
-            "n": 18
+            "n": 22
           },
           "sch.ae": {
             "method": "cn+san",
-            "n": 43
+            "n": 48
           },
           "mil.ae": {
             "method": "cn+san",
             "n": 3
           }
         },
-        "seconds": 106,
-        "n": 815
+        "seconds": 159,
+        "n": 979
       },
       "sa": {
         "method": "per-zone",
         "zones": {
           "gov.sa": {
             "method": "cn+san",
-            "n": 341
+            "n": 385
           },
           "edu.sa": {
-            "method": "cn",
-            "n": 756
+            "method": "cn+san",
+            "n": 1122
           },
           "org.sa": {
             "method": "cn+san",
-            "n": 3150
+            "n": 4302
           },
           "net.sa": {
-            "method": "cn",
-            "n": 270
+            "method": "cn+san",
+            "n": 431
           },
           "com.sa": {
-            "method": "failed",
-            "n": 0
+            "method": "cn+san",
+            "n": 16923
           },
           "med.sa": {
             "method": "cn+san",
-            "n": 144
+            "n": 194
           },
           "sch.sa": {
             "method": "cn+san",
-            "n": 58
+            "n": 73
           },
           "pub.sa": {
             "method": "cn+san",
-            "n": 9
+            "n": 11
           }
         },
-        "seconds": 338,
-        "n": 4728
+        "seconds": 186,
+        "n": 23441
       },
       "qa": {
         "method": "per-zone",
         "zones": {
           "gov.qa": {
             "method": "cn+san",
-            "n": 129
+            "n": 148
           },
           "edu.qa": {
             "method": "cn+san",
-            "n": 36
+            "n": 43
           },
           "org.qa": {
             "method": "cn+san",
-            "n": 53
+            "n": 64
           },
           "net.qa": {
             "method": "cn+san",
-            "n": 10
+            "n": 18
           },
           "com.qa": {
             "method": "cn+san",
-            "n": 952
+            "n": 1368
           },
           "sch.qa": {
             "method": "cn+san",
-            "n": 19
+            "n": 25
           },
           "mil.qa": {
             "method": "cn+san",
@@ -184,35 +193,35 @@
             "n": 1
           }
         },
-        "seconds": 130,
-        "n": 1209
+        "seconds": 59,
+        "n": 1676
       },
       "eg": {
         "method": "per-zone",
         "zones": {
           "gov.eg": {
             "method": "cn+san",
-            "n": 274
+            "n": 351
           },
           "edu.eg": {
             "method": "cn+san",
-            "n": 315
+            "n": 384
           },
           "org.eg": {
             "method": "cn+san",
-            "n": 102
+            "n": 135
           },
           "net.eg": {
             "method": "cn+san",
-            "n": 34
+            "n": 56
           },
           "com.eg": {
-            "method": "failed",
-            "n": 0
+            "method": "cn+san",
+            "n": 3244
           },
           "sci.eg": {
             "method": "cn+san",
-            "n": 12
+            "n": 16
           },
           "eun.eg": {
             "method": "cn+san",
@@ -223,311 +232,311 @@
             "n": 0
           }
         },
-        "seconds": 280,
-        "n": 737
+        "seconds": 91,
+        "n": 4186
       }
     }
   },
   "groups": {
     "ae:edu": {
       "web": {
-        "domains": 112,
-        "reachable": 95,
+        "domains": 138,
+        "reachable": 115,
         "pq": {
-          "pct": 44.2,
+          "pct": 45.2,
           "ci95": [
-            34.6,
-            54.2
+            36.4,
+            54.3
           ],
-          "k": 42,
-          "n": 95
+          "k": 52,
+          "n": 115
         },
         "tls13": {
-          "pct": 83.2,
+          "pct": 84.3,
           "ci95": [
-            74.4,
-            89.4
+            76.6,
+            89.9
           ],
-          "k": 79,
-          "n": 95
+          "k": 97,
+          "n": 115
         },
         "pq_on_big_providers": {
-          "pct": 59.6,
+          "pct": 61.8,
           "ci95": [
-            46.1,
-            71.8
+            48.6,
+            73.5
           ],
-          "k": 31,
-          "n": 52
+          "k": 34,
+          "n": 55
         },
         "pq_elsewhere": {
-          "pct": 25.6,
+          "pct": 30.0,
           "ci95": [
-            14.9,
-            40.2
+            19.9,
+            42.5
           ],
-          "k": 11,
-          "n": 43
+          "k": 18,
+          "n": 60
         },
         "pq_on_cloudflare": {
           "pct": 100.0,
           "ci95": [
-            87.1,
+            88.3,
             100
           ],
-          "k": 26,
-          "n": 26
+          "k": 29,
+          "n": 29
         },
         "share_on_big_providers": {
-          "pct": 54.7,
+          "pct": 47.8,
           "ci95": [
-            44.7,
-            64.4
+            38.9,
+            56.9
           ],
-          "k": 52,
-          "n": 95
+          "k": 55,
+          "n": 115
         },
         "pq_sites_on_big_providers": {
-          "pct": 73.8,
+          "pct": 65.4,
           "ci95": [
-            58.9,
-            84.7
+            51.8,
+            76.8
           ],
-          "k": 31,
-          "n": 42
+          "k": 34,
+          "n": 52
         },
         "providers": {
-          "Other": 45.3,
-          "Cloudflare": 27.4,
-          "Amazon": 12.6,
-          "Microsoft": 9.5,
-          "Google": 5.3
+          "Other": 52.2,
+          "Cloudflare": 25.2,
+          "Amazon": 10.4,
+          "Microsoft": 7.8,
+          "Google": 4.3
         },
         "cert_keys": {
-          "RSA": 65.3,
-          "ECDSA": 34.7
+          "RSA": 66.1,
+          "ECDSA": 33.9
         }
       },
       "mail": {
-        "domains": 112,
+        "domains": 138,
         "with_mx": {
-          "pct": 94.6,
+          "pct": 89.1,
           "ci95": [
-            88.8,
-            97.5
+            82.8,
+            93.3
           ],
-          "k": 106,
-          "n": 112
+          "k": 123,
+          "n": 138
         },
         "mx_providers": {
-          "Microsoft": 50.0,
-          "Google": 24.5,
-          "Other": 23.6,
-          "Amazon": 1.9
+          "Microsoft": 47.2,
+          "Other": 26.8,
+          "Google": 24.4,
+          "Amazon": 1.6
         }
       }
     },
     "ae:gov": {
       "web": {
-        "domains": 489,
-        "reachable": 306,
+        "domains": 560,
+        "reachable": 340,
         "pq": {
-          "pct": 32.0,
+          "pct": 30.9,
           "ci95": [
-            27.0,
-            37.4
+            26.2,
+            36.0
           ],
-          "k": 98,
-          "n": 306
+          "k": 105,
+          "n": 340
         },
         "tls13": {
-          "pct": 59.8,
+          "pct": 59.7,
           "ci95": [
-            54.2,
-            65.1
+            54.4,
+            64.8
           ],
-          "k": 183,
-          "n": 306
+          "k": 203,
+          "n": 340
         },
         "pq_on_big_providers": {
-          "pct": 68.9,
+          "pct": 67.7,
           "ci95": [
-            60.2,
-            76.4
+            59.2,
+            75.1
           ],
-          "k": 84,
-          "n": 122
+          "k": 88,
+          "n": 130
         },
         "pq_elsewhere": {
-          "pct": 7.6,
+          "pct": 8.1,
           "ci95": [
-            4.6,
-            12.4
+            5.1,
+            12.6
           ],
-          "k": 14,
-          "n": 184
+          "k": 17,
+          "n": 210
         },
         "pq_on_cloudflare": {
-          "pct": 97.1,
+          "pct": 97.3,
           "ci95": [
-            90.0,
+            90.5,
             99.2
           ],
-          "k": 67,
-          "n": 69
+          "k": 71,
+          "n": 73
         },
         "share_on_big_providers": {
-          "pct": 39.9,
+          "pct": 38.2,
           "ci95": [
-            34.5,
-            45.4
+            33.2,
+            43.5
           ],
-          "k": 122,
-          "n": 306
+          "k": 130,
+          "n": 340
         },
         "pq_sites_on_big_providers": {
-          "pct": 85.7,
+          "pct": 83.8,
           "ci95": [
-            77.4,
-            91.3
+            75.6,
+            89.6
           ],
-          "k": 84,
-          "n": 98
+          "k": 88,
+          "n": 105
         },
         "providers": {
-          "Other": 60.1,
-          "Cloudflare": 22.5,
-          "Microsoft": 14.4,
-          "Akamai": 2.0,
-          "Amazon": 0.7,
+          "Other": 61.8,
+          "Cloudflare": 21.5,
+          "Microsoft": 13.8,
+          "Akamai": 1.8,
+          "Amazon": 0.9,
           "Google": 0.3
         },
         "cert_keys": {
-          "RSA": 75.8,
-          "ECDSA": 23.9,
+          "RSA": 76.5,
+          "ECDSA": 23.2,
           "none": 0.3
         }
       },
       "mail": {
-        "domains": 489,
+        "domains": 560,
         "with_mx": {
-          "pct": 76.7,
+          "pct": 74.8,
           "ci95": [
-            72.7,
-            80.2
+            71.1,
+            78.2
           ],
-          "k": 375,
-          "n": 489
+          "k": 419,
+          "n": 560
         },
         "mx_providers": {
-          "Other": 55.7,
-          "Microsoft": 40.5,
-          "Amazon": 2.9,
+          "Other": 57.5,
+          "Microsoft": 38.9,
+          "Amazon": 2.6,
           "Akamai": 0.5,
-          "Google": 0.3
+          "Google": 0.5
         }
       }
     },
     "ae:other": {
       "web": {
-        "domains": 214,
-        "reachable": 181,
+        "domains": 281,
+        "reachable": 241,
         "pq": {
-          "pct": 54.7,
+          "pct": 52.3,
           "ci95": [
-            47.4,
-            61.8
+            46.0,
+            58.5
           ],
-          "k": 99,
-          "n": 181
+          "k": 126,
+          "n": 241
         },
         "tls13": {
-          "pct": 87.8,
+          "pct": 88.4,
           "ci95": [
-            82.3,
+            83.7,
             91.8
           ],
-          "k": 159,
-          "n": 181
+          "k": 213,
+          "n": 241
         },
         "pq_on_big_providers": {
-          "pct": 73.2,
+          "pct": 73.1,
           "ci95": [
-            63.6,
-            81.0
+            64.1,
+            80.6
           ],
-          "k": 71,
-          "n": 97
+          "k": 79,
+          "n": 108
         },
         "pq_elsewhere": {
-          "pct": 33.3,
+          "pct": 35.3,
           "ci95": [
-            24.2,
-            43.9
+            27.7,
+            43.8
           ],
-          "k": 28,
-          "n": 84
+          "k": 47,
+          "n": 133
         },
         "pq_on_cloudflare": {
           "pct": 100.0,
           "ci95": [
-            89.8,
+            90.6,
             100
           ],
-          "k": 34,
-          "n": 34
+          "k": 37,
+          "n": 37
         },
         "share_on_big_providers": {
-          "pct": 53.6,
+          "pct": 44.8,
           "ci95": [
-            46.3,
-            60.7
+            38.7,
+            51.1
           ],
-          "k": 97,
-          "n": 181
+          "k": 108,
+          "n": 241
         },
         "pq_sites_on_big_providers": {
-          "pct": 71.7,
+          "pct": 62.7,
           "ci95": [
-            62.2,
-            79.6
+            54.0,
+            70.6
           ],
-          "k": 71,
-          "n": 99
+          "k": 79,
+          "n": 126
         },
         "providers": {
-          "Other": 46.4,
-          "Cloudflare": 18.8,
-          "Amazon": 14.9,
-          "Microsoft": 7.7,
-          "Google": 7.2,
-          "Akamai": 3.3,
-          "Fastly": 1.7
+          "Other": 55.2,
+          "Cloudflare": 15.4,
+          "Amazon": 13.3,
+          "Google": 6.6,
+          "Microsoft": 5.8,
+          "Akamai": 2.5,
+          "Fastly": 1.2
         },
         "cert_keys": {
-          "RSA": 62.4,
-          "ECDSA": 34.3,
-          "none": 3.3
+          "RSA": 67.6,
+          "ECDSA": 29.9,
+          "none": 2.5
         }
       },
       "mail": {
-        "domains": 214,
+        "domains": 281,
         "with_mx": {
-          "pct": 70.1,
+          "pct": 73.0,
           "ci95": [
-            63.6,
-            75.8
+            67.5,
+            77.8
           ],
-          "k": 150,
-          "n": 214
+          "k": 205,
+          "n": 281
         },
         "mx_providers": {
-          "Other": 37.3,
-          "Microsoft": 32.0,
-          "Google": 20.7,
-          "Amazon": 6.7,
-          "Cloudflare": 2.7,
-          "Akamai": 0.7
+          "Other": 44.4,
+          "Microsoft": 26.3,
+          "Google": 21.0,
+          "Amazon": 5.4,
+          "Cloudflare": 2.4,
+          "Akamai": 0.5
         }
       }
     },
@@ -636,104 +645,104 @@
     },
     "baseline:longtail": {
       "web": {
-        "domains": 1500,
-        "reachable": 1322,
+        "domains": 3000,
+        "reachable": 2605,
         "pq": {
-          "pct": 67.2,
+          "pct": 65.7,
           "ci95": [
-            64.7,
-            69.7
+            63.8,
+            67.5
           ],
-          "k": 889,
-          "n": 1322
+          "k": 1711,
+          "n": 2605
         },
         "tls13": {
-          "pct": 90.6,
+          "pct": 90.0,
           "ci95": [
-            88.9,
-            92.1
+            88.8,
+            91.1
           ],
-          "k": 1198,
-          "n": 1322
+          "k": 2344,
+          "n": 2605
         },
         "pq_on_big_providers": {
-          "pct": 88.6,
+          "pct": 89.5,
           "ci95": [
-            86.3,
-            90.6
+            87.9,
+            90.9
           ],
-          "k": 749,
-          "n": 845
+          "k": 1404,
+          "n": 1569
         },
         "pq_elsewhere": {
-          "pct": 29.4,
+          "pct": 29.6,
           "ci95": [
-            25.4,
-            33.6
+            26.9,
+            32.5
           ],
-          "k": 140,
-          "n": 477
+          "k": 307,
+          "n": 1036
         },
         "pq_on_cloudflare": {
-          "pct": 97.2,
+          "pct": 97.8,
           "ci95": [
-            95.6,
-            98.2
+            96.8,
+            98.5
           ],
-          "k": 616,
-          "n": 634
+          "k": 1129,
+          "n": 1154
         },
         "share_on_big_providers": {
-          "pct": 63.9,
+          "pct": 60.2,
           "ci95": [
-            61.3,
-            66.5
+            58.3,
+            62.1
           ],
-          "k": 845,
-          "n": 1322
+          "k": 1569,
+          "n": 2605
         },
         "pq_sites_on_big_providers": {
-          "pct": 84.3,
+          "pct": 82.1,
           "ci95": [
-            81.7,
-            86.5
+            80.2,
+            83.8
           ],
-          "k": 749,
-          "n": 889
+          "k": 1404,
+          "n": 1711
         },
         "providers": {
-          "Cloudflare": 48.0,
-          "Other": 35.9,
-          "Amazon": 9.8,
-          "Google": 1.7,
+          "Cloudflare": 44.3,
+          "Other": 39.7,
+          "Amazon": 10.1,
+          "Google": 2.0,
           "Microsoft": 1.7,
-          "Akamai": 1.6,
           "Fastly": 1.2,
-          "Unknown": 0.2
+          "Akamai": 0.9,
+          "Unknown": 0.1
         },
         "cert_keys": {
-          "ECDSA": 59.4,
-          "RSA": 40.5,
-          "none": 0.2
+          "ECDSA": 56.8,
+          "RSA": 42.9,
+          "none": 0.3
         }
       },
       "mail": {
-        "domains": 1500,
+        "domains": 3000,
         "with_mx": {
-          "pct": 63.3,
+          "pct": 65.6,
           "ci95": [
-            60.8,
-            65.7
+            63.9,
+            67.3
           ],
-          "k": 949,
-          "n": 1500
+          "k": 1968,
+          "n": 3000
         },
         "mx_providers": {
-          "Other": 50.6,
-          "Google": 24.3,
-          "Microsoft": 17.6,
-          "Cloudflare": 4.0,
-          "Amazon": 3.1,
+          "Other": 52.8,
+          "Google": 22.2,
+          "Microsoft": 17.5,
+          "Cloudflare": 3.7,
+          "Amazon": 3.4,
           "Akamai": 0.4
         }
       }
@@ -843,300 +852,304 @@
     },
     "eg:edu": {
       "web": {
-        "domains": 315,
-        "reachable": 289,
+        "domains": 384,
+        "reachable": 347,
         "pq": {
-          "pct": 36.7,
+          "pct": 40.6,
           "ci95": [
-            31.3,
-            42.4
+            35.6,
+            45.9
           ],
-          "k": 106,
-          "n": 289
+          "k": 141,
+          "n": 347
         },
         "tls13": {
-          "pct": 79.2,
+          "pct": 81.8,
           "ci95": [
-            74.2,
-            83.5
+            77.4,
+            85.5
           ],
-          "k": 229,
-          "n": 289
+          "k": 284,
+          "n": 347
         },
         "pq_on_big_providers": {
-          "pct": 83.8,
+          "pct": 84.4,
           "ci95": [
-            73.3,
-            90.7
+            74.7,
+            90.9
           ],
-          "k": 57,
-          "n": 68
+          "k": 65,
+          "n": 77
         },
         "pq_elsewhere": {
-          "pct": 22.2,
+          "pct": 28.1,
           "ci95": [
-            17.2,
-            28.1
+            23.1,
+            33.8
           ],
-          "k": 49,
-          "n": 221
+          "k": 76,
+          "n": 270
         },
         "pq_on_cloudflare": {
           "pct": 100.0,
           "ci95": [
-            92.7,
-            100.0
+            93.6,
+            100
           ],
-          "k": 49,
-          "n": 49
+          "k": 56,
+          "n": 56
         },
         "share_on_big_providers": {
-          "pct": 23.5,
+          "pct": 22.2,
           "ci95": [
-            19.0,
-            28.7
+            18.1,
+            26.9
           ],
-          "k": 68,
-          "n": 289
+          "k": 77,
+          "n": 347
         },
         "pq_sites_on_big_providers": {
-          "pct": 53.8,
+          "pct": 46.1,
           "ci95": [
-            44.3,
-            63.0
+            38.1,
+            54.3
           ],
-          "k": 57,
-          "n": 106
+          "k": 65,
+          "n": 141
         },
         "providers": {
-          "Other": 76.1,
-          "Cloudflare": 17.0,
-          "Microsoft": 2.8,
-          "Amazon": 2.1,
-          "Fastly": 0.7,
-          "Akamai": 0.7,
-          "Unknown": 0.3,
-          "Google": 0.3
+          "Other": 77.5,
+          "Cloudflare": 16.1,
+          "Microsoft": 2.3,
+          "Amazon": 2.0,
+          "Fastly": 0.6,
+          "Google": 0.6,
+          "Akamai": 0.6,
+          "Unknown": 0.3
         },
         "cert_keys": {
-          "RSA": 68.2,
-          "ECDSA": 31.8
+          "RSA": 68.3,
+          "ECDSA": 31.7
         }
       },
       "mail": {
-        "domains": 315,
+        "domains": 384,
         "with_mx": {
-          "pct": 94.3,
+          "pct": 94.5,
           "ci95": [
-            91.1,
+            91.8,
             96.4
           ],
-          "k": 297,
-          "n": 315
+          "k": 363,
+          "n": 384
         },
         "mx_providers": {
-          "Microsoft": 51.2,
-          "Google": 23.9,
-          "Other": 22.9,
-          "Cloudflare": 2.0
+          "Microsoft": 50.1,
+          "Google": 24.0,
+          "Other": 23.7,
+          "Cloudflare": 2.2
         }
       }
     },
     "eg:gov": {
       "web": {
-        "domains": 274,
-        "reachable": 213,
+        "domains": 351,
+        "reachable": 275,
         "pq": {
-          "pct": 15.5,
+          "pct": 14.9,
           "ci95": [
             11.2,
-            21.0
+            19.6
           ],
-          "k": 33,
-          "n": 213
+          "k": 41,
+          "n": 275
         },
         "tls13": {
-          "pct": 44.6,
+          "pct": 46.2,
           "ci95": [
-            38.1,
-            51.3
+            40.4,
+            52.1
           ],
-          "k": 95,
-          "n": 213
+          "k": 127,
+          "n": 275
         },
         "pq_on_big_providers": {
-          "pct": 60.0,
+          "pct": 62.5,
           "ci95": [
-            44.6,
-            73.7
+            48.4,
+            74.8
           ],
-          "k": 24,
-          "n": 40
+          "k": 30,
+          "n": 48
         },
         "pq_elsewhere": {
-          "pct": 5.2,
+          "pct": 4.8,
           "ci95": [
-            2.8,
-            9.6
+            2.7,
+            8.5
           ],
-          "k": 9,
-          "n": 173
+          "k": 11,
+          "n": 227
         },
         "pq_on_cloudflare": {
-          "pct": 95.7,
+          "pct": 96.6,
           "ci95": [
-            79.0,
-            99.2
+            82.8,
+            99.4
           ],
-          "k": 22,
-          "n": 23
+          "k": 28,
+          "n": 29
         },
         "share_on_big_providers": {
-          "pct": 18.8,
+          "pct": 17.5,
           "ci95": [
-            14.1,
-            24.6
+            13.4,
+            22.4
           ],
-          "k": 40,
-          "n": 213
+          "k": 48,
+          "n": 275
         },
         "pq_sites_on_big_providers": {
-          "pct": 72.7,
+          "pct": 73.2,
           "ci95": [
-            55.8,
-            84.9
+            58.1,
+            84.3
           ],
-          "k": 24,
-          "n": 33
+          "k": 30,
+          "n": 41
         },
         "providers": {
-          "Other": 81.2,
-          "Cloudflare": 10.8,
-          "Microsoft": 6.6,
-          "Amazon": 1.4
+          "Other": 82.5,
+          "Cloudflare": 10.5,
+          "Microsoft": 5.8,
+          "Amazon": 1.1
         },
         "cert_keys": {
-          "RSA": 87.8,
-          "ECDSA": 11.7,
-          "none": 0.5
+          "RSA": 87.6,
+          "ECDSA": 12.0,
+          "none": 0.4
         }
       },
       "mail": {
-        "domains": 274,
+        "domains": 351,
         "with_mx": {
-          "pct": 79.9,
+          "pct": 79.5,
           "ci95": [
-            74.8,
-            84.2
+            75.0,
+            83.4
           ],
-          "k": 219,
-          "n": 274
+          "k": 279,
+          "n": 351
         },
         "mx_providers": {
-          "Other": 87.7,
-          "Microsoft": 11.4,
-          "Cloudflare": 0.9
+          "Other": 88.5,
+          "Microsoft": 10.0,
+          "Cloudflare": 0.7,
+          "Google": 0.7
         }
       }
     },
     "eg:other": {
       "web": {
-        "domains": 148,
-        "reachable": 135,
+        "domains": 1500,
+        "reachable": 1343,
         "pq": {
-          "pct": 39.3,
+          "pct": 43.9,
           "ci95": [
-            31.4,
-            47.7
+            41.3,
+            46.6
           ],
-          "k": 53,
-          "n": 135
+          "k": 590,
+          "n": 1343
         },
         "tls13": {
-          "pct": 81.5,
+          "pct": 91.8,
           "ci95": [
-            74.1,
-            87.1
+            90.2,
+            93.2
           ],
-          "k": 110,
-          "n": 135
+          "k": 1233,
+          "n": 1343
         },
         "pq_on_big_providers": {
-          "pct": 86.1,
+          "pct": 86.9,
           "ci95": [
-            71.3,
-            93.9
+            82.9,
+            90.1
           ],
-          "k": 31,
-          "n": 36
+          "k": 299,
+          "n": 344
         },
         "pq_elsewhere": {
-          "pct": 22.2,
+          "pct": 29.1,
           "ci95": [
-            15.2,
-            31.4
+            26.4,
+            32.0
           ],
-          "k": 22,
-          "n": 99
+          "k": 291,
+          "n": 999
         },
         "pq_on_cloudflare": {
           "pct": 100.0,
           "ci95": [
-            86.2,
+            98.2,
             100
           ],
-          "k": 24,
-          "n": 24
+          "k": 205,
+          "n": 205
         },
         "share_on_big_providers": {
-          "pct": 26.7,
+          "pct": 25.6,
           "ci95": [
-            19.9,
-            34.7
+            23.4,
+            28.0
           ],
-          "k": 36,
-          "n": 135
+          "k": 344,
+          "n": 1343
         },
         "pq_sites_on_big_providers": {
-          "pct": 58.5,
+          "pct": 50.7,
           "ci95": [
-            45.1,
-            70.7
+            46.7,
+            54.7
           ],
-          "k": 31,
-          "n": 53
+          "k": 299,
+          "n": 590
         },
         "providers": {
-          "Other": 72.6,
-          "Cloudflare": 17.8,
-          "Microsoft": 5.2,
-          "Amazon": 2.2,
-          "Unknown": 0.7,
-          "Akamai": 0.7,
-          "Google": 0.7
+          "Other": 74.2,
+          "Cloudflare": 15.3,
+          "Amazon": 5.8,
+          "Microsoft": 1.9,
+          "Google": 1.6,
+          "Akamai": 0.8,
+          "Unknown": 0.2,
+          "Fastly": 0.2
         },
         "cert_keys": {
-          "RSA": 72.6,
-          "ECDSA": 26.7,
-          "none": 0.7
+          "RSA": 70.1,
+          "ECDSA": 29.6,
+          "none": 0.3
         }
       },
       "mail": {
-        "domains": 148,
+        "domains": 1500,
         "with_mx": {
-          "pct": 88.5,
+          "pct": 85.6,
           "ci95": [
-            82.4,
-            92.7
+            83.7,
+            87.3
           ],
-          "k": 131,
-          "n": 148
+          "k": 1284,
+          "n": 1500
         },
         "mx_providers": {
-          "Other": 73.3,
-          "Microsoft": 14.5,
-          "Google": 6.9,
-          "Cloudflare": 5.3
+          "Other": 72.4,
+          "Microsoft": 12.6,
+          "Google": 8.1,
+          "Cloudflare": 4.9,
+          "Amazon": 1.6,
+          "Akamai": 0.3
         }
       }
     },
@@ -1245,294 +1258,294 @@
     },
     "jo:edu": {
       "web": {
-        "domains": 221,
-        "reachable": 199,
+        "domains": 293,
+        "reachable": 263,
         "pq": {
-          "pct": 51.3,
+          "pct": 48.7,
           "ci95": [
-            44.4,
-            58.1
+            42.7,
+            54.7
           ],
-          "k": 102,
-          "n": 199
+          "k": 128,
+          "n": 263
         },
         "tls13": {
-          "pct": 86.9,
+          "pct": 88.6,
           "ci95": [
-            81.5,
-            90.9
+            84.2,
+            91.9
           ],
-          "k": 173,
-          "n": 199
+          "k": 233,
+          "n": 263
         },
         "pq_on_big_providers": {
-          "pct": 87.5,
+          "pct": 87.2,
           "ci95": [
-            77.9,
-            93.3
+            78.5,
+            92.7
           ],
-          "k": 63,
-          "n": 72
+          "k": 75,
+          "n": 86
         },
         "pq_elsewhere": {
-          "pct": 30.7,
+          "pct": 29.9,
           "ci95": [
-            23.4,
-            39.2
+            23.7,
+            37.1
           ],
-          "k": 39,
-          "n": 127
+          "k": 53,
+          "n": 177
         },
         "pq_on_cloudflare": {
-          "pct": 100.0,
+          "pct": 98.3,
           "ci95": [
-            92.9,
-            100
+            91.1,
+            99.7
           ],
-          "k": 50,
-          "n": 50
+          "k": 59,
+          "n": 60
         },
         "share_on_big_providers": {
-          "pct": 36.2,
+          "pct": 32.7,
           "ci95": [
-            29.8,
-            43.1
+            27.3,
+            38.6
           ],
-          "k": 72,
-          "n": 199
+          "k": 86,
+          "n": 263
         },
         "pq_sites_on_big_providers": {
-          "pct": 61.8,
+          "pct": 58.6,
           "ci95": [
-            52.1,
-            70.6
+            49.9,
+            66.8
           ],
-          "k": 63,
-          "n": 102
+          "k": 75,
+          "n": 128
         },
         "providers": {
-          "Other": 62.8,
-          "Cloudflare": 25.1,
-          "Amazon": 7.5,
-          "Microsoft": 2.5,
-          "Google": 1.0,
-          "Unknown": 1.0
+          "Other": 66.9,
+          "Cloudflare": 22.8,
+          "Amazon": 6.5,
+          "Microsoft": 1.9,
+          "Google": 1.5,
+          "Unknown": 0.4
         },
         "cert_keys": {
-          "RSA": 55.3,
-          "ECDSA": 44.7
+          "RSA": 58.2,
+          "ECDSA": 41.8
         }
       },
       "mail": {
-        "domains": 221,
+        "domains": 293,
         "with_mx": {
-          "pct": 90.0,
+          "pct": 88.7,
           "ci95": [
-            85.4,
-            93.3
+            84.6,
+            91.9
           ],
-          "k": 199,
-          "n": 221
+          "k": 260,
+          "n": 293
         },
         "mx_providers": {
-          "Microsoft": 56.8,
-          "Google": 24.1,
-          "Other": 13.6,
-          "Amazon": 3.5,
-          "Cloudflare": 2.0
+          "Microsoft": 54.6,
+          "Google": 25.0,
+          "Other": 15.4,
+          "Amazon": 2.7,
+          "Cloudflare": 2.3
         }
       }
     },
     "jo:gov": {
       "web": {
-        "domains": 175,
-        "reachable": 96,
+        "domains": 233,
+        "reachable": 127,
         "pq": {
-          "pct": 13.5,
+          "pct": 14.2,
           "ci95": [
-            8.1,
-            21.8
+            9.2,
+            21.3
           ],
-          "k": 13,
-          "n": 96
+          "k": 18,
+          "n": 127
         },
         "tls13": {
-          "pct": 83.3,
+          "pct": 85.0,
           "ci95": [
-            74.6,
-            89.5
+            77.8,
+            90.2
           ],
-          "k": 80,
-          "n": 96
+          "k": 108,
+          "n": 127
         },
         "pq_on_big_providers": {
-          "pct": 75.0,
+          "pct": 76.5,
           "ci95": [
-            46.8,
-            91.1
+            52.7,
+            90.4
           ],
-          "k": 9,
-          "n": 12
+          "k": 13,
+          "n": 17
         },
         "pq_elsewhere": {
-          "pct": 4.8,
+          "pct": 4.5,
           "ci95": [
-            1.9,
-            11.6
+            2.0,
+            10.2
           ],
-          "k": 4,
-          "n": 84
+          "k": 5,
+          "n": 110
         },
         "pq_on_cloudflare": null,
         "share_on_big_providers": {
-          "pct": 12.5,
+          "pct": 13.4,
           "ci95": [
-            7.3,
-            20.6
+            8.5,
+            20.4
           ],
-          "k": 12,
-          "n": 96
+          "k": 17,
+          "n": 127
         },
         "pq_sites_on_big_providers": {
-          "pct": 69.2,
+          "pct": 72.2,
           "ci95": [
-            42.4,
-            87.3
+            49.1,
+            87.5
           ],
-          "k": 9,
-          "n": 13
+          "k": 13,
+          "n": 18
         },
         "providers": {
-          "Other": 86.5,
-          "Amazon": 5.2,
-          "Cloudflare": 5.2,
-          "Google": 1.0,
-          "Microsoft": 1.0,
-          "Unknown": 1.0
+          "Other": 85.8,
+          "Cloudflare": 6.3,
+          "Amazon": 3.9,
+          "Google": 1.6,
+          "Microsoft": 1.6,
+          "Unknown": 0.8
         },
         "cert_keys": {
-          "RSA": 85.4,
-          "ECDSA": 14.6
+          "RSA": 81.9,
+          "ECDSA": 18.1
         }
       },
       "mail": {
-        "domains": 175,
+        "domains": 233,
         "with_mx": {
-          "pct": 61.1,
+          "pct": 61.4,
           "ci95": [
-            53.8,
-            68.1
+            55.0,
+            67.4
           ],
-          "k": 107,
-          "n": 175
+          "k": 143,
+          "n": 233
         },
         "mx_providers": {
-          "Other": 95.3,
+          "Other": 95.8,
           "Microsoft": 2.8,
-          "Amazon": 1.9
+          "Amazon": 1.4
         }
       }
     },
     "jo:other": {
       "web": {
-        "domains": 533,
-        "reachable": 457,
+        "domains": 799,
+        "reachable": 693,
         "pq": {
-          "pct": 49.2,
+          "pct": 48.8,
           "ci95": [
-            44.7,
-            53.8
+            45.1,
+            52.5
           ],
-          "k": 225,
-          "n": 457
+          "k": 338,
+          "n": 693
         },
         "tls13": {
-          "pct": 94.7,
+          "pct": 94.5,
           "ci95": [
-            92.3,
-            96.4
+            92.6,
+            96.0
           ],
-          "k": 433,
-          "n": 457
+          "k": 655,
+          "n": 693
         },
         "pq_on_big_providers": {
-          "pct": 87.2,
+          "pct": 85.1,
           "ci95": [
-            81.6,
-            91.3
+            80.3,
+            88.9
           ],
-          "k": 157,
-          "n": 180
+          "k": 223,
+          "n": 262
         },
         "pq_elsewhere": {
-          "pct": 24.5,
+          "pct": 26.7,
           "ci95": [
-            19.9,
-            29.9
+            22.7,
+            31.1
           ],
-          "k": 68,
-          "n": 277
+          "k": 115,
+          "n": 431
         },
         "pq_on_cloudflare": {
           "pct": 100.0,
           "ci95": [
-            96.6,
-            100.0
+            97.5,
+            100
           ],
-          "k": 108,
-          "n": 108
+          "k": 152,
+          "n": 152
         },
         "share_on_big_providers": {
-          "pct": 39.4,
+          "pct": 37.8,
           "ci95": [
-            35.0,
-            43.9
+            34.3,
+            41.5
           ],
-          "k": 180,
-          "n": 457
+          "k": 262,
+          "n": 693
         },
         "pq_sites_on_big_providers": {
-          "pct": 69.8,
+          "pct": 66.0,
           "ci95": [
-            63.5,
-            75.4
+            60.8,
+            70.8
           ],
-          "k": 157,
-          "n": 225
+          "k": 223,
+          "n": 338
         },
         "providers": {
-          "Other": 60.4,
-          "Cloudflare": 23.6,
-          "Amazon": 7.9,
+          "Other": 62.0,
+          "Cloudflare": 21.9,
+          "Amazon": 8.2,
           "Google": 4.6,
-          "Microsoft": 2.0,
-          "Akamai": 0.9,
-          "Fastly": 0.4,
-          "Unknown": 0.2
+          "Microsoft": 1.4,
+          "Akamai": 1.3,
+          "Fastly": 0.3,
+          "Unknown": 0.1
         },
         "cert_keys": {
-          "RSA": 61.5,
-          "ECDSA": 37.6,
-          "none": 0.9
+          "RSA": 63.2,
+          "ECDSA": 36.2,
+          "none": 0.6
         }
       },
       "mail": {
-        "domains": 533,
+        "domains": 799,
         "with_mx": {
-          "pct": 87.4,
+          "pct": 86.0,
           "ci95": [
-            84.3,
-            90.0
+            83.4,
+            88.2
           ],
-          "k": 466,
-          "n": 533
+          "k": 687,
+          "n": 799
         },
         "mx_providers": {
-          "Other": 46.4,
-          "Microsoft": 33.0,
-          "Google": 11.6,
-          "Amazon": 6.7,
-          "Cloudflare": 2.4
+          "Other": 49.6,
+          "Microsoft": 30.1,
+          "Google": 11.8,
+          "Amazon": 6.1,
+          "Cloudflare": 2.3
         }
       }
     },
@@ -1641,305 +1654,305 @@
     },
     "lb:edu": {
       "web": {
-        "domains": 182,
-        "reachable": 172,
+        "domains": 248,
+        "reachable": 233,
         "pq": {
-          "pct": 50.6,
+          "pct": 45.9,
           "ci95": [
-            43.2,
-            58.0
+            39.6,
+            52.3
           ],
-          "k": 87,
-          "n": 172
+          "k": 107,
+          "n": 233
         },
         "tls13": {
-          "pct": 84.3,
+          "pct": 85.4,
           "ci95": [
-            78.1,
-            89.0
+            80.3,
+            89.4
           ],
-          "k": 145,
-          "n": 172
+          "k": 199,
+          "n": 233
         },
         "pq_on_big_providers": {
-          "pct": 92.6,
+          "pct": 88.8,
           "ci95": [
-            83.9,
-            96.8
+            80.0,
+            94.0
           ],
-          "k": 63,
-          "n": 68
+          "k": 71,
+          "n": 80
         },
         "pq_elsewhere": {
-          "pct": 23.1,
+          "pct": 23.5,
           "ci95": [
-            16.0,
-            32.0
+            17.5,
+            30.8
           ],
-          "k": 24,
-          "n": 104
+          "k": 36,
+          "n": 153
         },
         "pq_on_cloudflare": {
-          "pct": 98.0,
+          "pct": 98.2,
           "ci95": [
-            89.5,
-            99.6
+            90.4,
+            99.7
           ],
-          "k": 49,
-          "n": 50
+          "k": 54,
+          "n": 55
         },
         "share_on_big_providers": {
-          "pct": 39.5,
+          "pct": 34.3,
           "ci95": [
-            32.5,
-            47.0
+            28.5,
+            40.6
           ],
-          "k": 68,
-          "n": 172
+          "k": 80,
+          "n": 233
         },
         "pq_sites_on_big_providers": {
-          "pct": 72.4,
+          "pct": 66.4,
           "ci95": [
-            62.2,
-            80.7
+            57.0,
+            74.6
           ],
-          "k": 63,
-          "n": 87
+          "k": 71,
+          "n": 107
         },
         "providers": {
-          "Other": 60.5,
-          "Cloudflare": 29.1,
-          "Amazon": 7.0,
-          "Microsoft": 2.3,
-          "Google": 1.2
+          "Other": 65.7,
+          "Cloudflare": 23.6,
+          "Amazon": 7.3,
+          "Microsoft": 1.7,
+          "Google": 1.7
         },
         "cert_keys": {
-          "RSA": 57.0,
-          "ECDSA": 41.9,
-          "none": 1.2
+          "RSA": 62.7,
+          "ECDSA": 36.5,
+          "none": 0.9
         }
       },
       "mail": {
-        "domains": 182,
+        "domains": 248,
         "with_mx": {
-          "pct": 95.1,
+          "pct": 96.0,
           "ci95": [
-            90.9,
-            97.4
+            92.7,
+            97.8
           ],
-          "k": 173,
-          "n": 182
+          "k": 238,
+          "n": 248
         },
         "mx_providers": {
-          "Microsoft": 50.3,
-          "Google": 24.3,
-          "Other": 22.0,
-          "Amazon": 2.9,
-          "Cloudflare": 0.6
+          "Microsoft": 48.7,
+          "Google": 27.3,
+          "Other": 20.6,
+          "Amazon": 2.1,
+          "Cloudflare": 1.3
         }
       }
     },
     "lb:gov": {
       "web": {
-        "domains": 143,
-        "reachable": 131,
+        "domains": 190,
+        "reachable": 176,
         "pq": {
-          "pct": 51.1,
+          "pct": 51.7,
           "ci95": [
-            42.7,
-            59.5
+            44.4,
+            59.0
           ],
-          "k": 67,
-          "n": 131
+          "k": 91,
+          "n": 176
         },
         "tls13": {
-          "pct": 92.4,
+          "pct": 90.3,
           "ci95": [
-            86.5,
-            95.8
+            85.1,
+            93.9
           ],
-          "k": 121,
-          "n": 131
+          "k": 159,
+          "n": 176
         },
         "pq_on_big_providers": {
-          "pct": 98.1,
+          "pct": 95.8,
           "ci95": [
-            90.1,
-            99.7
+            88.3,
+            98.6
           ],
-          "k": 52,
-          "n": 53
+          "k": 68,
+          "n": 71
         },
         "pq_elsewhere": {
-          "pct": 19.2,
+          "pct": 21.9,
           "ci95": [
-            12.0,
-            29.3
+            15.1,
+            30.7
           ],
-          "k": 15,
-          "n": 78
+          "k": 23,
+          "n": 105
         },
         "pq_on_cloudflare": {
           "pct": 100.0,
           "ci95": [
-            92.3,
+            93.9,
             100
           ],
-          "k": 46,
-          "n": 46
+          "k": 59,
+          "n": 59
         },
         "share_on_big_providers": {
-          "pct": 40.5,
+          "pct": 40.3,
           "ci95": [
-            32.4,
-            49.0
+            33.4,
+            47.7
           ],
-          "k": 53,
-          "n": 131
+          "k": 71,
+          "n": 176
         },
         "pq_sites_on_big_providers": {
-          "pct": 77.6,
+          "pct": 74.7,
           "ci95": [
-            66.3,
-            85.9
+            64.9,
+            82.5
           ],
-          "k": 52,
-          "n": 67
+          "k": 68,
+          "n": 91
         },
         "providers": {
-          "Other": 59.5,
-          "Cloudflare": 35.1,
-          "Amazon": 3.1,
-          "Akamai": 0.8,
-          "Google": 0.8,
-          "Fastly": 0.8
+          "Other": 59.7,
+          "Cloudflare": 33.5,
+          "Amazon": 4.0,
+          "Google": 1.1,
+          "Fastly": 1.1,
+          "Akamai": 0.6
         },
         "cert_keys": {
-          "RSA": 51.1,
-          "ECDSA": 48.9
+          "RSA": 52.3,
+          "ECDSA": 47.7
         }
       },
       "mail": {
-        "domains": 143,
+        "domains": 190,
         "with_mx": {
-          "pct": 93.7,
+          "pct": 94.2,
           "ci95": [
-            88.5,
+            89.9,
             96.7
           ],
-          "k": 134,
-          "n": 143
+          "k": 179,
+          "n": 190
         },
         "mx_providers": {
-          "Other": 78.4,
-          "Microsoft": 15.7,
-          "Google": 3.0,
-          "Cloudflare": 2.2,
-          "Amazon": 0.7
+          "Other": 76.0,
+          "Microsoft": 15.1,
+          "Cloudflare": 4.5,
+          "Google": 2.8,
+          "Amazon": 1.7
         }
       }
     },
     "lb:other": {
       "web": {
-        "domains": 968,
-        "reachable": 905,
+        "domains": 1455,
+        "reachable": 1338,
         "pq": {
-          "pct": 56.5,
+          "pct": 50.7,
           "ci95": [
-            53.2,
-            59.7
+            48.0,
+            53.3
           ],
-          "k": 511,
-          "n": 905
+          "k": 678,
+          "n": 1338
         },
         "tls13": {
-          "pct": 88.8,
+          "pct": 86.2,
           "ci95": [
-            86.6,
-            90.7
+            84.2,
+            87.9
           ],
-          "k": 804,
-          "n": 905
+          "k": 1153,
+          "n": 1338
         },
         "pq_on_big_providers": {
-          "pct": 88.6,
+          "pct": 84.9,
           "ci95": [
-            85.4,
-            91.2
+            81.9,
+            87.5
           ],
-          "k": 412,
-          "n": 465
+          "k": 518,
+          "n": 610
         },
         "pq_elsewhere": {
-          "pct": 22.5,
+          "pct": 22.0,
           "ci95": [
-            18.8,
-            26.6
+            19.1,
+            25.1
           ],
-          "k": 99,
-          "n": 440
+          "k": 160,
+          "n": 728
         },
         "pq_on_cloudflare": {
-          "pct": 99.1,
+          "pct": 99.2,
           "ci95": [
-            97.3,
+            97.8,
             99.7
           ],
-          "k": 323,
-          "n": 326
+          "k": 388,
+          "n": 391
         },
         "share_on_big_providers": {
-          "pct": 51.4,
+          "pct": 45.6,
           "ci95": [
-            48.1,
-            54.6
+            42.9,
+            48.3
           ],
-          "k": 465,
-          "n": 905
+          "k": 610,
+          "n": 1338
         },
         "pq_sites_on_big_providers": {
-          "pct": 80.6,
+          "pct": 76.4,
           "ci95": [
-            77.0,
-            83.8
+            73.1,
+            79.4
           ],
-          "k": 412,
-          "n": 511
+          "k": 518,
+          "n": 678
         },
         "providers": {
-          "Other": 48.4,
-          "Cloudflare": 36.0,
-          "Amazon": 9.7,
-          "Google": 3.1,
+          "Other": 54.1,
+          "Cloudflare": 29.2,
+          "Amazon": 9.3,
+          "Google": 3.7,
           "Microsoft": 1.5,
-          "Akamai": 0.7,
+          "Akamai": 1.5,
           "Fastly": 0.3,
-          "Unknown": 0.2
+          "Unknown": 0.3
         },
         "cert_keys": {
-          "RSA": 53.0,
-          "ECDSA": 46.3,
-          "none": 0.7
+          "RSA": 58.1,
+          "ECDSA": 41.5,
+          "none": 0.4
         }
       },
       "mail": {
-        "domains": 968,
+        "domains": 1455,
         "with_mx": {
-          "pct": 88.8,
+          "pct": 88.4,
           "ci95": [
-            86.7,
-            90.7
+            86.6,
+            89.9
           ],
-          "k": 860,
-          "n": 968
+          "k": 1286,
+          "n": 1455
         },
         "mx_providers": {
-          "Other": 54.4,
+          "Other": 55.2,
           "Microsoft": 25.5,
-          "Google": 12.3,
-          "Amazon": 5.1,
-          "Cloudflare": 2.2,
-          "Akamai": 0.5
+          "Google": 11.4,
+          "Amazon": 5.0,
+          "Cloudflare": 2.1,
+          "Akamai": 0.8
         }
       }
     },
@@ -2043,276 +2056,276 @@
     },
     "qa:edu": {
       "web": {
-        "domains": 36,
-        "reachable": 34,
+        "domains": 43,
+        "reachable": 41,
         "pq": {
-          "pct": 11.8,
+          "pct": 17.1,
           "ci95": [
-            4.7,
-            26.6
+            8.5,
+            31.3
           ],
-          "k": 4,
-          "n": 34
+          "k": 7,
+          "n": 41
         },
         "tls13": {
-          "pct": 76.5,
+          "pct": 75.6,
           "ci95": [
-            60.0,
-            87.6
+            60.7,
+            86.2
           ],
-          "k": 26,
-          "n": 34
+          "k": 31,
+          "n": 41
         },
         "pq_on_big_providers": {
-          "pct": 5.9,
+          "pct": 15.8,
           "ci95": [
-            1.0,
-            27.0
-          ],
-          "k": 1,
-          "n": 17
-        },
-        "pq_elsewhere": {
-          "pct": 17.6,
-          "ci95": [
-            6.2,
-            41.0
+            5.5,
+            37.6
           ],
           "k": 3,
-          "n": 17
+          "n": 19
+        },
+        "pq_elsewhere": {
+          "pct": 18.2,
+          "ci95": [
+            7.3,
+            38.5
+          ],
+          "k": 4,
+          "n": 22
         },
         "pq_on_cloudflare": null,
         "share_on_big_providers": {
-          "pct": 50.0,
+          "pct": 46.3,
           "ci95": [
-            34.1,
-            65.9
+            32.1,
+            61.3
           ],
-          "k": 17,
-          "n": 34
+          "k": 19,
+          "n": 41
         },
         "pq_sites_on_big_providers": null,
         "providers": {
-          "Other": 50.0,
-          "Microsoft": 32.4,
-          "Google": 5.9,
-          "Amazon": 5.9,
-          "Cloudflare": 2.9,
-          "Fastly": 2.9
+          "Other": 53.7,
+          "Microsoft": 26.8,
+          "Google": 9.8,
+          "Amazon": 4.9,
+          "Cloudflare": 2.4,
+          "Fastly": 2.4
         },
         "cert_keys": {
-          "RSA": 82.4,
-          "ECDSA": 17.6
+          "RSA": 80.5,
+          "ECDSA": 19.5
         }
       },
       "mail": {
-        "domains": 36,
+        "domains": 43,
         "with_mx": {
-          "pct": 86.1,
+          "pct": 81.4,
           "ci95": [
-            71.3,
-            93.9
+            67.4,
+            90.3
           ],
-          "k": 31,
-          "n": 36
+          "k": 35,
+          "n": 43
         },
         "mx_providers": {
-          "Microsoft": 54.8,
-          "Google": 25.8,
-          "Other": 16.1,
-          "Amazon": 3.2
+          "Microsoft": 57.1,
+          "Google": 22.9,
+          "Other": 17.1,
+          "Amazon": 2.9
         }
       }
     },
     "qa:gov": {
       "web": {
-        "domains": 129,
-        "reachable": 81,
+        "domains": 148,
+        "reachable": 88,
         "pq": {
-          "pct": 28.4,
+          "pct": 27.3,
           "ci95": [
-            19.7,
-            39.0
+            19.1,
+            37.4
           ],
-          "k": 23,
-          "n": 81
+          "k": 24,
+          "n": 88
         },
         "tls13": {
-          "pct": 54.3,
+          "pct": 54.5,
           "ci95": [
-            43.5,
-            64.7
+            44.2,
+            64.5
           ],
-          "k": 44,
-          "n": 81
+          "k": 48,
+          "n": 88
         },
         "pq_on_big_providers": {
-          "pct": 32.7,
+          "pct": 31.6,
           "ci95": [
-            21.5,
-            46.2
+            21.0,
+            44.5
           ],
-          "k": 17,
-          "n": 52
+          "k": 18,
+          "n": 57
         },
         "pq_elsewhere": {
-          "pct": 20.7,
+          "pct": 19.4,
           "ci95": [
-            9.8,
-            38.4
+            9.2,
+            36.3
           ],
           "k": 6,
-          "n": 29
+          "n": 31
         },
         "pq_on_cloudflare": null,
         "share_on_big_providers": {
-          "pct": 64.2,
+          "pct": 64.8,
           "ci95": [
-            53.3,
-            73.8
+            54.4,
+            73.9
           ],
-          "k": 52,
-          "n": 81
+          "k": 57,
+          "n": 88
         },
         "pq_sites_on_big_providers": {
-          "pct": 73.9,
+          "pct": 75.0,
           "ci95": [
-            53.5,
-            87.5
+            55.1,
+            88.0
           ],
-          "k": 17,
-          "n": 23
+          "k": 18,
+          "n": 24
         },
         "providers": {
-          "Microsoft": 49.4,
-          "Other": 35.8,
-          "Cloudflare": 7.4,
-          "Google": 6.2,
-          "Amazon": 1.2
+          "Microsoft": 48.9,
+          "Other": 35.2,
+          "Google": 8.0,
+          "Cloudflare": 6.8,
+          "Amazon": 1.1
         },
         "cert_keys": {
-          "RSA": 95.1,
-          "ECDSA": 4.9
+          "RSA": 94.3,
+          "ECDSA": 5.7
         }
       },
       "mail": {
-        "domains": 129,
+        "domains": 148,
         "with_mx": {
-          "pct": 75.2,
+          "pct": 73.6,
           "ci95": [
-            67.1,
-            81.8
+            66.0,
+            80.1
           ],
-          "k": 97,
-          "n": 129
+          "k": 109,
+          "n": 148
         },
         "mx_providers": {
-          "Microsoft": 46.4,
-          "Other": 40.2,
-          "Amazon": 13.4
+          "Microsoft": 45.0,
+          "Other": 40.4,
+          "Amazon": 14.7
         }
       }
     },
     "qa:other": {
       "web": {
-        "domains": 1044,
-        "reachable": 923,
+        "domains": 1485,
+        "reachable": 1317,
         "pq": {
-          "pct": 55.0,
+          "pct": 52.7,
           "ci95": [
-            51.8,
-            58.2
+            50.0,
+            55.4
           ],
-          "k": 508,
-          "n": 923
+          "k": 694,
+          "n": 1317
         },
         "tls13": {
-          "pct": 90.0,
+          "pct": 89.8,
           "ci95": [
-            87.9,
-            91.8
+            88.1,
+            91.3
           ],
-          "k": 831,
-          "n": 923
+          "k": 1183,
+          "n": 1317
         },
         "pq_on_big_providers": {
-          "pct": 76.9,
+          "pct": 75.0,
           "ci95": [
-            72.8,
-            80.6
+            71.3,
+            78.5
           ],
-          "k": 343,
-          "n": 446
+          "k": 418,
+          "n": 557
         },
         "pq_elsewhere": {
-          "pct": 34.6,
+          "pct": 36.3,
           "ci95": [
-            30.5,
-            39.0
+            33.0,
+            39.8
           ],
-          "k": 165,
-          "n": 477
+          "k": 276,
+          "n": 760
         },
         "pq_on_cloudflare": {
           "pct": 99.6,
           "ci95": [
-            97.5,
+            97.8,
             99.9
           ],
-          "k": 222,
-          "n": 223
+          "k": 254,
+          "n": 255
         },
         "share_on_big_providers": {
-          "pct": 48.3,
+          "pct": 42.3,
           "ci95": [
-            45.1,
-            51.5
+            39.7,
+            45.0
           ],
-          "k": 446,
-          "n": 923
+          "k": 557,
+          "n": 1317
         },
         "pq_sites_on_big_providers": {
-          "pct": 67.5,
+          "pct": 60.2,
           "ci95": [
-            63.3,
-            71.4
+            56.5,
+            63.8
           ],
-          "k": 343,
-          "n": 508
+          "k": 418,
+          "n": 694
         },
         "providers": {
-          "Other": 51.5,
-          "Cloudflare": 24.2,
-          "Amazon": 10.9,
-          "Microsoft": 7.8,
-          "Google": 3.4,
-          "Akamai": 1.2,
-          "Fastly": 0.9,
+          "Other": 57.6,
+          "Cloudflare": 19.4,
+          "Amazon": 10.0,
+          "Microsoft": 7.3,
+          "Google": 3.6,
+          "Akamai": 1.4,
+          "Fastly": 0.6,
           "Unknown": 0.2
         },
         "cert_keys": {
-          "RSA": 61.0,
-          "ECDSA": 37.7,
-          "none": 1.3
+          "RSA": 64.0,
+          "ECDSA": 35.1,
+          "none": 0.9
         }
       },
       "mail": {
-        "domains": 1044,
+        "domains": 1485,
         "with_mx": {
-          "pct": 75.5,
+          "pct": 76.8,
           "ci95": [
-            72.8,
-            78.0
+            74.6,
+            78.8
           ],
-          "k": 788,
-          "n": 1044
+          "k": 1140,
+          "n": 1485
         },
         "mx_providers": {
-          "Other": 42.9,
-          "Microsoft": 39.3,
-          "Google": 9.9,
-          "Cloudflare": 3.9,
-          "Amazon": 3.7,
+          "Other": 43.6,
+          "Microsoft": 37.7,
+          "Google": 9.6,
+          "Amazon": 4.7,
+          "Cloudflare": 4.0,
           "Akamai": 0.3
         }
       }
@@ -2421,305 +2434,305 @@
     },
     "sa:edu": {
       "web": {
-        "domains": 756,
-        "reachable": 679,
+        "domains": 1122,
+        "reachable": 1004,
         "pq": {
-          "pct": 57.7,
+          "pct": 56.4,
           "ci95": [
-            54.0,
-            61.4
+            53.3,
+            59.4
           ],
-          "k": 392,
-          "n": 679
+          "k": 566,
+          "n": 1004
         },
         "tls13": {
-          "pct": 91.2,
+          "pct": 91.7,
           "ci95": [
-            88.8,
-            93.1
+            89.9,
+            93.3
           ],
-          "k": 619,
-          "n": 679
+          "k": 921,
+          "n": 1004
         },
         "pq_on_big_providers": {
           "pct": 91.3,
           "ci95": [
-            87.3,
-            94.1
+            87.9,
+            93.9
           ],
-          "k": 251,
-          "n": 275
+          "k": 316,
+          "n": 346
         },
         "pq_elsewhere": {
-          "pct": 34.9,
+          "pct": 38.0,
           "ci95": [
-            30.4,
-            39.7
+            34.4,
+            41.8
           ],
-          "k": 141,
-          "n": 404
+          "k": 250,
+          "n": 658
         },
         "pq_on_cloudflare": {
-          "pct": 99.5,
+          "pct": 99.6,
           "ci95": [
-            97.0,
+            97.6,
             99.9
           ],
-          "k": 187,
-          "n": 188
+          "k": 235,
+          "n": 236
         },
         "share_on_big_providers": {
-          "pct": 40.5,
+          "pct": 34.5,
           "ci95": [
-            36.9,
-            44.2
+            31.6,
+            37.5
           ],
-          "k": 275,
-          "n": 679
+          "k": 346,
+          "n": 1004
         },
         "pq_sites_on_big_providers": {
-          "pct": 64.0,
+          "pct": 55.8,
           "ci95": [
-            59.2,
-            68.6
+            51.7,
+            59.9
           ],
-          "k": 251,
-          "n": 392
+          "k": 316,
+          "n": 566
         },
         "providers": {
-          "Other": 59.5,
-          "Cloudflare": 27.7,
-          "Amazon": 6.2,
-          "Google": 4.3,
-          "Microsoft": 1.6,
-          "Fastly": 0.4,
-          "Akamai": 0.3
+          "Other": 65.5,
+          "Cloudflare": 23.5,
+          "Amazon": 4.8,
+          "Google": 4.0,
+          "Microsoft": 1.4,
+          "Fastly": 0.6,
+          "Akamai": 0.2
         },
         "cert_keys": {
-          "RSA": 51.0,
-          "ECDSA": 49.0
+          "RSA": 52.2,
+          "ECDSA": 47.6,
+          "none": 0.2
         }
       },
       "mail": {
-        "domains": 756,
+        "domains": 1122,
         "with_mx": {
-          "pct": 87.4,
+          "pct": 86.0,
           "ci95": [
-            84.9,
-            89.6
+            83.9,
+            87.9
           ],
-          "k": 661,
-          "n": 756
+          "k": 965,
+          "n": 1122
         },
         "mx_providers": {
-          "Microsoft": 34.9,
-          "Google": 29.2,
-          "Other": 25.0,
-          "Cloudflare": 9.4,
-          "Amazon": 1.5
+          "Microsoft": 33.0,
+          "Google": 27.9,
+          "Other": 27.7,
+          "Cloudflare": 10.2,
+          "Amazon": 1.3
         }
       }
     },
     "sa:gov": {
       "web": {
-        "domains": 341,
-        "reachable": 153,
+        "domains": 385,
+        "reachable": 165,
         "pq": {
-          "pct": 24.2,
+          "pct": 23.6,
           "ci95": [
-            18.1,
-            31.5
+            17.8,
+            30.7
           ],
-          "k": 37,
-          "n": 153
+          "k": 39,
+          "n": 165
         },
         "tls13": {
-          "pct": 54.9,
+          "pct": 54.5,
           "ci95": [
-            47.0,
-            62.6
+            46.9,
+            62.0
           ],
-          "k": 84,
-          "n": 153
+          "k": 90,
+          "n": 165
         },
         "pq_on_big_providers": {
-          "pct": 79.5,
+          "pct": 80.0,
           "ci95": [
-            64.5,
-            89.2
+            65.2,
+            89.5
           ],
-          "k": 31,
-          "n": 39
+          "k": 32,
+          "n": 40
         },
         "pq_elsewhere": {
-          "pct": 5.3,
+          "pct": 5.6,
           "ci95": [
-            2.4,
-            11.0
+            2.7,
+            11.1
           ],
-          "k": 6,
-          "n": 114
+          "k": 7,
+          "n": 125
         },
         "pq_on_cloudflare": {
           "pct": 100.0,
           "ci95": [
-            85.7,
+            86.2,
             100
           ],
-          "k": 23,
-          "n": 23
+          "k": 24,
+          "n": 24
         },
         "share_on_big_providers": {
-          "pct": 25.5,
+          "pct": 24.2,
           "ci95": [
-            19.2,
-            32.9
+            18.3,
+            31.3
           ],
-          "k": 39,
-          "n": 153
+          "k": 40,
+          "n": 165
         },
         "pq_sites_on_big_providers": {
-          "pct": 83.8,
+          "pct": 82.1,
           "ci95": [
-            68.9,
-            92.3
+            67.3,
+            91.0
           ],
-          "k": 31,
-          "n": 37
+          "k": 32,
+          "n": 39
         },
         "providers": {
-          "Other": 74.5,
-          "Cloudflare": 15.0,
-          "Google": 8.5,
-          "Microsoft": 1.3,
-          "Akamai": 0.7
+          "Other": 75.8,
+          "Cloudflare": 14.5,
+          "Google": 7.9,
+          "Microsoft": 1.2,
+          "Akamai": 0.6
         },
         "cert_keys": {
-          "RSA": 85.6,
-          "ECDSA": 14.4
+          "RSA": 86.1,
+          "ECDSA": 13.9
         }
       },
       "mail": {
-        "domains": 341,
+        "domains": 385,
         "with_mx": {
-          "pct": 83.6,
+          "pct": 82.9,
           "ci95": [
-            79.3,
-            87.1
+            78.8,
+            86.3
           ],
-          "k": 285,
-          "n": 341
+          "k": 319,
+          "n": 385
         },
         "mx_providers": {
-          "Other": 83.5,
-          "Microsoft": 13.0,
-          "Amazon": 1.4,
-          "Akamai": 1.1,
-          "Google": 1.1
+          "Other": 83.7,
+          "Microsoft": 13.2,
+          "Amazon": 1.3,
+          "Akamai": 0.9,
+          "Google": 0.9
         }
       }
     },
     "sa:other": {
       "web": {
         "domains": 1500,
-        "reachable": 1400,
+        "reachable": 1359,
         "pq": {
-          "pct": 74.5,
+          "pct": 58.6,
           "ci95": [
-            72.2,
-            76.7
+            56.0,
+            61.2
           ],
-          "k": 1043,
-          "n": 1400
+          "k": 797,
+          "n": 1359
         },
         "tls13": {
-          "pct": 98.1,
+          "pct": 95.7,
           "ci95": [
-            97.2,
-            98.7
+            94.4,
+            96.6
           ],
-          "k": 1373,
-          "n": 1400
+          "k": 1300,
+          "n": 1359
         },
         "pq_on_big_providers": {
-          "pct": 98.9,
+          "pct": 95.2,
           "ci95": [
-            97.9,
-            99.4
+            93.0,
+            96.7
           ],
-          "k": 863,
-          "n": 873
+          "k": 494,
+          "n": 519
         },
         "pq_elsewhere": {
-          "pct": 34.2,
+          "pct": 36.1,
           "ci95": [
-            30.2,
-            38.3
+            32.9,
+            39.4
           ],
-          "k": 180,
-          "n": 527
+          "k": 303,
+          "n": 840
         },
         "pq_on_cloudflare": {
-          "pct": 99.9,
+          "pct": 98.7,
           "ci95": [
-            99.3,
-            100.0
+            97.1,
+            99.5
           ],
-          "k": 773,
-          "n": 774
+          "k": 390,
+          "n": 395
         },
         "share_on_big_providers": {
-          "pct": 62.4,
+          "pct": 38.2,
           "ci95": [
-            59.8,
-            64.9
+            35.6,
+            40.8
           ],
-          "k": 873,
-          "n": 1400
+          "k": 519,
+          "n": 1359
         },
         "pq_sites_on_big_providers": {
-          "pct": 82.7,
+          "pct": 62.0,
           "ci95": [
-            80.3,
-            84.9
+            58.6,
+            65.3
           ],
-          "k": 863,
-          "n": 1043
+          "k": 494,
+          "n": 797
         },
         "providers": {
-          "Cloudflare": 55.3,
-          "Other": 37.5,
-          "Microsoft": 3.6,
-          "Amazon": 2.0,
-          "Google": 1.1,
-          "Fastly": 0.2,
-          "Akamai": 0.1,
-          "Unknown": 0.1
+          "Other": 61.6,
+          "Cloudflare": 29.1,
+          "Amazon": 5.5,
+          "Google": 2.0,
+          "Microsoft": 1.1,
+          "Fastly": 0.4,
+          "Unknown": 0.2,
+          "Akamai": 0.1
         },
         "cert_keys": {
-          "ECDSA": 65.3,
-          "RSA": 34.6,
-          "none": 0.1
+          "RSA": 53.3,
+          "ECDSA": 46.3,
+          "none": 0.4
         }
       },
       "mail": {
         "domains": 1500,
         "with_mx": {
-          "pct": 75.1,
+          "pct": 81.0,
           "ci95": [
-            72.8,
-            77.2
+            78.9,
+            82.9
           ],
-          "k": 1126,
+          "k": 1215,
           "n": 1500
         },
         "mx_providers": {
-          "Other": 51.9,
-          "Microsoft": 25.8,
-          "Google": 13.6,
-          "Cloudflare": 7.9,
-          "Amazon": 0.8,
-          "Akamai": 0.1
+          "Other": 49.3,
+          "Microsoft": 24.0,
+          "Google": 15.8,
+          "Cloudflare": 7.7,
+          "Amazon": 3.2
         }
       }
     },
@@ -2831,90 +2844,90 @@
     "lb": {
       "name": "Lebanon",
       "frame_n": {
-        "gov": 143,
-        "edu": 182,
-        "other": 968
+        "gov": 190,
+        "edu": 248,
+        "other": 1455
       },
       "web_pq_estimate": {
-        "pct": 55.0,
+        "pct": 50.1,
         "ci95": [
-          52.2,
-          57.9
+          47.8,
+          52.5
         ]
       }
     },
     "jo": {
       "name": "Jordan",
       "frame_n": {
-        "gov": 175,
-        "edu": 221,
-        "other": 533
+        "gov": 233,
+        "edu": 293,
+        "other": 799
       },
       "web_pq_estimate": {
-        "pct": 45.2,
+        "pct": 44.7,
         "ci95": [
           41.8,
-          48.7
+          47.6
         ]
       }
     },
     "ae": {
       "name": "UAE",
       "frame_n": {
-        "gov": 489,
-        "edu": 112,
-        "other": 214
+        "gov": 560,
+        "edu": 138,
+        "other": 281
       },
       "web_pq_estimate": {
-        "pct": 41.1,
+        "pct": 40.7,
         "ci95": [
-          37.2,
-          45.0
+          37.1,
+          44.2
         ]
       }
     },
     "sa": {
       "name": "Saudi Arabia",
       "frame_n": {
-        "gov": 341,
-        "edu": 756,
-        "other": 3631
+        "gov": 385,
+        "edu": 1122,
+        "other": 21934
       },
       "web_pq_estimate": {
-        "pct": 70.0,
+        "pct": 58.3,
         "ci95": [
-          68.0,
-          71.9
+          55.8,
+          60.7
         ]
       }
     },
     "qa": {
       "name": "Qatar",
       "frame_n": {
-        "gov": 129,
-        "edu": 36,
-        "other": 1044
+        "gov": 148,
+        "edu": 43,
+        "other": 1485
       },
       "web_pq_estimate": {
-        "pct": 51.5,
+        "pct": 50.1,
         "ci95": [
-          48.6,
-          54.5
+          47.6,
+          52.7
         ]
       }
     },
     "eg": {
       "name": "Egypt",
       "frame_n": {
-        "gov": 274,
-        "edu": 315,
-        "other": 148
+        "gov": 351,
+        "edu": 384,
+        "other": 3451
       },
       "web_pq_estimate": {
-        "pct": 30.1,
+        "pct": 41.5,
         "ci95": [
-          26.7,
-          33.6
+          39.2,
+          43.8
         ]
       }
     }
