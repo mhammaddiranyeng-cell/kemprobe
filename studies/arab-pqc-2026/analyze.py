@@ -109,8 +109,9 @@ def stratified(groups: dict, frame_n: dict) -> dict | None:
         Nh = N * len(up) / len(recs)          # reachable population, estimated
         num += Nh * p
         den += Nh
-        fpc = max(0.0, 1 - len(up) / Nh) if s == "other" else 0.0
-        var += Nh * Nh * p * (1 - p) / len(up) * fpc
+        # No finite-population correction: even census strata are an imperfect, one-day snapshot
+        # (non-response, vantage effects), so we keep binomial sampling error, as Wilson does per group.
+        var += Nh * Nh * p * (1 - p) / len(up)
     if not den:
         return None
     p, se = num / den, math.sqrt(var) / den
