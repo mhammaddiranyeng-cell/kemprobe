@@ -29,7 +29,7 @@ Certificates: 0 sites anywhere used RSA keys shorter than 2,048 bits. In Lebanon
 ## What it means
 1. **Key exchange is moving faster than people think.** Half of Lebanese websites already protect new connections against *harvest-now-decrypt-later*, mostly without their owners doing anything.
 2. **That progress is borrowed.** 55% of Lebanon's ML-KEM sites get it from Cloudflare, versus 23% globally. Sites that run their own servers or local hosting lag behind: 35% in Lebanon vs 57% globally. Updating server TLS libraries (OpenSSL 3.5+, or a recent nginx/Apache build) closes most of that gap.
-3. **The popular Lebanese sites are behind the long tail.** Only 19% of the most-visited `.lb` sites that are not on Cloudflare negotiate ML-KEM. These include the banks, media and services with the most sensitive traffic.
+3. **The popular Lebanese sites are behind the long tail.** Only 19% of the most-visited `.lb` sites that are not on Cloudflare negotiate ML-KEM.
 4. **TLS 1.3 is the prerequisite.** About 12% of Lebanese sites still negotiate TLS 1.2 or lower, and ML-KEM cannot run there at all.
 
 ## Method
